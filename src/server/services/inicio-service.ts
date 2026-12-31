@@ -13,7 +13,7 @@ export interface InicioService {
 
 interface Dependencias {
   jogos: JogosRepository;
-  ranking: RankingRepository;
+  ranking: Pick<RankingRepository, 'buscarPontuacao'>;
   procedencia: ProcedenciaRepository;
   clubesDestaque: readonly string[];
   agora: () => Date;

@@ -3,6 +3,7 @@ import { zonaDe } from '../../shared/classificacao/classificar.ts';
 import type { LinhaClassificacao, Zona } from '../../shared/types/classificacao.ts';
 import type { Clube } from '../../shared/types/comum.ts';
 import { formatarFaixa } from '../formatacao.ts';
+import { Cabecalho } from './Cabecalho.tsx';
 import { Escudo } from './Escudo.tsx';
 
 const comSinal = (n: number) => n.toLocaleString('pt-BR', { signDisplay: 'exceptZero' });
@@ -69,15 +70,6 @@ export function TabelaClassificacao({ titulo, linhas, clubes, zonas, avisarEmpat
       {zonas.length > 0 && <Legenda zonas={zonas} />}
       {avisarEmpates && <EmpatesPendentes linhas={linhas} />}
     </>
-  );
-}
-
-function Cabecalho({ sigla, nome }: { sigla: string; nome: string }) {
-  return (
-    <th scope="col" title={nome}>
-      <span aria-hidden="true">{sigla}</span>
-      <span className="visually-hidden">{nome}</span>
-    </th>
   );
 }
 

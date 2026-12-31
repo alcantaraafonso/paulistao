@@ -9,6 +9,8 @@ test('área de um endereço', () => {
   expect(areaDe('/classificacao/x')).toBeUndefined();
   expect(areaDe('/jogos')?.nome).toBe('Jogos');
   expect(areaDe('/jogos/x')).toBeUndefined();
+  expect(areaDe('/ranking')?.nome).toBe('Ranking FPF');
+  expect(areaDe('/ranking/x')).toBeUndefined();
   expect(areaDe('/clubes-antigos')).toBeUndefined();
   expect(areaDe('/nao-existe')).toBeUndefined();
 });

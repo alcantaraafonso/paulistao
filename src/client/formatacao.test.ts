@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { formatarFaixa, formatarInicio } from './formatacao.ts';
+import { descreverPosicao, descreverVariacao, formatarFaixa, formatarInicio } from './formatacao.ts';
 
 const INICIO = '2027-01-09T19:00:00.000Z';
 
@@ -21,4 +21,18 @@ test('sem data', () => {
 test('faixa de posições', () => {
   expect(formatarFaixa(3, 3)).toBe('3º');
   expect(formatarFaixa(3, 4)).toBe('3º–4º');
+});
+
+test('posição no ranking', () => {
+  expect(descreverPosicao(1)).toEqual({ visivel: '1º', lido: '1º' });
+  expect(descreverPosicao(null)).toEqual({ visivel: 'n/d', lido: 'não disponível' });
+});
+
+test('variação no ranking', () => {
+  expect(descreverVariacao(9)).toEqual({ visivel: '▲\u00a09', lido: 'subiu 9 posições' });
+  expect(descreverVariacao(-5)).toEqual({ visivel: '▼\u00a05', lido: 'caiu 5 posições' });
+  expect(descreverVariacao(1).lido).toBe('subiu 1 posição');
+  expect(descreverVariacao(-1).lido).toBe('caiu 1 posição');
+  expect(descreverVariacao(0)).toEqual({ visivel: '=', lido: 'sem mudança' });
+  expect(descreverVariacao(null)).toEqual({ visivel: 'n/d', lido: 'não disponível' });
 });

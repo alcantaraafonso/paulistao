@@ -85,6 +85,8 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid #257de0; outline-offset
 .zona-classificacao { --zona: linear-gradient(#0a7d2c, #0a7d2c); }
 .zona-rebaixamento { --zona: repeating-linear-gradient(#c8102e 0 6px, #fff 6px 9px); }
 .zona-outra { --zona: linear-gradient(#5c636a, #5c636a); }
+/* No ranking, a barra indica quem disputa o campeonato, e não uma zona. */
+.participante { --zona: linear-gradient(#257de0, #257de0); }
 .classificacao tr > td:first-child, .legenda li { background: var(--zona, none) left / 5px 100% no-repeat; }
 .classificacao tr > td:first-child { background-color: #fff; }
 .legenda { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; padding: 0; margin: 0 0 .25rem; }

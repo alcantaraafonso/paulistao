@@ -1,6 +1,6 @@
 # Portal Paulistão 2027
 
-Portal informativo do Campeonato Paulista 2027. Nesta etapa existem o servidor, o banco com os dados oficiais, a página inicial, com os próximos jogos e o Ranking FPF, a tabela de jogos, com filtros, e a classificação da primeira fase, com consulta por rodada. As demais áreas do menu estão em construção. O escopo e as regras estão em [CLAUDE.md](CLAUDE.md) e em [docs/PRD.md](docs/PRD.md).
+Portal informativo do Campeonato Paulista 2027. Nesta etapa existem o servidor, o banco com os dados oficiais, a página inicial, com os próximos jogos e os principais clubes do Ranking FPF, a tabela de jogos, com filtros, a classificação da primeira fase, com consulta por rodada, e o Ranking FPF completo. As demais áreas do menu estão em construção. O escopo e as regras estão em [CLAUDE.md](CLAUDE.md) e em [docs/PRD.md](docs/PRD.md).
 
 ## Como executar
 

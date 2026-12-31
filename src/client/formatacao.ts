@@ -12,6 +12,27 @@ export const diaExibido = (data: string | null, inicioUtc: string | null, fuso?:
 /** Faixa de posições: "3º", ou "3º–4º" quando há empate pendente. */
 export const formatarFaixa = (inicio: number, fim: number) => (fim > inicio ? `${inicio}º–${fim}º` : `${inicio}º`);
 
+/** Texto exibido e o seu equivalente para leitores de tela. */
+export interface Descricao {
+  visivel: string;
+  lido: string;
+}
+
+const NAO_DISPONIVEL: Descricao = { visivel: 'n/d', lido: 'não disponível' };
+
+export function descreverPosicao(posicao: number | null): Descricao {
+  return posicao === null ? NAO_DISPONIVEL : { visivel: `${posicao}º`, lido: `${posicao}º` };
+}
+
+/** Posições ganhas (valor positivo) ou perdidas (negativo). O espaço não separa o símbolo do número em telas estreitas. */
+export function descreverVariacao(variacao: number | null): Descricao {
+  if (variacao === null) return NAO_DISPONIVEL;
+  if (variacao === 0) return { visivel: '=', lido: 'sem mudança' };
+  const n = Math.abs(variacao);
+  const posicoes = n === 1 ? '1 posição' : `${n} posições`;
+  return variacao > 0 ? { visivel: `▲\u00a0${n}`, lido: `subiu ${posicoes}` } : { visivel: `▼\u00a0${n}`, lido: `caiu ${posicoes}` };
+}
+
 /** Data e horário de um jogo, no fuso do navegador. O fuso só é informado nos testes. */
 export function formatarInicio(data: string | null, inicioUtc: string | null, fuso?: string): string {
   if (inicioUtc) {

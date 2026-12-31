@@ -6,6 +6,7 @@ import { afterEach, beforeEach, expect, test } from 'vitest';
 import { classificacaoSchema } from '../shared/types/classificacao.ts';
 import { inicioSchema } from '../shared/types/inicio.ts';
 import { jogosSchema } from '../shared/types/jogos.ts';
+import { rankingSchema } from '../shared/types/ranking.ts';
 import { statusSchema } from '../shared/types/status.ts';
 import { criarApp } from './app.ts';
 import { migrarBanco, type Banco } from './db/conexao.ts';
@@ -161,6 +162,33 @@ test('jogos com os dados oficiais, antes da estreia', async () => {
 test('falha ao listar os jogos responde 500 sem detalhes', async () => {
   banco.$client.exec('DROP TABLE regulamento');
   const r = await app.inject('/api/jogos');
+  expect(r.statusCode).toBe(500);
+  expect(r.json()).toEqual({ error: 'Erro interno. Tente novamente mais tarde.' });
+});
+
+test('ranking com banco vazio', async () => {
+  const r = await app.inject('/api/ranking');
+  expect(r.statusCode).toBe(200);
+  expect(rankingSchema.strict().parse(r.json())).toEqual({ linhas: [], semPontuacao: [], fonte: null });
+});
+
+test('ranking com os dados oficiais', async () => {
+  carregarDados(banco, validarConjuntos(lerSeed()));
+  const r = await app.inject('/api/ranking');
+  const { linhas, semPontuacao, fonte } = rankingSchema.strict().parse(r.json());
+  expect(linhas).toHaveLength(19);
+  expect(linhas[0]).toMatchObject({ nome: 'Palmeiras', posicaoSp: 1, posicaoBr: 2, pontos: 15480, variacao: 1 });
+  expect(linhas[7]).toMatchObject({ nome: 'Botafogo', clube: { id: 'botafogo' } });
+  expect(linhas.slice(-4).map((l) => l.nome)).toEqual(['Velo Clube', 'XV de Piracicaba', 'Santo André', 'Primavera']);
+  expect(semPontuacao).toEqual(['Capivariano', 'Juventus', 'Noroeste']);
+  expect(fonte).toMatchObject({ coletadoEm: '2026-12-31', dataReferencia: '2026-12-07' });
+  expect(fonte?.origem).toContain('CBF');
+  expect(r.body).not.toContain('fontes/');
+});
+
+test('falha ao consultar o ranking responde 500 sem detalhes', async () => {
+  banco.$client.exec('DROP TABLE ranking_fpf');
+  const r = await app.inject('/api/ranking');
   expect(r.statusCode).toBe(500);
   expect(r.json()).toEqual({ error: 'Erro interno. Tente novamente mais tarde.' });
 });

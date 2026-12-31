@@ -39,6 +39,15 @@ test('pontuação é nula para clube fora da fonte e ausente para clube inexiste
   expect(Object.fromEntries(pontos.map((p) => [p.clube.id, p.pontos]))).toEqual({ santos: 10272, juventus: null });
 });
 
+test('ranking completo, com o clube só para participantes', () => {
+  const repositorio = criarRankingRepository(banco);
+  const linhas = repositorio.listar();
+  expect(linhas).toHaveLength(19);
+  expect(linhas.filter((l) => l.clube)).toHaveLength(13);
+  expect(linhas.find((l) => l.nome === 'Ponte Preta')).toEqual({ nome: 'Ponte Preta', clube: null, posicaoSp: 9, posicaoBr: 38, pontos: 4009, variacao: 0 });
+  expect(repositorio.listarSemPontuacao().sort()).toEqual(['Capivariano', 'Juventus', 'Noroeste']);
+});
+
 test('procedência de jogos e ranking', () => {
   const repositorio = criarProcedenciaRepository(banco);
   expect(repositorio.buscar('jogos')?.origem).toMatch(/^Tabela de Jogos do Paulistão 2027/);

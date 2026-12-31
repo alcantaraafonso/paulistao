@@ -13,7 +13,7 @@ export const AREAS: readonly Area[] = [
   { caminho: '/simulador', nome: 'Simulador' },
   { caminho: '/analises', nome: 'Análises' },
   { caminho: '/clubes', nome: 'Clubes' },
-  { caminho: '/ranking', nome: 'Ranking FPF' },
+  { caminho: '/ranking', nome: 'Ranking FPF', exata: true },
 ];
 
 /** Área a que um endereço pertence, incluindo as suas páginas internas. */
