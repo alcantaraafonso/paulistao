@@ -113,6 +113,10 @@ Cada página DEVE (MUST) ter um título próprio na aba do navegador. Ao trocar 
 - **WHEN** uma página é aberta diretamente pelo endereço
 - **THEN** o foco não é deslocado, e o atalho para o conteúdo continua sendo o primeiro item do teclado
 
+#### Scenario: Endereço inexistente em área sem páginas internas
+- **WHEN** o visitante abre `/classificacao/nao-existe`
+- **THEN** a página e o título da aba informam que ela não foi encontrada, e nenhuma área do menu aparece como atual
+
 ### Requirement: Áreas em construção
 Uma área do menu que ainda não foi implementada DEVE (MUST) informar que está em construção e oferecer um link para o início, sem mostrar dados fictícios.
 
