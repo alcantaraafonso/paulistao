@@ -4,16 +4,16 @@ import { eq, isNotNull } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { migrarBanco, type Banco } from '../conexao.ts';
 import {
-  classificacaoPublicada, clube, conjuntoDados, estadio, jogador, jogo, rankingFpf, regulamento, simulacao, simulacaoClassificacao, simulacaoJogo,
+  classificacaoPublicada, clube, comissao, conjuntoDados, estadio, jogador, jogo, rankingFpf, regulamento, simulacao, simulacaoClassificacao, simulacaoJogo,
 } from '../schema.ts';
 import { lerFontes, lerSeed, PASTA_SEED } from './arquivos.ts';
 import { avisosDeDadosAusentes } from './avisos.ts';
 import { carregarDados } from './carga.ts';
-import { converter, converterData } from './converter.ts';
+import { converter, converterData, integrantesNaoConfirmados } from './converter.ts';
 import { NOMES, type Conjuntos } from './esquemas.ts';
 import { validarConjuntos } from './validar.ts';
 
-const OFICIAIS = [conjuntoDados, regulamento, clube, estadio, jogador, jogo, classificacaoPublicada, rankingFpf];
+const OFICIAIS = [conjuntoDados, regulamento, clube, estadio, jogador, comissao, jogo, classificacaoPublicada, rankingFpf];
 const SIMULADAS = [simulacao, simulacaoJogo, simulacaoClassificacao];
 const JOGO = 'r1-corinthians-novorizontino';
 
@@ -43,6 +43,15 @@ describe('geração', () => {
     for (const nome of NOMES) expect(readFileSync(join(PASTA_SEED, `${nome}.json`), 'utf8')).toBe(`${JSON.stringify(gerados[nome], null, 2)}\n`);
   });
 
+  test('comissão: só o que a fonte confirma', () => {
+    const comissoes = Map.groupBy(dados.comissao.dados, (i) => i.clubeId);
+    expect(dados.comissao.dados).toHaveLength(50);
+    expect(comissoes.size).toBe(14);
+    for (const integrantes of comissoes.values()) expect(integrantes.filter((i) => i.funcao === 'Técnico')).toHaveLength(1);
+    expect(comissoes.get('sao-paulo')).toEqual([{ clubeId: 'sao-paulo', ordem: 1, nome: 'Rafael Guanaes', funcao: 'Técnico' }]);
+    expect(integrantesNaoConfirmados(lerFontes())).toEqual([{ clube: 'sao-paulo', total: 42 }]);
+  });
+
   test('separa o dia em São Paulo do horário em UTC', () => {
     expect(converterData('2027-01-09T16:00:00-03:00')).toEqual({ data: '2027-01-09', inicioUtc: '2027-01-09T19:00:00.000Z' });
     expect(converterData('2027-01-10T01:30:00Z').data).toBe('2027-01-09');
@@ -56,6 +65,11 @@ describe('validação', () => {
 
   test('recusa jogo com clube inexistente, indicando arquivo e motivo', () => {
     expect(() => validarConjuntos(comJogo({ mandanteId: 'nao-existe' }))).toThrow(/jogos\.json.*nao-existe/s);
+  });
+
+  test('recusa integrante de clube inexistente', () => {
+    dados.comissao.dados[0]!.clubeId = 'nao-existe';
+    expect(() => validarConjuntos(dados)).toThrow(/comissao\.json.*nao-existe/s);
   });
 
   test('recusa placar incompatível e critério de desempate desconhecido', () => {
@@ -82,7 +96,7 @@ describe('validação', () => {
 describe('carga', () => {
   test('carrega as quantidades esperadas', () => {
     carregarDados(banco, dados);
-    expect([clube, jogador, jogo, rankingFpf].map((t) => banco.select().from(t).all().length)).toEqual([16, 398, 64, 19]);
+    expect([clube, jogador, comissao, jogo, rankingFpf].map((t) => banco.select().from(t).all().length)).toEqual([16, 398, 50, 64, 19]);
     expect(banco.selectDistinct({ rodada: jogo.rodada }).from(jogo).all()).toHaveLength(8);
     expect(banco.select().from(rankingFpf).where(isNotNull(rankingFpf.clubeId)).all()).toHaveLength(13);
     expect(banco.select().from(rankingFpf).where(eq(rankingFpf.nome, 'Ponte Preta')).get()?.clubeId).toBeNull();
@@ -109,16 +123,18 @@ describe('carga', () => {
     expect(retrato(SIMULADAS)).toEqual(simuladas);
   });
 
-  test('placar novo atualiza o mesmo jogo, mesmo com simulação, e jogador retirado some', () => {
+  test('placar novo atualiza o mesmo jogo, mesmo com simulação, e quem saiu do clube some', () => {
     carregarDados(banco, dados);
     gravarSimulacao();
     const simuladas = retrato(SIMULADAS);
     Object.assign(jogoDosArquivos(JOGO), { situacao: 'encerrada', placar: { mandante: 1, visitante: 1 } });
     const retirado = dados.jogadores.dados.shift()!;
+    dados.comissao.dados = dados.comissao.dados.filter((i) => i.clubeId !== 'santos');
     carregarDados(banco, validarConjuntos(dados));
     expect(banco.select().from(jogo).where(eq(jogo.id, JOGO)).get()).toMatchObject({ situacao: 'encerrada', golsMandante: 1, golsVisitante: 1 });
     expect(banco.select().from(jogo).all()).toHaveLength(64);
     expect(banco.select().from(jogador).where(eq(jogador.id, retirado.id)).get()).toBeUndefined();
+    expect(banco.select().from(comissao).where(eq(comissao.clubeId, 'santos')).all()).toEqual([]);
     expect(retrato(SIMULADAS)).toEqual(simuladas);
   });
 
@@ -151,6 +167,7 @@ describe('avisos', () => {
       'Jogadores sem data de nascimento: 398 de 398',
       'Jogadores sem gols: 398 de 398',
       'Jogadores sem participações: 398 de 398',
+      'Clubes sem comissão técnica: Capivariano, Juventus',
       'Jogos sem horário: 1 de 64',
       'Jogos sem estádio: 49 de 64',
       'Jogos sem resultado: 64 de 64',

@@ -9,7 +9,7 @@ export interface Procedencia {
 }
 
 export interface ProcedenciaRepository {
-  buscar(conjunto: 'jogos' | 'ranking-fpf' | 'regulamento' | 'classificacao-publicada'): Procedencia | undefined;
+  buscar(conjunto: 'clubes' | 'jogadores' | 'comissao' | 'jogos' | 'ranking-fpf' | 'regulamento' | 'classificacao-publicada'): Procedencia | undefined;
 }
 
 export function criarProcedenciaRepository(banco: Banco): ProcedenciaRepository {

@@ -6,13 +6,15 @@ import { BrowserRouter, Route, Routes } from 'react-router';
 import { AREAS } from './areas.ts';
 import { Moldura } from './components/Moldura.tsx';
 import { Classificacao } from './pages/Classificacao.tsx';
+import { Clube } from './pages/Clube.tsx';
+import { Clubes } from './pages/Clubes.tsx';
 import { EmConstrucao } from './pages/EmConstrucao.tsx';
 import { Inicio } from './pages/Inicio.tsx';
 import { Jogos } from './pages/Jogos.tsx';
 import { NaoEncontrada } from './pages/NaoEncontrada.tsx';
 import { Ranking } from './pages/Ranking.tsx';
 
-const PRONTAS = ['/', '/jogos', '/classificacao', '/ranking'];
+const PRONTAS = ['/', '/jogos', '/classificacao', '/clubes', '/ranking'];
 const EM_CONSTRUCAO = AREAS.filter((area) => !PRONTAS.includes(area.caminho));
 
 createRoot(document.getElementById('root')!).render(
@@ -23,6 +25,8 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/" element={<Inicio />} />
           <Route path="/jogos" element={<Jogos />} />
           <Route path="/classificacao" element={<Classificacao />} />
+          <Route path="/clubes" element={<Clubes />} />
+          <Route path="/clubes/:id" element={<Clube />} />
           <Route path="/ranking" element={<Ranking />} />
           {EM_CONSTRUCAO.map(({ caminho, nome }) => (
             <Route key={caminho} path={`${caminho}/*`} element={<EmConstrucao titulo={nome} />} />

@@ -1,7 +1,8 @@
 import type { LinhaRanking } from '../../shared/types/ranking.ts';
-import { descreverPosicao, descreverVariacao, type Descricao } from '../formatacao.ts';
+import { descreverPosicao, descreverVariacao } from '../formatacao.ts';
 import { Cabecalho } from './Cabecalho.tsx';
 import { Escudo } from './Escudo.tsx';
+import { Valor } from './Valor.tsx';
 
 export function TabelaRanking({ titulo, linhas }: { titulo: string; linhas: LinhaRanking[] }) {
   const faltaDado = linhas.some((l) => l.posicaoSp === null || l.posicaoBr === null || l.variacao === null);
@@ -49,16 +50,6 @@ export function TabelaRanking({ titulo, linhas }: { titulo: string; linhas: Linh
           {faltaDado && ' n/d: não disponível na fonte.'}
         </p>
       </div>
-    </>
-  );
-}
-
-function Valor({ visivel, lido }: Descricao) {
-  if (visivel === lido) return visivel;
-  return (
-    <>
-      <span aria-hidden="true">{visivel}</span>
-      <span className="visually-hidden">{lido}</span>
     </>
   );
 }

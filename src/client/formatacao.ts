@@ -20,6 +20,10 @@ export interface Descricao {
 
 const NAO_DISPONIVEL: Descricao = { visivel: 'n/d', lido: 'não disponível' };
 
+export function descreverNumero(numero: number | null): Descricao {
+  return numero === null ? NAO_DISPONIVEL : { visivel: `${numero}`, lido: `${numero}` };
+}
+
 export function descreverPosicao(posicao: number | null): Descricao {
   return posicao === null ? NAO_DISPONIVEL : { visivel: `${posicao}º`, lido: `${posicao}º` };
 }

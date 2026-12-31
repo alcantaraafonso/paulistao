@@ -18,6 +18,8 @@ export function avisosDeDadosAusentes(c: Conjuntos): string[] {
   contar('Jogadores', jogadores.length, jogadores.filter((x) => !x.dataNascimento).length, 'data de nascimento');
   contar('Jogadores', jogadores.length, jogadores.filter((x) => x.gols === null).length, 'gols');
   contar('Jogadores', jogadores.length, jogadores.filter((x) => x.participacoes === null).length, 'participações');
+  const semComissao = clubes.filter((x) => !c.comissao.dados.some((i) => i.clubeId === x.id));
+  if (semComissao.length) avisos.push(`Clubes sem comissão técnica: ${nomes(semComissao)}`);
   contar('Jogos', jogos.length, jogos.filter((x) => !x.inicioUtc).length, 'horário');
   contar('Jogos', jogos.length, jogos.filter((x) => !x.estadioId).length, 'estádio');
   contar('Jogos', jogos.length, jogos.filter((x) => x.situacao !== 'encerrada').length, 'resultado');

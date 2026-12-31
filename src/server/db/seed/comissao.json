@@ -1,0 +1,307 @@
+{
+  "origem": "Regulamento Específico do Paulistão Série A1 2027 (FPF), sites oficiais dos clubes e fontes/elencos.md",
+  "coletadoEm": "2026-12-30",
+  "dataReferencia": "2026-12-30",
+  "dados": [
+    {
+      "clubeId": "botafogo",
+      "ordem": 1,
+      "nome": "Cláudio Tencati",
+      "funcao": "Técnico"
+    },
+    {
+      "clubeId": "noroeste",
+      "ordem": 1,
+      "nome": "Eduardo Souza",
+      "funcao": "Técnico"
+    },
+    {
+      "clubeId": "ferroviaria",
+      "ordem": 1,
+      "nome": "Rogério Corrêa",
+      "funcao": "Técnico"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 1,
+      "nome": "Enderson Moreira",
+      "funcao": "Técnico"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 2,
+      "nome": "Luís Fernando Flores",
+      "funcao": "Auxiliar Técnico"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 3,
+      "nome": "Ben Hur Moreira",
+      "funcao": "Auxiliar Técnico"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 4,
+      "nome": "Paulinho",
+      "funcao": "Auxiliar técnico"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 5,
+      "nome": "Gerson Rocha",
+      "funcao": "Preparador Físico"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 6,
+      "nome": "Murilo Vasconcelos",
+      "funcao": "Preparador Físico"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 7,
+      "nome": "Lucas Silva",
+      "funcao": "Preparador Físico"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 8,
+      "nome": "Kadu Moreira",
+      "funcao": "Treinador de Goleiros"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 9,
+      "nome": "Denilson Dias",
+      "funcao": "Treinador de Goleiros"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 10,
+      "nome": "Anselmo Sbragia",
+      "funcao": "Coordenador de Saúde e Performance"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 11,
+      "nome": "João Sá",
+      "funcao": "Nutricionista"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 12,
+      "nome": "Will",
+      "funcao": "Fisiologista"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 13,
+      "nome": "Ricardo Leite",
+      "funcao": "Analista de Mercado"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 14,
+      "nome": "Mazurk Correia",
+      "funcao": "Analista de Desempenho"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 15,
+      "nome": "Victor Flores",
+      "funcao": "Analista de Desempenho"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 16,
+      "nome": "Juliane Fechio",
+      "funcao": "Psicóloga"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 17,
+      "nome": "Welinton",
+      "funcao": "Roupeiro"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 18,
+      "nome": "Danilo",
+      "funcao": "Roupeiro"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 19,
+      "nome": "Dr. Gustavo",
+      "funcao": "Médico"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 20,
+      "nome": "Dr. Júlio Bianchi",
+      "funcao": "Médico"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 21,
+      "nome": "Danilo Lima",
+      "funcao": "Fisioterapeuta"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 22,
+      "nome": "Matheus Dias",
+      "funcao": "Fisioterapeuta"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 23,
+      "nome": "Edmilson",
+      "funcao": "Fisioterapeuta"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 24,
+      "nome": "André Baesso",
+      "funcao": "Fisioterapeuta"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 25,
+      "nome": "Hugo Santos",
+      "funcao": "Fisioterapeuta"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 26,
+      "nome": "Gabriel Simão",
+      "funcao": "Fisioterapeuta"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 27,
+      "nome": "Edgard Montemor",
+      "funcao": "Executivo de Futebol"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 28,
+      "nome": "Luiz Carlos Goiano",
+      "funcao": "Coordenador técnico"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 29,
+      "nome": "Giuliano Bitencourt",
+      "funcao": "Gerente de Futebol"
+    },
+    {
+      "clubeId": "novorizontino",
+      "ordem": 30,
+      "nome": "Allã Donegá",
+      "funcao": "Supervisor de Futebol"
+    },
+    {
+      "clubeId": "guarani",
+      "ordem": 1,
+      "nome": "Élio Sizenando",
+      "funcao": "Técnico"
+    },
+    {
+      "clubeId": "mirassol",
+      "ordem": 1,
+      "nome": "Mozart",
+      "funcao": "Técnico"
+    },
+    {
+      "clubeId": "portuguesa",
+      "ordem": 1,
+      "nome": "Márcio Zanardi",
+      "funcao": "Técnico"
+    },
+    {
+      "clubeId": "primavera",
+      "ordem": 1,
+      "nome": "Rafael Marques",
+      "funcao": "Técnico"
+    },
+    {
+      "clubeId": "red-bull-bragantino",
+      "ordem": 1,
+      "nome": "Vagner Mancini",
+      "funcao": "Técnico"
+    },
+    {
+      "clubeId": "santos",
+      "ordem": 1,
+      "nome": "Cuca",
+      "funcao": "Técnico"
+    },
+    {
+      "clubeId": "sao-bernardo",
+      "ordem": 1,
+      "nome": "Vinicius Bergantin",
+      "funcao": "Técnico"
+    },
+    {
+      "clubeId": "sao-paulo",
+      "ordem": 1,
+      "nome": "Rafael Guanaes",
+      "funcao": "Técnico"
+    },
+    {
+      "clubeId": "palmeiras",
+      "ordem": 1,
+      "nome": "Abel Ferreira",
+      "funcao": "Técnico"
+    },
+    {
+      "clubeId": "palmeiras",
+      "ordem": 2,
+      "nome": "João Martins",
+      "funcao": "Auxiliar Técnico"
+    },
+    {
+      "clubeId": "palmeiras",
+      "ordem": 3,
+      "nome": "Vitor Castanheira",
+      "funcao": "Auxiliar Técnico"
+    },
+    {
+      "clubeId": "palmeiras",
+      "ordem": 4,
+      "nome": "Carlos Martinho",
+      "funcao": "Auxiliar Técnico"
+    },
+    {
+      "clubeId": "palmeiras",
+      "ordem": 5,
+      "nome": "Andrey Lopes",
+      "funcao": "Auxiliar Técnico"
+    },
+    {
+      "clubeId": "palmeiras",
+      "ordem": 6,
+      "nome": "Tiago Costa",
+      "funcao": "Observador Técnico"
+    },
+    {
+      "clubeId": "palmeiras",
+      "ordem": 7,
+      "nome": "Rogério Godoy",
+      "funcao": "Treinador de Goleiros"
+    },
+    {
+      "clubeId": "palmeiras",
+      "ordem": 8,
+      "nome": "Thales Damasceno",
+      "funcao": "Treinador de Goleiros"
+    },
+    {
+      "clubeId": "corinthians",
+      "ordem": 1,
+      "nome": "Clarence Seedorf",
+      "funcao": "Técnico"
+    }
+  ]
+}

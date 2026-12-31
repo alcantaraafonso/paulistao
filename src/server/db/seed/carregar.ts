@@ -15,7 +15,7 @@ executar(() => {
   }
   const rodadas = new Set(conjuntos.jogos.dados.map((j) => j.rodada)).size;
   console.log(
-    `Dados carregados: ${conjuntos.clubes.dados.length} clubes, ${conjuntos.jogadores.dados.length} jogadores, ` +
+    `Dados carregados: ${conjuntos.clubes.dados.length} clubes, ${conjuntos.jogadores.dados.length} jogadores, ${conjuntos.comissao.dados.length} integrantes de comissões técnicas, ` +
       `${conjuntos.jogos.dados.length} jogos em ${rodadas} rodadas e ${conjuntos['ranking-fpf'].dados.length} clubes no ranking.`,
   );
   const avisos = avisosDeDadosAusentes(conjuntos);

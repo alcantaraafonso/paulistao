@@ -41,6 +41,8 @@ const jogador = z.strictObject({
   participacoes: contagem.nullable(),
 });
 
+const integrante = z.strictObject({ clubeId: texto, ordem: positivo, nome: texto, funcao: texto });
+
 const cartoes = z.strictObject({ amarelosMandante: contagem, vermelhosMandante: contagem, amarelosVisitante: contagem, vermelhosVisitante: contagem });
 
 const jogo = z
@@ -90,6 +92,7 @@ export const ESQUEMAS = {
   clubes: envelope(z.array(clube).min(1)),
   estadios: envelope(z.array(z.strictObject({ id: texto, nome: texto }))),
   jogadores: envelope(z.array(jogador)),
+  comissao: envelope(z.array(integrante)),
   jogos: envelope(z.array(jogo).min(1)),
   'classificacao-publicada': envelope(z.array(linhaPublicada)),
   'ranking-fpf': envelope(z.array(linhaRanking)),

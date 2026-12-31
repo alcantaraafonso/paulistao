@@ -1,24 +1,30 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
 import { areaDe, AREAS } from '../areas.ts';
+import type { DefinirTitulo } from '../titulo.ts';
 
 /** Cabeçalho, menu e rodapé comuns a todas as páginas. */
 export function Moldura() {
   const { pathname } = useLocation();
   const area = areaDe(pathname);
+  const [tituloDaPagina, definirTitulo] = useState<string | null>(null);
+  const titulo = tituloDaPagina ?? area?.nome ?? 'Página não encontrada';
   const conteudo = useRef<HTMLElement>(null);
   const menu = useRef<HTMLElement>(null);
   const anterior = useRef(pathname);
 
   useEffect(() => {
-    document.title = `${area?.nome ?? 'Página não encontrada'} | Portal Paulistão 2027`;
+    document.title = `${titulo} | Portal Paulistão 2027`;
+  }, [titulo]);
+
+  useEffect(() => {
     // No celular o menu rola: mantém a área atual à vista.
     menu.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     if (anterior.current === pathname) return;
     anterior.current = pathname;
     window.scrollTo(0, 0);
     conteudo.current?.focus({ preventScroll: true });
-  }, [pathname, area]);
+  }, [pathname]);
 
   return (
     <>
@@ -40,7 +46,7 @@ export function Moldura() {
         </div>
       </header>
       <main id="conteudo" ref={conteudo} tabIndex={-1} className="container py-4">
-        <Outlet />
+        <Outlet context={definirTitulo satisfies DefinirTitulo} />
       </main>
       <footer className="container border-top py-3 small text-body-secondary">
         Portal informativo. Cada bloco indica a origem e a data dos dados.

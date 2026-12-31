@@ -95,6 +95,14 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid #257de0; outline-offset
   .classificacao tbody th { min-width: 9.5rem; max-width: 9.5rem; }
 }
 
+/* Elenco: sem colunas fixas, porque o número falta em alguns clubes. */
+.elenco { --bs-table-bg: #fff; margin: 0; }
+.elenco tr > * { padding: .4rem .75rem; vertical-align: middle; font-variant-numeric: tabular-nums; }
+.elenco thead th { font-size: .8rem; color: var(--bs-secondary-color); }
+.elenco tbody th { font-weight: 500; }
+.elenco .setor { background: var(--bs-body-bg); font-weight: 700; }
+.elenco tbody:last-child tr:last-child > * { border-bottom: 0; }
+
 /* Evolução: botões que servem de legenda e tabela com o clube fixo ao rolar. */
 .destaque, .destaque:hover { background: #fff; border: 2px solid var(--bs-border-color); }
 .destaque:hover { border-color: var(--bs-secondary-color); }

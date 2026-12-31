@@ -55,6 +55,18 @@ export const jogador = sqliteTable(
   ],
 );
 
+/** Só integrantes que a fonte confirma como atuais. A ordem é a da fonte, a partir de 1. */
+export const comissao = sqliteTable(
+  'comissao',
+  {
+    clubeId: text('clube_id').notNull().references(() => clube.id),
+    ordem: integer().notNull(),
+    nome: text().notNull(),
+    funcao: text().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.clubeId, t.ordem] })],
+);
+
 export const jogo = sqliteTable(
   'jogo',
   {

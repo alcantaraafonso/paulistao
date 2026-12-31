@@ -2,7 +2,7 @@ import { getTableColumns, notInArray, sql, type SQL } from 'drizzle-orm';
 import type { SQLiteTable } from 'drizzle-orm/sqlite-core';
 import { ErroOperacional, type Banco } from '../conexao.ts';
 import {
-  classificacaoPublicada, clube, conjuntoDados, estadio, jogador, jogo, rankingFpf, regulamento, simulacaoClassificacao, simulacaoJogo,
+  classificacaoPublicada, clube, comissao, conjuntoDados, estadio, jogador, jogo, rankingFpf, regulamento, simulacaoClassificacao, simulacaoJogo,
 } from '../schema.ts';
 import { NOMES, type Conjuntos } from './esquemas.ts';
 
@@ -33,7 +33,7 @@ export function carregarDados(banco: Banco, c: Conjuntos): void {
     if (emUso.length) throw new ErroOperacional(`Saíram dos arquivos, mas são usados em simulações salvas: ${emUso.join(', ')}. Nada foi alterado.`);
 
     // Nada aponta para estas tabelas e suas chaves vêm dos arquivos: podem ser regravadas por inteiro.
-    for (const tabela of [conjuntoDados, regulamento, jogador, classificacaoPublicada, rankingFpf]) tx.delete(tabela).run();
+    for (const tabela of [conjuntoDados, regulamento, jogador, comissao, classificacaoPublicada, rankingFpf]) tx.delete(tabela).run();
 
     // Clubes e jogos são referenciados por simulações: atualizar no lugar, sem apagar.
     // Os estádios seguem a mesma regra por causa dos jogos.
@@ -49,6 +49,7 @@ export function carregarDados(banco: Banco, c: Conjuntos): void {
       .run();
     tx.insert(regulamento).values(c.regulamento.dados).run();
     if (c.jogadores.dados.length) tx.insert(jogador).values(c.jogadores.dados).run();
+    if (c.comissao.dados.length) tx.insert(comissao).values(c.comissao.dados).run();
     if (c['classificacao-publicada'].dados.length) tx.insert(classificacaoPublicada).values(c['classificacao-publicada'].dados).run();
     if (c['ranking-fpf'].dados.length) tx.insert(rankingFpf).values(c['ranking-fpf'].dados).run();
   });

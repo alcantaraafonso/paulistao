@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import type { FastifyInstance } from 'fastify';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 import { classificacaoSchema } from '../shared/types/classificacao.ts';
+import { clubesSchema, paginaClubeSchema } from '../shared/types/clubes.ts';
 import { inicioSchema } from '../shared/types/inicio.ts';
 import { jogosSchema } from '../shared/types/jogos.ts';
 import { rankingSchema } from '../shared/types/ranking.ts';
@@ -189,6 +190,49 @@ test('ranking com os dados oficiais', async () => {
 test('falha ao consultar o ranking responde 500 sem detalhes', async () => {
   banco.$client.exec('DROP TABLE ranking_fpf');
   const r = await app.inject('/api/ranking');
+  expect(r.statusCode).toBe(500);
+  expect(r.json()).toEqual({ error: 'Erro interno. Tente novamente mais tarde.' });
+});
+
+test('clubes com banco vazio', async () => {
+  expect(clubesSchema.strict().parse((await app.inject('/api/clubes')).json())).toEqual({ clubes: [], fonte: null });
+  expect((await app.inject('/api/clubes/santos')).statusCode).toBe(404);
+});
+
+test('clubes com os dados oficiais', async () => {
+  carregarDados(banco, validarConjuntos(lerSeed()));
+  const lista = await app.inject('/api/clubes');
+  const { clubes, fonte } = clubesSchema.strict().parse(lista.json());
+  expect(clubes).toHaveLength(16);
+  expect(clubes[0]).toEqual({ id: 'botafogo', nome: 'Botafogo', sigla: null, escudo: 'botafogo.png', cidade: 'Ribeirão Preto' });
+  expect(clubes.at(-1)?.nome).toBe('São Paulo');
+  expect(fonte?.coletadoEm).toBe('2026-12-30');
+
+  const r = await app.inject('/api/clubes/santos');
+  const { clube, jogadores, comissao, fontes } = paginaClubeSchema.strict().parse(r.json());
+  expect(clube).toMatchObject({ nomeOficial: 'Santos Futebol Clube', cidade: 'Santos', fundacao: '14 de abril de 1912', site: 'https://www.santosfc.com.br/' });
+  expect(jogadores).toHaveLength(35);
+  expect(jogadores.every((j) => j.idade === null && j.gols === null && j.participacoes === null)).toBe(true);
+  expect(comissao).toEqual([{ nome: 'Cuca', funcao: 'Técnico' }]);
+  expect(Object.values(fontes).every((f) => f?.origem?.includes('sites oficiais dos clubes'))).toBe(true);
+  expect(lista.body + r.body).not.toContain('fontes/');
+
+  const novorizontino = paginaClubeSchema.parse((await app.inject('/api/clubes/novorizontino')).json());
+  expect(novorizontino.comissao).toHaveLength(30);
+  expect(novorizontino.comissao[0]).toEqual({ nome: 'Enderson Moreira', funcao: 'Técnico' });
+  expect(paginaClubeSchema.parse((await app.inject('/api/clubes/capivariano')).json()).comissao).toEqual([]);
+
+  for (const id of ['ituano', 'Santos!']) {
+    const ausente = await app.inject(`/api/clubes/${encodeURIComponent(id)}`);
+    expect(ausente.statusCode).toBe(404);
+    expect(ausente.json()).toEqual({ error: 'Clube não encontrado' });
+  }
+});
+
+test('falha ao consultar um clube responde 500 sem detalhes', async () => {
+  carregarDados(banco, validarConjuntos(lerSeed()));
+  banco.$client.exec('DROP TABLE comissao');
+  const r = await app.inject('/api/clubes/santos');
   expect(r.statusCode).toBe(500);
   expect(r.json()).toEqual({ error: 'Erro interno. Tente novamente mais tarde.' });
 });

@@ -24,6 +24,7 @@ export const FONTES = {
         escudo: z.string().nullish(),
         informacoes: z.array(z.object({ rotulo: z.string(), valor: z.string() })).default([]),
         elenco: z.array(z.object({ nome: z.string(), posicao: z.string().nullish(), numero: inteiro.nullish() })).default([]),
+        comissao: z.array(z.object({ nome: z.string(), funcao: z.string() })).default([]),
       }),
     ),
   ),
@@ -77,6 +78,19 @@ export function converterData(data: string | null): { data: string | null; inici
   return { data: diaEmSaoPaulo.format(inicio), inicioUtc: inicio.toISOString() };
 }
 
+/**
+ * Clubes cujo site ainda mostrava a comissão do técnico anterior na coleta. Deles, só o técnico é confirmado.
+ * Retirar o clube da lista quando a fonte for atualizada.
+ */
+const COMISSAO_NAO_CONFIRMADA = ['sao-paulo'];
+
+const comissaoConfirmada = ({ clube, comissao }: Fontes['institucional']['dados'][number]) =>
+  COMISSAO_NAO_CONFIRMADA.includes(clube) ? comissao.filter((i) => i.funcao === 'Técnico') : comissao;
+
+/** Quantos integrantes da comissão técnica de cada clube não são carregados por falta de confirmação. */
+export const integrantesNaoConfirmados = ({ institucional }: Fontes): { clube: string; total: number }[] =>
+  institucional.dados.map((c) => ({ clube: c.clube, total: c.comissao.length - comissaoConfirmada(c).length })).filter((c) => c.total > 0);
+
 const procedencia = (fonte: { origem: string; coletadoEm: string }, dataReferencia = fonte.coletadoEm) => ({
   origem: fonte.origem,
   coletadoEm: fonte.coletadoEm,
@@ -127,6 +141,10 @@ export function converter(fontes: Fontes): Record<keyof Conjuntos, unknown> {
           participacoes: null,
         })),
       ),
+    },
+    comissao: {
+      ...procedencia(institucional),
+      dados: institucional.dados.flatMap((c) => comissaoConfirmada(c).map(({ nome, funcao }, i) => ({ clubeId: c.clube, ordem: i + 1, nome, funcao }))),
     },
     jogos: {
       ...procedencia(jogos),

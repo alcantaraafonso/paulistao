@@ -32,12 +32,14 @@ export function validarConjuntos(brutos: Record<keyof Conjuntos, unknown>): Conj
   unicos('clubes', validos.clubes.dados.map((c) => c.id));
   unicos('estadios', validos.estadios.dados.map((e) => e.id));
   unicos('jogadores', validos.jogadores.dados.map((j) => j.id));
+  unicos('comissao', validos.comissao.dados.map((i) => `${i.clubeId}, ordem ${i.ordem}`));
   unicos('jogos', validos.jogos.dados.map((j) => j.id));
   unicos('classificacao-publicada', validos['classificacao-publicada'].dados.map((l) => `rodada ${l.rodada}, ${l.clubeId}`));
   unicos('ranking-fpf', validos['ranking-fpf'].dados.map((l) => l.nome));
   unicos('ranking-fpf', validos['ranking-fpf'].dados.flatMap((l) => l.clubeId ?? []));
 
   for (const j of validos.jogadores.dados) clubeExiste('jogadores', j.clubeId, j.nome);
+  for (const i of validos.comissao.dados) clubeExiste('comissao', i.clubeId, i.nome);
   for (const l of validos['classificacao-publicada'].dados) clubeExiste('classificacao-publicada', l.clubeId, `rodada ${l.rodada}`);
   for (const l of validos['ranking-fpf'].dados) if (l.clubeId) clubeExiste('ranking-fpf', l.clubeId, l.nome);
   for (const j of validos.jogos.dados) {
