@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { DESEMPATES } from '../../shared/classificacao/criterios.ts';
 import type { Classificacao as DadosClassificacao, Divergencia, Regulamento, RodadaClassificacao } from '../../shared/types/classificacao.ts';
-import type { Clube } from '../../shared/types/inicio.ts';
+import type { Clube } from '../../shared/types/comum.ts';
 import { EvolucaoClassificacao } from '../components/EvolucaoClassificacao.tsx';
 import { Origem } from '../components/Origem.tsx';
 import { TabelaClassificacao } from '../components/TabelaClassificacao.tsx';

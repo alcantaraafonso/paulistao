@@ -1,8 +1,8 @@
 import { classificar, type Resultado } from '../../shared/classificacao/classificar.ts';
 import {
-  CAMPOS_COMPARADOS, type Classificacao, type Divergencia, type Fonte, type LinhaClassificacao, type Regulamento, type RodadaClassificacao,
+  CAMPOS_COMPARADOS, type Classificacao, type Divergencia, type LinhaClassificacao, type Regulamento, type RodadaClassificacao,
 } from '../../shared/types/classificacao.ts';
-import type { Clube } from '../../shared/types/inicio.ts';
+import type { Clube, Fonte } from '../../shared/types/comum.ts';
 import type { ClassificacaoRepository, JogoDaFase, LinhaPublicada } from '../repositories/classificacao-repository.ts';
 import type { ProcedenciaRepository } from '../repositories/procedencia-repository.ts';
 import { semCaminhos } from './origem.ts';

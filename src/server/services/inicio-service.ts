@@ -1,7 +1,8 @@
-import type { Inicio, Jogo, Resumo } from '../../shared/types/inicio.ts';
+import type { Inicio, Resumo } from '../../shared/types/inicio.ts';
 import type { JogoRegistrado, JogosRepository } from '../repositories/jogos-repository.ts';
 import type { ProcedenciaRepository } from '../repositories/procedencia-repository.ts';
 import type { RankingRepository } from '../repositories/ranking-repository.ts';
+import { diaEmSaoPaulo, doMaisRecente, encerrado, pendente, porNome, proximosJogos, semResultado } from './jogos.ts';
 import { semCaminhos } from './origem.ts';
 
 const MAXIMO_DE_JOGOS = 8;
@@ -20,7 +21,7 @@ interface Dependencias {
 
 export function criarInicioService({ jogos, ranking, procedencia, clubesDestaque, agora }: Dependencias): InicioService {
   function montarJogos(todos: JogoRegistrado[], hoje: string): Inicio['jogos'] {
-    const proximos = todos.filter((j) => pendente(j) && !jaPassou(j, hoje)).sort(porInicio);
+    const proximos = proximosJogos(todos, hoje);
     const escolhidos = proximos.length ? proximos : todos.filter(encerrado).sort(doMaisRecente);
     const fonte = procedencia.buscar('jogos');
     return {
@@ -50,36 +51,13 @@ export function criarInicioService({ jogos, ranking, procedencia, clubesDestaque
       const hoje = diaEmSaoPaulo(agora());
       return {
         resumo: resumir(todos, jogos.listarFases(), jogos.contarClubes()),
-        jogosSemResultado: todos.filter((j) => pendente(j) && jaPassou(j, hoje)).length,
+        jogosSemResultado: semResultado(todos, hoje).length,
         jogos: montarJogos(todos, hoje),
         ranking: montarRanking(),
       };
     },
   };
 }
-
-const pendente = (j: Jogo) => j.situacao === 'agendada' || j.situacao === 'em_andamento';
-const encerrado = (j: Jogo) => j.situacao === 'encerrada';
-const jaPassou = (j: Jogo, hoje: string) => j.data !== null && j.data < hoje;
-
-/** Dia no formato AAAA-MM-DD, o mesmo da coluna `data` dos jogos. */
-const diaEmSaoPaulo = (instante: Date) => instante.toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
-
-const porNome = (a: string, b: string) => a.localeCompare(b, 'pt-BR');
-const comparar = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
-
-/** Compara dois valores no sentido indicado, sempre com os ausentes por último. */
-function ausentePorUltimo(a: string | null, b: string | null, sentido: 1 | -1): number {
-  if (a === null || b === null) return Number(a === null) - Number(b === null);
-  return sentido * comparar(a, b);
-}
-
-const ordenarPorInicio = (sentido: 1 | -1) => (a: Jogo, b: Jogo) =>
-  ausentePorUltimo(a.data, b.data, sentido) ||
-  ausentePorUltimo(a.inicioUtc, b.inicioUtc, sentido) ||
-  porNome(a.mandante.nome, b.mandante.nome);
-const porInicio = ordenarPorInicio(1);
-const doMaisRecente = ordenarPorInicio(-1);
 
 function resumir(jogos: JogoRegistrado[], fases: string[], clubes: number): Resumo | null {
   const atual = rodadaAtual(jogos, fases);

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Clube } from '../../shared/types/inicio.ts';
+import type { Clube } from '../../shared/types/comum.ts';
 
 /** Imagem decorativa: o nome do clube deve estar sempre ao lado. */
 export function Escudo({ clube }: { clube: Clube }) {

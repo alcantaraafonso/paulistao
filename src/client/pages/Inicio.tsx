@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import type { Inicio as DadosInicio, Resumo } from '../../shared/types/inicio.ts';
+import { AvisoDesatualizado } from '../components/AvisoDesatualizado.tsx';
 import { BarChart } from '../components/BarChart.tsx';
 import { ListaJogos } from '../components/ListaJogos.tsx';
 import { formatarDia } from '../formatacao.ts';
@@ -63,18 +64,13 @@ function Hero({ resumo, jogosSemResultado }: { resumo: Resumo | null; jogosSemRe
   );
 }
 
-function Andamento({ resumo, jogosSemResultado: pendentes }: { resumo: Resumo; jogosSemResultado: number }) {
+function Andamento({ resumo, jogosSemResultado }: { resumo: Resumo; jogosSemResultado: number }) {
   return (
     <>
       <p className="hero-rodada">
         {resumo.fase}, rodada {resumo.rodada}
       </p>
-      {pendentes > 0 && (
-        <p className="alert alert-warning" role="note">
-          <strong>Os dados podem estar desatualizados.</strong>{' '}
-          {pendentes === 1 ? '1 jogo com data passada está sem resultado.' : `${pendentes} jogos com data passada estão sem resultado.`}
-        </p>
-      )}
+      <AvisoDesatualizado jogosSemResultado={jogosSemResultado} />
       <dl className="numeros">
         <Numero rotulo="Jogos encerrados" valor={`${resumo.jogosEncerrados} de ${resumo.totalJogos}`} />
         <Numero rotulo="Gols" valor={resumo.gols} />

@@ -1,6 +1,6 @@
 import { count, eq } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/sqlite-core';
-import type { Jogo } from '../../shared/types/inicio.ts';
+import type { Jogo } from '../../shared/types/comum.ts';
 import type { Banco } from '../db/conexao.ts';
 import { clube, estadio, jogo, regulamento } from '../db/schema.ts';
 

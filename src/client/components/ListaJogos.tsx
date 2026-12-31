@@ -1,4 +1,4 @@
-import type { Clube, Jogo } from '../../shared/types/inicio.ts';
+import type { Clube, Jogo } from '../../shared/types/comum.ts';
 import { formatarInicio } from '../formatacao.ts';
 import { Escudo } from './Escudo.tsx';
 
@@ -9,14 +9,14 @@ const SITUACOES: Record<Jogo['situacao'], string> = {
   adiada: 'Adiado',
 };
 
-export function ListaJogos({ jogos }: { jogos: Jogo[] }) {
+export function ListaJogos({ jogos, mostrarFase = false }: { jogos: Jogo[]; mostrarFase?: boolean }) {
   return (
     <ul className="list-group">
       {jogos.map((jogo) => (
         <li key={jogo.id} className="list-group-item py-3">
           <div className="d-flex flex-wrap column-gap-3 small text-body-secondary">
             <span>{formatarInicio(jogo.data, jogo.inicioUtc)}</span>
-            <span>Rodada {jogo.rodada}</span>
+            <span>{mostrarFase ? `${jogo.fase}, rodada ${jogo.rodada}` : `Rodada ${jogo.rodada}`}</span>
             <strong className="text-body">{SITUACOES[jogo.situacao]}</strong>
           </div>
           <div className="confronto my-1">

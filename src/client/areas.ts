@@ -8,7 +8,7 @@ export interface Area {
 /** Áreas do menu principal, na ordem do PRD. */
 export const AREAS: readonly Area[] = [
   { caminho: '/', nome: 'Início', exata: true },
-  { caminho: '/jogos', nome: 'Jogos' },
+  { caminho: '/jogos', nome: 'Jogos', exata: true },
   { caminho: '/classificacao', nome: 'Classificação', exata: true },
   { caminho: '/simulador', nome: 'Simulador' },
   { caminho: '/analises', nome: 'Análises' },

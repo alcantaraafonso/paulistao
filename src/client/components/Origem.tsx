@@ -1,4 +1,4 @@
-import type { Fonte } from '../../shared/types/classificacao.ts';
+import type { Fonte } from '../../shared/types/comum.ts';
 import { formatarDia } from '../formatacao.ts';
 
 /** Fonte e datas de um conjunto de dados. */

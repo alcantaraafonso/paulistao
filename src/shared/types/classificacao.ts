@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { CRITERIOS } from '../classificacao/criterios.ts';
-import { clubeSchema } from './inicio.ts';
+import { clubeSchema, fonteSchema } from './comum.ts';
 
 const inteiro = z.number().int();
 const contagem = inteiro.nonnegative();
@@ -32,8 +32,6 @@ export const linhaSchema = z.object({
 
 export const CAMPOS_COMPARADOS = ['posicao', 'pontos', 'jogos', 'vitorias', 'empates', 'derrotas', 'golsPro', 'golsContra', 'saldoGols'] as const;
 
-const fonteSchema = z.object({ origem: z.string().nullable(), coletadoEm: z.string().nullable(), dataReferencia: z.string().nullable() }).nullable();
-
 export const classificacaoSchema = z.object({
   /** Por que não há classificação. */
   motivo: z.enum(['sem-regulamento', 'sem-clubes', 'sem-jogos']).nullable(),
@@ -64,4 +62,3 @@ export type LinhaClassificacao = z.infer<typeof linhaSchema>;
 export type Classificacao = z.infer<typeof classificacaoSchema>;
 export type RodadaClassificacao = Classificacao['rodadas'][number];
 export type Divergencia = RodadaClassificacao['divergencias'][number];
-export type Fonte = Classificacao['fontes']['jogos'];

@@ -1,29 +1,7 @@
 import { z } from 'zod';
+import { clubeSchema, jogoSchema } from './comum.ts';
 
 const inteiro = z.number().int().nonnegative();
-
-export const clubeSchema = z.object({
-  id: z.string(),
-  nome: z.string(),
-  sigla: z.string().nullable(),
-  escudo: z.string().nullable(),
-});
-
-export const jogoSchema = z.object({
-  id: z.string(),
-  fase: z.string(),
-  rodada: z.number().int().positive(),
-  /** Dia do jogo em São Paulo (AAAA-MM-DD). */
-  data: z.string().nullable(),
-  /** Início em UTC; nulo quando o horário não foi definido. */
-  inicioUtc: z.string().nullable(),
-  situacao: z.enum(['agendada', 'em_andamento', 'encerrada', 'adiada']),
-  mandante: clubeSchema,
-  visitante: clubeSchema,
-  golsMandante: inteiro.nullable(),
-  golsVisitante: inteiro.nullable(),
-  estadio: z.string().nullable(),
-});
 
 export const inicioSchema = z.object({
   /** Nulo quando não há jogos carregados. */
@@ -54,7 +32,5 @@ export const inicioSchema = z.object({
   }),
 });
 
-export type Clube = z.infer<typeof clubeSchema>;
-export type Jogo = z.infer<typeof jogoSchema>;
 export type Inicio = z.infer<typeof inicioSchema>;
 export type Resumo = NonNullable<Inicio['resumo']>;

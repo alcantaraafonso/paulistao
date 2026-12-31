@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import type { Fonte, RodadaClassificacao } from '../../shared/types/classificacao.ts';
-import type { Clube } from '../../shared/types/inicio.ts';
+import type { RodadaClassificacao } from '../../shared/types/classificacao.ts';
+import type { Clube, Fonte } from '../../shared/types/comum.ts';
 import { alternarDestaque, destaquesIniciais, linhasDoClube, montarEvolucao, type RodadaDaEvolucao } from '../evolucao.ts';
 import { formatarFaixa } from '../formatacao.ts';
 import { LineChart, type Serie } from './LineChart.tsx';

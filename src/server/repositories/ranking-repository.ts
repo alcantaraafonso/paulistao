@@ -1,5 +1,5 @@
 import { eq, inArray } from 'drizzle-orm';
-import type { Clube } from '../../shared/types/inicio.ts';
+import type { Clube } from '../../shared/types/comum.ts';
 import type { Banco } from '../db/conexao.ts';
 import { clube, rankingFpf } from '../db/schema.ts';
 

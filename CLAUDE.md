@@ -102,6 +102,8 @@ Todo o código-fonte do portal fica em `src/`. Na raiz ficam apenas arquivos de 
     │   ├── areas.ts       # áreas do menu
     │   ├── formatacao.ts  # datas, horários e faixas de posições
     │   ├── evolucao.ts    # posições por rodada e clubes em destaque
+    │   ├── filtros-jogos.ts # filtros e agrupamento da página de jogos
+    │   ├── consulta.ts    # consulta à API, com carregamento e erro
     │   ├── estilo.css     # identidade visual, além do Bootstrap
     │   ├── public/        # arquivos estáticos (escudos)
     │   ├── pages/
@@ -169,8 +171,11 @@ Variáveis de ambiente: `PORT` (padrão `3000`) e `DATABASE_PATH` (padrão `./da
 
 ### Jogos (`/jogos`)
 
-- Listagem ordenada por data
-- Informações do estádio
+- Listagem de todas as partidas, ordenada por data e agrupada por dia
+- Placar, situação, fase, rodada e estádio, quando conhecidos
+- Filtros por fase, rodada, clube e data, guardados no endereço da página
+- Acesso direto aos próximos jogos
+- Origem dos dados e aviso sobre o que falta
 
 ### Classificação (`/classificacao`)
 

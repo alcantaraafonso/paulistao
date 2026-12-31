@@ -5,6 +5,7 @@ import type { FastifyInstance } from 'fastify';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 import { classificacaoSchema } from '../shared/types/classificacao.ts';
 import { inicioSchema } from '../shared/types/inicio.ts';
+import { jogosSchema } from '../shared/types/jogos.ts';
 import { statusSchema } from '../shared/types/status.ts';
 import { criarApp } from './app.ts';
 import { migrarBanco, type Banco } from './db/conexao.ts';
@@ -131,6 +132,35 @@ test('classificação com os dados oficiais, antes da estreia', async () => {
 test('falha ao montar a classificação responde 500 sem detalhes', async () => {
   banco.$client.exec('DROP TABLE regulamento');
   const r = await app.inject('/api/classificacao');
+  expect(r.statusCode).toBe(500);
+  expect(r.json()).toEqual({ error: 'Erro interno. Tente novamente mais tarde.' });
+});
+
+test('jogos com banco vazio', async () => {
+  const r = await app.inject('/api/jogos');
+  expect(r.statusCode).toBe(200);
+  expect(jogosSchema.strict().parse(r.json())).toEqual({ fases: [], jogos: [], proximos: [], jogosSemResultado: 0, fonte: null });
+});
+
+test('jogos com os dados oficiais, antes da estreia', async () => {
+  carregarDados(banco, validarConjuntos(lerSeed()));
+  const r = await app.inject('/api/jogos');
+  const { fases, jogos, proximos, jogosSemResultado, fonte } = jogosSchema.strict().parse(r.json());
+  expect(fases).toEqual(['Primeira Fase']);
+  expect(jogos).toHaveLength(64);
+  expect(jogos[0]).toMatchObject({ data: '2027-01-09', mandante: { nome: 'Corinthians' }, visitante: { nome: 'Novorizontino' }, estadio: 'Neo Química Arena' });
+  expect(jogos.at(-1)?.data).toBe('2027-02-14');
+  expect(jogos.filter((j) => j.data === '2027-01-24').at(-1)).toMatchObject({ mandante: { nome: 'Palmeiras' }, inicioUtc: null });
+  expect(jogos.filter((j) => !j.estadio)).toHaveLength(49);
+  expect(proximos).toEqual(jogos.map((j) => j.id));
+  expect(jogosSemResultado).toBe(0);
+  expect(fonte).toEqual({ origem: 'Tabela de Jogos do Paulistão 2027; estádios conforme sites dos clubes e o Terra', coletadoEm: '2026-12-30', dataReferencia: '2026-12-30' });
+  expect(r.body).not.toContain('fontes/');
+});
+
+test('falha ao listar os jogos responde 500 sem detalhes', async () => {
+  banco.$client.exec('DROP TABLE regulamento');
+  const r = await app.inject('/api/jogos');
   expect(r.statusCode).toBe(500);
   expect(r.json()).toEqual({ error: 'Erro interno. Tente novamente mais tarde.' });
 });

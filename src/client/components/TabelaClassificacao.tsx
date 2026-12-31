@@ -1,7 +1,7 @@
 import type { CriterioDesempate } from '../../shared/classificacao/criterios.ts';
 import { zonaDe } from '../../shared/classificacao/classificar.ts';
 import type { LinhaClassificacao, Zona } from '../../shared/types/classificacao.ts';
-import type { Clube } from '../../shared/types/inicio.ts';
+import type { Clube } from '../../shared/types/comum.ts';
 import { formatarFaixa } from '../formatacao.ts';
 import { Escudo } from './Escudo.tsx';
 
