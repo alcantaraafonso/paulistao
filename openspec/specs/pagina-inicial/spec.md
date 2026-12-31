@@ -19,7 +19,7 @@ A página inicial DEVE (MUST) abrir com o nome do campeonato, a fase e a rodada 
 
 #### Scenario: Jogos não carregados
 - **WHEN** o ranking está carregado, mas não há jogos no banco
-- **THEN** a página mostra só o nome do campeonato, sem fase, rodada ou números, e o bloco de jogos informa que não há jogos para exibir
+- **THEN** a página mostra só o nome e a imagem do campeonato, sem fase, rodada ou números, e o bloco de jogos informa que não há jogos para exibir
 
 ### Requirement: Rodada atual
 A rodada atual DEVE (MUST) ser a primeira com jogos agendados ou em andamento. Jogos adiados não contam, e jogos remarcados não fazem uma rodada antiga voltar a ser a atual, salvo se só restarem jogos remarcados: vale então a menor rodada entre eles. Sem jogos a realizar, vale a última rodada.
@@ -167,3 +167,34 @@ A página inicial DEVE (MUST) ser legível e utilizável em telas a partir de 36
 #### Scenario: Celular
 - **WHEN** a página é aberta em uma tela de 360 px
 - **THEN** os blocos ficam empilhados, e nomes, placares e valores do gráfico permanecem visíveis
+
+### Requirement: Imagem do campeonato
+A apresentação do campeonato DEVE (MUST) mostrar a marca "Paulistão 2027" sobre um fundo em degradê azul, inteira, sem distorção e sem borda visível entre a marca e o fundo. O nome do campeonato e os demais dados continuam em texto, sem ficar sobre a imagem.
+
+#### Scenario: Computador
+- **WHEN** a página é aberta em uma tela de 1240 px
+- **THEN** a imagem aparece à direita do nome, da rodada e dos números, com a marca inteira visível
+
+#### Scenario: Celular
+- **WHEN** a página é aberta em uma tela de 360 px
+- **THEN** a imagem aparece acima do nome do campeonato, na largura disponível e sem causar rolagem horizontal
+
+#### Scenario: Aviso de resultados pendentes
+- **WHEN** o aviso de resultados pendentes é exibido junto da rodada
+- **THEN** a imagem mantém a proporção e continua inteira
+
+#### Scenario: Consulta em andamento ou com falha
+- **WHEN** os dados estão sendo carregados ou a consulta falha
+- **THEN** a imagem e o nome do campeonato continuam visíveis
+
+#### Scenario: Carregamento da imagem
+- **WHEN** a imagem ainda não terminou de carregar
+- **THEN** o espaço dela já está reservado, e o conteúdo não muda de lugar quando ela aparece
+
+#### Scenario: Imagem indisponível
+- **WHEN** a imagem não carrega
+- **THEN** ela some do hero sem deixar um espaço vazio, e o nome e os dados continuam visíveis
+
+#### Scenario: Leitor de tela
+- **WHEN** a página é lida por uma tecnologia assistiva
+- **THEN** o nome do campeonato é lido uma única vez, pelo título, e a imagem é ignorada
