@@ -101,6 +101,7 @@ Todo o código-fonte do portal fica em `src/`. Na raiz ficam apenas arquivos de 
     │   ├── main.tsx       # rotas da interface
     │   ├── areas.ts       # áreas do menu
     │   ├── formatacao.ts  # datas, horários e faixas de posições
+    │   ├── evolucao.ts    # posições por rodada e clubes em destaque
     │   ├── estilo.css     # identidade visual, além do Bootstrap
     │   ├── public/        # arquivos estáticos (escudos)
     │   ├── pages/
@@ -177,6 +178,7 @@ Variáveis de ambiente: `PORT` (padrão `3000`) e `DATABASE_PATH` (padrão `./da
 - Zonas de classificação e de rebaixamento, com legenda
 - Critérios de desempate na ordem do regulamento
 - Consulta da classificação ao fim de cada rodada já disputada
+- Gráfico de linhas com a evolução da posição de cada clube, destaque para até três e os mesmos dados em tabela
 - Rodada considerada, origem e data dos dados
 
 ### Clubes (`/clubes` e `/clubes/:id`)
@@ -348,8 +350,8 @@ Carregados por seed a partir de arquivos JSON em `src/server/db/seed/`: regulame
 
 ## Gráficos
 
-- Usar Chart.js diretamente, encapsulado em um componente React reutilizável (`components/BarChart.tsx`) que recebe rótulos e valores por props.
-- O componente não conhece o Ranking FPF, para servir a outras estatísticas.
+- Usar Chart.js diretamente, encapsulado em componentes React reutilizáveis que recebem rótulos e valores por props: `components/BarChart.tsx` (barras) e `components/LineChart.tsx` (linhas).
+- Os componentes de gráfico não conhecem o Ranking FPF nem a classificação, para servir a outras estatísticas.
 - Destruir a instância do gráfico ao desmontar o componente.
 - Registrar somente os módulos do Chart.js utilizados.
 

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { DESEMPATES } from '../../shared/classificacao/criterios.ts';
-import type { Classificacao as DadosClassificacao, Divergencia, Fonte, Regulamento, RodadaClassificacao } from '../../shared/types/classificacao.ts';
+import type { Classificacao as DadosClassificacao, Divergencia, Regulamento, RodadaClassificacao } from '../../shared/types/classificacao.ts';
 import type { Clube } from '../../shared/types/inicio.ts';
+import { EvolucaoClassificacao } from '../components/EvolucaoClassificacao.tsx';
+import { Origem } from '../components/Origem.tsx';
 import { TabelaClassificacao } from '../components/TabelaClassificacao.tsx';
-import { formatarDia } from '../formatacao.ts';
 import { buscarClassificacao } from '../services/classificacao.ts';
 
 type Consulta = { fase: 'carregando' } | { fase: 'erro' } | { fase: 'pronta'; dados: DadosClassificacao };
@@ -77,6 +78,7 @@ function Conteudo({ dados: { motivo, regulamento, rodadaInicial, clubes, rodadas
           <Origem nome="Regras" fonte={fontes.regulamento} />
         </section>
       )}
+      {atual && <EvolucaoClassificacao rodadas={rodadas} rodadaInicial={rodadaInicial} clubes={clubes} fontePublicada={fontes.classificacaoPublicada} />}
       {regulamento && <Regras regulamento={regulamento} />}
     </>
   );
@@ -124,16 +126,6 @@ function AvisosDaPublicada({ rodada: { rodada, tipo, comResultado, divergencias 
         ))}
       </ul>
     </div>
-  );
-}
-
-function Origem({ nome, fonte }: { nome: string; fonte: Fonte }) {
-  if (!fonte?.origem) return null;
-  return (
-    <p className="small text-body-secondary mb-1">
-      {nome}: {fonte.origem}.{fonte.coletadoEm && ` Coleta em ${formatarDia(fonte.coletadoEm)}.`}
-      {fonte.dataReferencia && ` Referência em ${formatarDia(fonte.dataReferencia)}.`}
-    </p>
   );
 }
 

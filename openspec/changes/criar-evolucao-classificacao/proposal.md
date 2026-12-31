@@ -8,12 +8,13 @@ A tabela mostra a situação de uma rodada, mas não a trajetória dos clubes. A
 
 - Acrescentar à página `/classificacao` a seção "Evolução da classificação", com:
   - gráfico de linhas com a posição dos 16 clubes em cada rodada;
-  - destaque para até três clubes, escolhidos pelo visitante;
-  - tabela com as mesmas posições.
+  - destaque para até três clubes, escolhidos pelo visitante, com cor e marcador próprios;
+  - tabela com as mesmas posições;
+  - indicação das rodadas publicadas pela FPF, com a fonte, e das rodadas incompletas.
 - Criar um componente reutilizável de gráfico de linhas.
-- Incluir o gráfico no escopo da Classificação no `CLAUDE.md`, que hoje não o cita.
+- Atualizar o `CLAUDE.md`: escopo da Classificação, que hoje não cita o gráfico, seção de gráficos e estrutura de pastas.
 
-**Depende de `criar-classificacao`**, que deve ser implementada e arquivada antes: ela cria a página, a API e a spec `classificacao`.
+**Depende de `criar-classificacao`**, já implementada e arquivada: ela criou a página, a API e a spec `classificacao`.
 
 ### Fora desta mudança
 
@@ -29,11 +30,11 @@ Nenhuma.
 
 ### Modified Capabilities
 
-- `classificacao`: novo requisito de evolução das posições.
+- `classificacao`: novos requisitos de evolução das posições, clubes em destaque, e origem e rodadas incompletas na evolução.
 
 ## Impact
 
-- **Interface:** novos componentes de evolução e de gráfico de linhas; nova seção em `pages/Classificacao.tsx`.
+- **Interface:** novos componentes de evolução e de gráfico de linhas; nova seção em `pages/Classificacao.tsx`, de onde a linha de fonte e datas passa para um componente próprio.
 - **API, servidor e banco:** sem mudança. `GET /api/classificacao` já entrega todas as rodadas.
 - **Dependências:** nenhuma nova. Usa o Chart.js já instalado.
 - **Documentação:** `CLAUDE.md`.
