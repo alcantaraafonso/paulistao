@@ -44,30 +44,44 @@ export function Inicio() {
   );
 }
 
-function Hero({ resumo, jogosSemResultado: pendentes }: { resumo: Resumo | null; jogosSemResultado: number }) {
+function Hero({ resumo, jogosSemResultado }: { resumo: Resumo | null; jogosSemResultado: number }) {
+  const [semMarca, setSemMarca] = useState(false);
   return (
     <section className="hero mb-4">
-      <h1>Campeonato Paulista 2027</h1>
-      {resumo && (
-        <>
-          <p className="hero-rodada">
-            {resumo.fase}, rodada {resumo.rodada}
-          </p>
-          {pendentes > 0 && (
-            <p className="alert alert-warning" role="note">
-              <strong>Os dados podem estar desatualizados.</strong>{' '}
-              {pendentes === 1 ? '1 jogo com data passada está sem resultado.' : `${pendentes} jogos com data passada estão sem resultado.`}
-            </p>
-          )}
-          <dl className="numeros">
-            <Numero rotulo="Jogos encerrados" valor={`${resumo.jogosEncerrados} de ${resumo.totalJogos}`} />
-            <Numero rotulo="Gols" valor={resumo.gols} />
-            <Numero rotulo="Clubes" valor={resumo.clubes} />
-            <Numero rotulo="Adiados" valor={resumo.adiados} />
-          </dl>
-        </>
-      )}
+      <div className="row g-4 align-items-center">
+        <div className={semMarca ? 'col-12' : 'col-lg-7'}>
+          <h1>Campeonato Paulista 2027</h1>
+          {resumo && <Andamento resumo={resumo} jogosSemResultado={jogosSemResultado} />}
+        </div>
+        {!semMarca && (
+          <div className="col-lg-5 order-first order-lg-last">
+            <img className="img-fluid" src="/marca-paulistao-2027.png" width={872} height={103} alt="" onError={() => setSemMarca(true)} />
+          </div>
+        )}
+      </div>
     </section>
+  );
+}
+
+function Andamento({ resumo, jogosSemResultado: pendentes }: { resumo: Resumo; jogosSemResultado: number }) {
+  return (
+    <>
+      <p className="hero-rodada">
+        {resumo.fase}, rodada {resumo.rodada}
+      </p>
+      {pendentes > 0 && (
+        <p className="alert alert-warning" role="note">
+          <strong>Os dados podem estar desatualizados.</strong>{' '}
+          {pendentes === 1 ? '1 jogo com data passada está sem resultado.' : `${pendentes} jogos com data passada estão sem resultado.`}
+        </p>
+      )}
+      <dl className="numeros">
+        <Numero rotulo="Jogos encerrados" valor={`${resumo.jogosEncerrados} de ${resumo.totalJogos}`} />
+        <Numero rotulo="Gols" valor={resumo.gols} />
+        <Numero rotulo="Clubes" valor={resumo.clubes} />
+        <Numero rotulo="Adiados" valor={resumo.adiados} />
+      </dl>
+    </>
   );
 }
 
