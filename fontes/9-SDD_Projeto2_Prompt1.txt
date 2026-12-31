@@ -1,0 +1,103 @@
+Contexto:
+Já existe um protótipo em JavaScript na raiz do projeto
+(pastas src, public, config, demo e test), que serve de referência
+para telas e regras, e um arquivo CLAUDE.md, também na raiz, contendo
+as decisões arquiteturais, os requisitos globais e as regras de negócio
+do projeto. Os dados já convertidos estão em fontes/dados. O ranking dos
+clubes está em fontes/dados/cbf/ranking.json, convertido de
+fontes/ranking-da-fpf-e-clubes-paulistas-2027.md.
+
+Objetivo:
+Criar a fundação da aplicação utilizando Node.js, TypeScript, Fastify,
+React com Vite, Drizzle ORM e SQLite.
+
+Escopo desta especificação:
+- Mover o protótipo, sem alterar seu comportamento, para a pasta
+  prototipo, ajustando os caminhos para que ele continue funcionando
+  e seus testes continuem passando. As pastas fontes e docs ficam na raiz
+- Criar o projeto Portal Paulistão 2027, com um único package.json
+  e os scripts definidos no CLAUDE.md
+- Configurar TypeScript em modo strict
+- Configurar Fastify, servindo a API em /api e a SPA na mesma porta
+- Configurar React, React Router, Vite e Bootstrap 5, com uma página
+  inicial provisória que confirme a comunicação com a API
+- Configurar SQLite com better-sqlite3 e Drizzle ORM
+- Configurar Vitest
+- Definir a estrutura inicial de pastas (seção "Estrutura proposta"
+  do CLAUDE.md)
+- Criar o schema do banco e a primeira migration
+- Criar as entidades iniciais:
+  - Regulamento (pontuação, critérios de desempate e zonas)
+  - Clube
+  - Estadio
+  - Jogador
+  - Jogo (com rodada, situação, placar e cartões)
+  - ClassificacaoPublicada (tabela divulgada pela FPF)
+  - RankingFpf (nome do clube, posição em SP, posição no Brasil, pontos
+    e variação; vínculo opcional com Clube, pois há clubes fora do
+    Paulistão)
+  - Simulacao
+  - SimulacaoJogo
+  - SimulacaoClassificacao
+- Criar o seed com os dados iniciais
+- Configurar a injeção de dependência manual em app.ts
+- Preparar a aplicação para futuras funcionalidades
+
+Requisitos importantes:
+
+- A aplicação utilizará um projeto único e, em produção, um único
+  processo Node
+- O backend seguirá as camadas routes, services e repositories
+- O código em src/shared deve ser puro, sem React, Node ou banco
+- A primeira fase tem tabela única com 16 clubes: não criar entidade
+  Grupo
+- Pontuação, desempates e zonas são dados do regulamento, não constantes
+  no código
+- O Ranking FPF será exibido futuramente através de Chart.js, em um
+  componente React reutilizável. A pontuação é a do Ranking Nacional de
+  Clubes (RNC) da CBF para 2027, atualizado em 07/12/2026, e não um
+  ranking próprio da FPF: registrar essa origem junto aos dados
+- As simulações deverão ser persistidas em tabelas próprias no SQLite,
+  associadas ao identificador anônimo do navegador, sem alterar os
+  dados oficiais
+- O schema será alterado somente por migrations
+- Os dados iniciais do Paulistão serão carregados através do seed, a
+  partir de arquivos JSON em src/server/db/seed gerados com base em
+  fontes/dados, com a fonte e a data de referência de cada conjunto
+- O seed poderá ser executado várias vezes sem duplicar dados nem apagar
+  simulações
+- Não inventar dados. O que faltar fica nulo ou vazio, com aviso. Hoje
+  faltam:
+  - pontuação de Capivariano, Juventus e Noroeste no ranking
+  - posições e variação de Velo Clube, XV de Piracicaba, Santo André e
+    Primavera no ranking (há somente os pontos)
+  - data de nascimento dos jogadores (há somente a idade em 2026, e
+    não para todos)
+  - gols marcados e participações dos jogadores no Paulistão
+  - estádio da maioria dos jogos
+  - resultados, cartões e classificação publicada, que dependem do
+    início do campeonato
+
+Critérios de aceite:
+
+- npm run dev, npm run build e npm start funcionam
+- npm run db:migrate e npm run db:seed criam e carregam o banco com
+  16 clubes, 398 jogadores, 64 jogos em 8 rodadas e 19 clubes no
+  ranking, dos quais 13 disputam o Paulistão 2027
+- Executar o seed duas vezes mantém as mesmas quantidades e preserva
+  as simulações existentes
+- Uma rota /api inexistente responde 404 em JSON
+- npm run typecheck e npm test passam
+
+Fora do escopo desta especificação:
+
+- Implementação da Landing Page
+- Implementação da página de Jogos
+- Implementação da página de Classificação e do cálculo da classificação
+- Implementação das páginas dos Clubes
+- Implementação da página do Ranking FPF
+- Implementação do Simulador
+- Simulação do mata-mata
+- Integração com APIs externas
+- Área administrativa
+- Autenticação

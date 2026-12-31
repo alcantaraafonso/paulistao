@@ -1,0 +1,156 @@
+{
+  "origem": "Ranking Nacional de Clubes (RNC) 2027 da CBF, conforme fontes/ranking-da-fpf-e-clubes-paulistas-2027.md",
+  "coletadoEm": "2026-12-31",
+  "dados": {
+    "nome": "Ranking Nacional de Clubes (RNC) da CBF para 2027",
+    "referencia": "2026-12-07",
+    "linhas": [
+      {
+        "nome": "Palmeiras",
+        "posicaoSP": 1,
+        "posicaoBR": 2,
+        "pontos": 15480,
+        "variacao": 1,
+        "clube": "palmeiras"
+      },
+      {
+        "nome": "Corinthians",
+        "posicaoSP": 2,
+        "posicaoBR": 3,
+        "pontos": 14206,
+        "variacao": -1,
+        "clube": "corinthians"
+      },
+      {
+        "nome": "São Paulo",
+        "posicaoSP": 3,
+        "posicaoBR": 10,
+        "pontos": 12442,
+        "variacao": -5,
+        "clube": "sao-paulo"
+      },
+      {
+        "nome": "Santos",
+        "posicaoSP": 4,
+        "posicaoBR": 14,
+        "pontos": 10272,
+        "variacao": 2,
+        "clube": "santos"
+      },
+      {
+        "nome": "Red Bull Bragantino",
+        "posicaoSP": 5,
+        "posicaoBR": 15,
+        "pontos": 10248,
+        "variacao": 0,
+        "clube": "red-bull-bragantino"
+      },
+      {
+        "nome": "Mirassol",
+        "posicaoSP": 6,
+        "posicaoBR": 19,
+        "pontos": 7854,
+        "variacao": 9,
+        "clube": "mirassol"
+      },
+      {
+        "nome": "Novorizontino",
+        "posicaoSP": 7,
+        "posicaoBR": 30,
+        "pontos": 5609,
+        "variacao": 2,
+        "clube": "novorizontino"
+      },
+      {
+        "nome": "Botafogo-SP",
+        "posicaoSP": 8,
+        "posicaoBR": 37,
+        "pontos": 4059,
+        "variacao": -3,
+        "clube": "botafogo"
+      },
+      {
+        "nome": "Ponte Preta",
+        "posicaoSP": 9,
+        "posicaoBR": 38,
+        "pontos": 4009,
+        "variacao": 0
+      },
+      {
+        "nome": "São Bernardo FC",
+        "posicaoSP": 10,
+        "posicaoBR": 43,
+        "pontos": 3266,
+        "variacao": 15,
+        "clube": "sao-bernardo"
+      },
+      {
+        "nome": "Ituano",
+        "posicaoSP": 11,
+        "posicaoBR": 48,
+        "pontos": 2785,
+        "variacao": -7
+      },
+      {
+        "nome": "Guarani",
+        "posicaoSP": 12,
+        "posicaoBR": 49,
+        "pontos": 2767,
+        "variacao": -4,
+        "clube": "guarani"
+      },
+      {
+        "nome": "Ferroviária",
+        "posicaoSP": 13,
+        "posicaoBR": 54,
+        "pontos": 2389,
+        "variacao": 0,
+        "clube": "ferroviaria"
+      },
+      {
+        "nome": "Inter de Limeira",
+        "posicaoSP": 14,
+        "posicaoBR": 83,
+        "pontos": 1451,
+        "variacao": 7
+      },
+      {
+        "nome": "Portuguesa",
+        "posicaoSP": 15,
+        "posicaoBR": 93,
+        "pontos": 1148,
+        "variacao": 39,
+        "clube": "portuguesa"
+      },
+      {
+        "nome": "Velo Clube",
+        "posicaoSP": null,
+        "posicaoBR": null,
+        "pontos": 380,
+        "variacao": null
+      },
+      {
+        "nome": "XV de Piracicaba",
+        "posicaoSP": null,
+        "posicaoBR": null,
+        "pontos": 357,
+        "variacao": null
+      },
+      {
+        "nome": "Santo André",
+        "posicaoSP": null,
+        "posicaoBR": null,
+        "pontos": 306,
+        "variacao": null
+      },
+      {
+        "nome": "Primavera",
+        "posicaoSP": null,
+        "posicaoBR": null,
+        "pontos": 125,
+        "variacao": null,
+        "clube": "primavera"
+      }
+    ]
+  }
+}

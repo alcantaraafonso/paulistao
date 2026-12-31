@@ -1,0 +1,68 @@
+{
+  "titulo": "Paulistão 2027 (demonstração)",
+  "porta": 3028,
+  "demonstracao": true,
+  "pastaFontes": "demo/fontes",
+  "pastaBase": "demo/dados",
+  "clubesDestaque": [
+    "alfa",
+    "bravo",
+    "charlie",
+    "delta"
+  ],
+  "projecao": {
+    "minimoJogosPorClube": 4,
+    "simulacoes": 2000
+  },
+  "fontes": [
+    {
+      "id": "fpf",
+      "nome": "Federação Paulista de Futebol (FPF) — simulada",
+      "url": null,
+      "ativa": true,
+      "conjuntos": [
+        "regulamento",
+        "clubes",
+        "jogos",
+        "artilharia"
+      ]
+    },
+    {
+      "id": "sportradar",
+      "nome": "Sportradar — simulada",
+      "url": null,
+      "ativa": true,
+      "conjuntos": [
+        "estatisticas"
+      ]
+    },
+    {
+      "id": "rsssf",
+      "nome": "RSSSF Brasil — simulada",
+      "url": null,
+      "ativa": true,
+      "conjuntos": [
+        "historico"
+      ]
+    },
+    {
+      "id": "clubes",
+      "nome": "Sites oficiais dos clubes — simulada",
+      "url": null,
+      "ativa": true,
+      "conjuntos": [
+        "institucional"
+      ]
+    },
+    {
+      "id": "cbf",
+      "nome": "Confederação Brasileira de Futebol (CBF) — simulada",
+      "url": null,
+      "ativa": true,
+      "conjuntos": [
+        "ranking"
+      ]
+    }
+  ],
+  "dataReferencia": "2027-02-05T12:00:00-03:00"
+}

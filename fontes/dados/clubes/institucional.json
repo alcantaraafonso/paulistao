@@ -1,0 +1,3014 @@
+{
+  "origem": "Regulamento Específico do Paulistão Série A1 2027 (FPF), sites oficiais dos clubes e fontes/elencos.md",
+  "coletadoEm": "2026-12-30",
+  "dados": [
+    {
+      "clube": "botafogo",
+      "informacoes": [
+        {
+          "rotulo": "Nome no regulamento",
+          "valor": "Botafogo Futebol S/A"
+        },
+        {
+          "rotulo": "Cidade",
+          "valor": "Ribeirão Preto"
+        },
+        {
+          "rotulo": "Pote no sorteio",
+          "valor": "C"
+        },
+        {
+          "rotulo": "Adversários na Primeira Fase",
+          "valor": "Corinthians, São Paulo, Novorizontino, São Bernardo, Juventus, Mirassol, Guarani, Primavera"
+        },
+        {
+          "rotulo": "Site oficial",
+          "valor": "https://botafogofutebolsa.com.br/"
+        },
+        {
+          "rotulo": "Estádio",
+          "valor": "Santa Cruz (Arena Nicnet)"
+        }
+      ],
+      "escudo": "botafogo.png",
+      "fonteUrl": "https://botafogofutebolsa.com.br/elenco-2023/",
+      "elenco": [
+        {
+          "nome": "Jordan",
+          "posicao": "Goleiro",
+          "numero": 12,
+          "idade": 28
+        },
+        {
+          "nome": "Victor Souza",
+          "posicao": "Goleiro",
+          "numero": 1,
+          "idade": 34
+        },
+        {
+          "nome": "Adriano",
+          "posicao": "Goleiro",
+          "numero": 25,
+          "idade": 20
+        },
+        {
+          "nome": "Badaró",
+          "posicao": "Zagueiro",
+          "numero": 34,
+          "idade": 21
+        },
+        {
+          "nome": "Gabriel Cruz",
+          "posicao": "Zagueiro",
+          "idade": 20
+        },
+        {
+          "nome": "Carlos Eduardo",
+          "posicao": "Zagueiro",
+          "idade": 25
+        },
+        {
+          "nome": "Vilar",
+          "posicao": "Zagueiro",
+          "numero": 4,
+          "idade": 26
+        },
+        {
+          "nome": "Wallace",
+          "posicao": "Zagueiro",
+          "numero": 13,
+          "idade": 32
+        },
+        {
+          "nome": "Darlan",
+          "posicao": "Zagueiro",
+          "numero": 27,
+          "idade": 22
+        },
+        {
+          "nome": "Ivan Alvariño",
+          "posicao": "Zagueiro / volante",
+          "idade": 25
+        },
+        {
+          "nome": "Henrique Teles",
+          "posicao": "Lateral esquerdo",
+          "numero": 18,
+          "idade": 20
+        },
+        {
+          "nome": "Pedrinho",
+          "posicao": "Lateral direito",
+          "numero": 31,
+          "idade": 20
+        },
+        {
+          "nome": "Jonathan",
+          "posicao": "Lateral direito",
+          "numero": 2,
+          "idade": 34
+        },
+        {
+          "nome": "Gabriel Inocêncio",
+          "posicao": "Lateral esquerdo",
+          "numero": 22,
+          "idade": 32
+        },
+        {
+          "nome": "Heron",
+          "posicao": "Lateral esquerdo",
+          "idade": 26
+        },
+        {
+          "nome": "Reverson",
+          "posicao": "Lateral esquerdo",
+          "idade": 29
+        },
+        {
+          "nome": "Erik",
+          "posicao": "Volante",
+          "numero": 19,
+          "idade": 21
+        },
+        {
+          "nome": "Yuri Felipe",
+          "posicao": "Volante",
+          "numero": 20,
+          "idade": 20
+        },
+        {
+          "nome": "Penha",
+          "posicao": "Meia",
+          "idade": 20
+        },
+        {
+          "nome": "Matheus Mineiro",
+          "posicao": "Volante",
+          "idade": 20
+        },
+        {
+          "nome": "Everton Morelli",
+          "posicao": "Meio-campista",
+          "numero": 8,
+          "idade": 29
+        },
+        {
+          "nome": "Rafael Gava",
+          "posicao": "Meio-campista",
+          "numero": 10,
+          "idade": 33
+        },
+        {
+          "nome": "Matheus Sales",
+          "posicao": "Meio-campista",
+          "numero": 16,
+          "idade": 31
+        },
+        {
+          "nome": "Thiago Moraes",
+          "posicao": "Meio-campista",
+          "numero": 29,
+          "idade": 28
+        },
+        {
+          "nome": "Gustavo Barreto",
+          "posicao": "Meio-campista",
+          "idade": 31
+        },
+        {
+          "nome": "Iago Morais",
+          "posicao": "Extremo",
+          "idade": 19
+        },
+        {
+          "nome": "Hygor",
+          "posicao": "Atacante",
+          "numero": 9,
+          "idade": 34
+        },
+        {
+          "nome": "Wesley Santos",
+          "posicao": "Atacante",
+          "numero": 23,
+          "idade": 26
+        },
+        {
+          "nome": "Zé Hugo",
+          "posicao": "Atacante",
+          "numero": 30,
+          "idade": 27
+        },
+        {
+          "nome": "Jadson",
+          "posicao": "Atacante",
+          "numero": 21,
+          "idade": 21
+        },
+        {
+          "nome": "Bruno José",
+          "posicao": "Atacante",
+          "idade": 28
+        },
+        {
+          "nome": "Derek",
+          "posicao": "Atacante",
+          "idade": 29
+        }
+      ],
+      "comissao": [
+        {
+          "nome": "Cláudio Tencati",
+          "funcao": "Técnico"
+        }
+      ]
+    },
+    {
+      "clube": "capivariano",
+      "informacoes": [
+        {
+          "rotulo": "Nome no regulamento",
+          "valor": "Capivariano Futebol Clube S.A.F."
+        },
+        {
+          "rotulo": "Cidade",
+          "valor": "Capivari"
+        },
+        {
+          "rotulo": "Pote no sorteio",
+          "valor": "B"
+        },
+        {
+          "rotulo": "Adversários na Primeira Fase",
+          "valor": "Corinthians, Palmeiras, Portuguesa, Red Bull Bragantino, Primavera, São Bernardo, Novorizontino, Noroeste"
+        },
+        {
+          "rotulo": "Site oficial",
+          "valor": "https://www.capivarianofc.com.br/"
+        },
+        {
+          "rotulo": "Fundação",
+          "valor": "12 de outubro de 1918"
+        },
+        {
+          "rotulo": "Presidente",
+          "valor": "Jorge Luis Pagotto"
+        },
+        {
+          "rotulo": "Estádio",
+          "valor": "Arena Capivari"
+        }
+      ],
+      "escudo": "capivariano.png",
+      "fonteUrl": "https://www.capivarianofc.com.br/historia/",
+      "elenco": [
+        {
+          "nome": "Guilherme Nogueira",
+          "posicao": "Goleiro"
+        },
+        {
+          "nome": "Matheus Teixeira",
+          "posicao": "Goleiro"
+        },
+        {
+          "nome": "Diogo Mateus",
+          "posicao": "Lateral"
+        },
+        {
+          "nome": "Marcos Moser",
+          "posicao": "Lateral"
+        },
+        {
+          "nome": "Leonan",
+          "posicao": "Lateral"
+        },
+        {
+          "nome": "Lucas Dias",
+          "posicao": "Zagueiro"
+        },
+        {
+          "nome": "Wendel Lomar",
+          "posicao": "Zagueiro"
+        },
+        {
+          "nome": "Bruno Silva",
+          "posicao": "Volante"
+        },
+        {
+          "nome": "Tiaguinho",
+          "posicao": "Volante"
+        },
+        {
+          "nome": "Balão",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "Carlos Eduardo",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "Gabriel Paris",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "João Paulo",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "Ravanelli",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "Matheus Guilherme",
+          "posicao": "Atacante"
+        },
+        {
+          "nome": "Rafinha",
+          "posicao": "Atacante"
+        },
+        {
+          "nome": "Vinícius Popó",
+          "posicao": "Atacante"
+        }
+      ]
+    },
+    {
+      "clube": "noroeste",
+      "informacoes": [
+        {
+          "rotulo": "Nome no regulamento",
+          "valor": "Esporte Clube Noroeste SAF"
+        },
+        {
+          "rotulo": "Cidade",
+          "valor": "Bauru"
+        },
+        {
+          "rotulo": "Pote no sorteio",
+          "valor": "D"
+        },
+        {
+          "rotulo": "Adversários na Primeira Fase",
+          "valor": "Corinthians, Red Bull Bragantino, Capivariano, Guarani, Primavera, São Bernardo, Juventus, Ferroviária"
+        }
+      ],
+      "escudo": "noroeste.png",
+      "elenco": [
+        {
+          "nome": "Gustavo",
+          "posicao": "Goleiro",
+          "idade": 33
+        },
+        {
+          "nome": "Eric Melo",
+          "posicao": "Lateral-esquerdo",
+          "idade": 26
+        },
+        {
+          "nome": "Leonardo Leocovick",
+          "posicao": "Lateral-esquerdo",
+          "idade": 27
+        },
+        {
+          "nome": "Guilherme Pacheco",
+          "posicao": "Lateral-direito",
+          "idade": 32
+        },
+        {
+          "nome": "Pedro Carrerette",
+          "posicao": "Zagueiro",
+          "idade": 28
+        },
+        {
+          "nome": "Maycon",
+          "posicao": "Zagueiro"
+        },
+        {
+          "nome": "Renan",
+          "posicao": "Zagueiro"
+        },
+        {
+          "nome": "Igor",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "Léo Sena",
+          "posicao": "Meio-campista",
+          "idade": 31
+        },
+        {
+          "nome": "Lucas Fernandes",
+          "posicao": "Meio-campista",
+          "idade": 29
+        },
+        {
+          "nome": "Thiago Lopes",
+          "posicao": "Meio-campista",
+          "idade": 30
+        },
+        {
+          "nome": "Bruno Henrique",
+          "posicao": "Atacante"
+        },
+        {
+          "nome": "Emerson Urso",
+          "posicao": "Atacante",
+          "idade": 25
+        },
+        {
+          "nome": "Fabrício Daniel",
+          "posicao": "Atacante",
+          "idade": 29
+        },
+        {
+          "nome": "Marlyson",
+          "posicao": "Atacante",
+          "idade": 29
+        }
+      ],
+      "comissao": [
+        {
+          "nome": "Eduardo Souza",
+          "funcao": "Técnico"
+        }
+      ]
+    },
+    {
+      "clube": "ferroviaria",
+      "informacoes": [
+        {
+          "rotulo": "Nome no regulamento",
+          "valor": "Ferroviária S.A.F."
+        },
+        {
+          "rotulo": "Cidade",
+          "valor": "Araraquara"
+        },
+        {
+          "rotulo": "Pote no sorteio",
+          "valor": "D"
+        },
+        {
+          "rotulo": "Adversários na Primeira Fase",
+          "valor": "Palmeiras, Portuguesa, Red Bull Bragantino, Mirassol, Guarani, São Bernardo, Juventus, Noroeste"
+        }
+      ],
+      "escudo": "ferroviaria.png",
+      "elenco": [
+        {
+          "nome": "Thiago Coelho",
+          "posicao": "Goleiro",
+          "idade": 31
+        },
+        {
+          "nome": "Lucas Lovat",
+          "posicao": "Lateral-esquerdo",
+          "idade": 29
+        },
+        {
+          "nome": "Igor Morais",
+          "posicao": "Zagueiro"
+        },
+        {
+          "nome": "Alencar",
+          "posicao": "Volante"
+        },
+        {
+          "nome": "Bernardo",
+          "posicao": "Volante"
+        },
+        {
+          "nome": "Fernandinho",
+          "posicao": "Volante"
+        },
+        {
+          "nome": "Rafael Carrilho",
+          "posicao": "Volante"
+        },
+        {
+          "nome": "Raoni",
+          "posicao": "Volante"
+        },
+        {
+          "nome": "Ricardinho",
+          "posicao": "Volante"
+        },
+        {
+          "nome": "Schilling",
+          "posicao": "Volante"
+        },
+        {
+          "nome": "Vinícius Meireles",
+          "posicao": "Volante"
+        },
+        {
+          "nome": "Abner",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "Alan Stence",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "Albano",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "David Souza",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "Jáderson",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "Jhonatan Garcia",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "Pedro Vitor",
+          "posicao": "Atacante"
+        }
+      ],
+      "comissao": [
+        {
+          "nome": "Rogério Corrêa",
+          "funcao": "Técnico"
+        }
+      ]
+    },
+    {
+      "clube": "novorizontino",
+      "informacoes": [
+        {
+          "rotulo": "Nome no regulamento",
+          "valor": "Grêmio Novorizontino SAF"
+        },
+        {
+          "rotulo": "Cidade",
+          "valor": "Novo Horizonte"
+        },
+        {
+          "rotulo": "Pote no sorteio",
+          "valor": "B"
+        },
+        {
+          "rotulo": "Adversários na Primeira Fase",
+          "valor": "Corinthians, São Paulo, Capivariano, Red Bull Bragantino, Portuguesa, Juventus, São Bernardo, Botafogo"
+        },
+        {
+          "rotulo": "Site oficial",
+          "valor": "https://www.gremionovorizontino.com.br/"
+        },
+        {
+          "rotulo": "Estádio",
+          "valor": "Doutor Jorge Ismael de Biasi"
+        }
+      ],
+      "escudo": "novorizontino.png",
+      "fonteUrl": "https://www.gremionovorizontino.com.br/elenco/",
+      "elenco": [
+        {
+          "nome": "César Augusto",
+          "posicao": "Goleiro",
+          "numero": 31
+        },
+        {
+          "nome": "João Scapin",
+          "posicao": "Goleiro",
+          "numero": 12
+        },
+        {
+          "nome": "Jordi",
+          "posicao": "Goleiro",
+          "numero": 93,
+          "idade": 33
+        },
+        {
+          "nome": "Madson",
+          "posicao": "Lateral-direito",
+          "numero": 2,
+          "idade": 34
+        },
+        {
+          "nome": "Sander",
+          "posicao": "Lateral-esquerdo",
+          "idade": 36
+        },
+        {
+          "nome": "Eduardo Brock",
+          "posicao": "Zagueiro",
+          "numero": 14,
+          "idade": 35
+        },
+        {
+          "nome": "Gabriel Bahia",
+          "posicao": "Zagueiro",
+          "numero": 26
+        },
+        {
+          "nome": "Patrick",
+          "posicao": "Zagueiro",
+          "numero": 4,
+          "idade": 33
+        },
+        {
+          "nome": "Juninho",
+          "posicao": "Volante",
+          "numero": 50,
+          "idade": 36
+        },
+        {
+          "nome": "Léo Naldi",
+          "posicao": "Volante",
+          "numero": 18,
+          "idade": 25
+        },
+        {
+          "nome": "Luís Oyama",
+          "posicao": "Volante",
+          "numero": 6,
+          "idade": 29
+        },
+        {
+          "nome": "Miguel Contiero",
+          "posicao": "Volante"
+        },
+        {
+          "nome": "Diego Galo",
+          "posicao": "Meio-campo",
+          "numero": 19
+        },
+        {
+          "nome": "Hector",
+          "posicao": "Meio-campo"
+        },
+        {
+          "nome": "Matheus Bianqui",
+          "posicao": "Meio-campo",
+          "numero": 17,
+          "idade": 28
+        },
+        {
+          "nome": "Tavinho",
+          "posicao": "Meia-atacante",
+          "numero": 15
+        },
+        {
+          "nome": "Hélio Borges",
+          "posicao": "Atacante",
+          "numero": 41,
+          "idade": 26
+        },
+        {
+          "nome": "Reidiney",
+          "posicao": "Atacante"
+        },
+        {
+          "nome": "Robson",
+          "posicao": "Atacante",
+          "numero": 11,
+          "idade": 35
+        },
+        {
+          "nome": "Ronald Barcellos",
+          "posicao": "Atacante"
+        },
+        {
+          "nome": "Titi Ortiz",
+          "posicao": "Atacante"
+        }
+      ],
+      "comissao": [
+        {
+          "nome": "Enderson Moreira",
+          "funcao": "Técnico"
+        },
+        {
+          "nome": "Luís Fernando Flores",
+          "funcao": "Auxiliar Técnico"
+        },
+        {
+          "nome": "Ben Hur Moreira",
+          "funcao": "Auxiliar Técnico"
+        },
+        {
+          "nome": "Paulinho",
+          "funcao": "Auxiliar técnico"
+        },
+        {
+          "nome": "Gerson Rocha",
+          "funcao": "Preparador Físico"
+        },
+        {
+          "nome": "Murilo Vasconcelos",
+          "funcao": "Preparador Físico"
+        },
+        {
+          "nome": "Lucas Silva",
+          "funcao": "Preparador Físico"
+        },
+        {
+          "nome": "Kadu Moreira",
+          "funcao": "Treinador de Goleiros"
+        },
+        {
+          "nome": "Denilson Dias",
+          "funcao": "Treinador de Goleiros"
+        },
+        {
+          "nome": "Anselmo Sbragia",
+          "funcao": "Coordenador de Saúde e Performance"
+        },
+        {
+          "nome": "João Sá",
+          "funcao": "Nutricionista"
+        },
+        {
+          "nome": "Will",
+          "funcao": "Fisiologista"
+        },
+        {
+          "nome": "Ricardo Leite",
+          "funcao": "Analista de Mercado"
+        },
+        {
+          "nome": "Mazurk Correia",
+          "funcao": "Analista de Desempenho"
+        },
+        {
+          "nome": "Victor Flores",
+          "funcao": "Analista de Desempenho"
+        },
+        {
+          "nome": "Juliane Fechio",
+          "funcao": "Psicóloga"
+        },
+        {
+          "nome": "Welinton",
+          "funcao": "Roupeiro"
+        },
+        {
+          "nome": "Danilo",
+          "funcao": "Roupeiro"
+        },
+        {
+          "nome": "Dr. Gustavo",
+          "funcao": "Médico"
+        },
+        {
+          "nome": "Dr. Júlio Bianchi",
+          "funcao": "Médico"
+        },
+        {
+          "nome": "Danilo Lima",
+          "funcao": "Fisioterapeuta"
+        },
+        {
+          "nome": "Matheus Dias",
+          "funcao": "Fisioterapeuta"
+        },
+        {
+          "nome": "Edmilson",
+          "funcao": "Fisioterapeuta"
+        },
+        {
+          "nome": "André Baesso",
+          "funcao": "Fisioterapeuta"
+        },
+        {
+          "nome": "Hugo Santos",
+          "funcao": "Fisioterapeuta"
+        },
+        {
+          "nome": "Gabriel Simão",
+          "funcao": "Fisioterapeuta"
+        },
+        {
+          "nome": "Edgard Montemor",
+          "funcao": "Executivo de Futebol"
+        },
+        {
+          "nome": "Luiz Carlos Goiano",
+          "funcao": "Coordenador técnico"
+        },
+        {
+          "nome": "Giuliano Bitencourt",
+          "funcao": "Gerente de Futebol"
+        },
+        {
+          "nome": "Allã Donegá",
+          "funcao": "Supervisor de Futebol"
+        }
+      ]
+    },
+    {
+      "clube": "guarani",
+      "informacoes": [
+        {
+          "rotulo": "Nome no regulamento",
+          "valor": "Guarani Futebol Clube"
+        },
+        {
+          "rotulo": "Cidade",
+          "valor": "Campinas"
+        },
+        {
+          "rotulo": "Pote no sorteio",
+          "valor": "C"
+        },
+        {
+          "rotulo": "Adversários na Primeira Fase",
+          "valor": "Santos, Palmeiras, Red Bull Bragantino, Ferroviária, Noroeste, Botafogo, Mirassol, Primavera"
+        },
+        {
+          "rotulo": "Site oficial",
+          "valor": "https://guaranifc.com.br/"
+        }
+      ],
+      "escudo": "guarani.png",
+      "fonteUrl": "https://guaranifc.com.br/",
+      "elenco": [
+        {
+          "nome": "Fred Conte",
+          "posicao": "Goleiro"
+        },
+        {
+          "nome": "Mateus Claus",
+          "posicao": "Goleiro",
+          "idade": 32
+        },
+        {
+          "nome": "Ruan Teixeira",
+          "posicao": "Lateral"
+        },
+        {
+          "nome": "Ericson",
+          "posicao": "Zagueiro"
+        },
+        {
+          "nome": "Luiz Otávio",
+          "posicao": "Zagueiro"
+        },
+        {
+          "nome": "Maurício Antônio",
+          "posicao": "Zagueiro",
+          "idade": 34
+        },
+        {
+          "nome": "Igor Pereira",
+          "posicao": "Volante"
+        },
+        {
+          "nome": "Nathan Melo",
+          "posicao": "Volante",
+          "idade": 25
+        },
+        {
+          "nome": "Vinícius Balieiro",
+          "posicao": "Volante",
+          "idade": 27
+        },
+        {
+          "nome": "Carlos Eduardo",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "Guilherme Cachoeira",
+          "posicao": "Meio-campista",
+          "idade": 24
+        },
+        {
+          "nome": "Hyan Vieira",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "Felipe Garcia",
+          "posicao": "Atacante",
+          "idade": 36
+        },
+        {
+          "nome": "Júnior Todinho",
+          "posicao": "Atacante",
+          "idade": 32
+        },
+        {
+          "nome": "Maranhão",
+          "posicao": "Atacante",
+          "idade": 30
+        },
+        {
+          "nome": "Rafael Freitas",
+          "posicao": "Atacante"
+        }
+      ],
+      "comissao": [
+        {
+          "nome": "Élio Sizenando",
+          "funcao": "Técnico"
+        }
+      ]
+    },
+    {
+      "clube": "juventus",
+      "informacoes": [
+        {
+          "rotulo": "Nome no regulamento",
+          "valor": "Juventus SAF"
+        },
+        {
+          "rotulo": "Cidade",
+          "valor": "São Paulo"
+        },
+        {
+          "rotulo": "Pote no sorteio",
+          "valor": "D"
+        },
+        {
+          "rotulo": "Adversários na Primeira Fase",
+          "valor": "Santos, Novorizontino, Portuguesa, Botafogo, Mirassol, São Bernardo, Ferroviária, Noroeste"
+        },
+        {
+          "rotulo": "Site oficial",
+          "valor": "https://www.juventus.com.br/"
+        },
+        {
+          "rotulo": "Fundação",
+          "valor": "20 de abril de 1924"
+        }
+      ],
+      "escudo": "juventus.png",
+      "fonteUrl": "https://www.juventus.com.br/historia/",
+      "elenco": [
+        {
+          "nome": "Caio",
+          "posicao": "Goleiro",
+          "idade": 29
+        },
+        {
+          "nome": "Pedro Suzini",
+          "posicao": "Goleiro",
+          "idade": 23
+        },
+        {
+          "nome": "Arthur",
+          "posicao": "Lateral-direito",
+          "idade": 23
+        },
+        {
+          "nome": "Marcelinho",
+          "posicao": "Lateral-direito",
+          "idade": 28
+        },
+        {
+          "nome": "Alisson Silva",
+          "posicao": "Defensor",
+          "numero": 6
+        },
+        {
+          "nome": "Léo Santos",
+          "posicao": "Zagueiro",
+          "idade": 28
+        },
+        {
+          "nome": "Matheus Guedes",
+          "posicao": "Zagueiro",
+          "idade": 27
+        },
+        {
+          "nome": "Nathan Barbosa",
+          "posicao": "Meio-campista",
+          "numero": 8
+        },
+        {
+          "nome": "Diogo Marzagão",
+          "posicao": "Meio-campista",
+          "idade": 39
+        },
+        {
+          "nome": "Carlos Eduardo",
+          "posicao": "Atacante",
+          "numero": 9
+        },
+        {
+          "nome": "Léo Castro",
+          "posicao": "Atacante",
+          "idade": 32
+        },
+        {
+          "nome": "Rodrigo Carioca",
+          "posicao": "Atacante",
+          "idade": 27
+        }
+      ]
+    },
+    {
+      "clube": "mirassol",
+      "informacoes": [
+        {
+          "rotulo": "Nome no regulamento",
+          "valor": "Mirassol Futebol Clube"
+        },
+        {
+          "rotulo": "Cidade",
+          "valor": "Mirassol"
+        },
+        {
+          "rotulo": "Pote no sorteio",
+          "valor": "C"
+        },
+        {
+          "rotulo": "Adversários na Primeira Fase",
+          "valor": "São Paulo, Santos, Portuguesa, Juventus, Ferroviária, Botafogo, Guarani, Primavera"
+        },
+        {
+          "rotulo": "Site oficial",
+          "valor": "https://mirassolfc.com.br/"
+        },
+        {
+          "rotulo": "Estádio",
+          "valor": "Maião"
+        }
+      ],
+      "escudo": "mirassol.png",
+      "fonteUrl": "https://mirassolfc.com.br/blogs/elenco",
+      "elenco": [
+        {
+          "nome": "Georgemy",
+          "posicao": "Goleiro",
+          "numero": 1,
+          "idade": 31
+        },
+        {
+          "nome": "Walter",
+          "posicao": "Goleiro",
+          "numero": 22,
+          "idade": 39
+        },
+        {
+          "nome": "Thomazella",
+          "posicao": "Goleiro",
+          "numero": 90,
+          "idade": 36
+        },
+        {
+          "nome": "Alex Muralha",
+          "posicao": "Goleiro",
+          "numero": 23,
+          "idade": 37
+        },
+        {
+          "nome": "Elias",
+          "posicao": "Lateral",
+          "numero": 18
+        },
+        {
+          "nome": "Cauã Victor",
+          "posicao": "Lateral",
+          "numero": 45
+        },
+        {
+          "nome": "Victor Luis",
+          "posicao": "Lateral",
+          "numero": 12,
+          "idade": 33
+        },
+        {
+          "nome": "Igor Formiga",
+          "posicao": "Lateral",
+          "numero": 32,
+          "idade": 27
+        },
+        {
+          "nome": "Daniel Borges",
+          "posicao": "Lateral",
+          "numero": 20,
+          "idade": 33
+        },
+        {
+          "nome": "Reinaldo",
+          "posicao": "Lateral",
+          "numero": 6,
+          "idade": 37
+        },
+        {
+          "nome": "Gabriel Knesowitsch",
+          "posicao": "Zagueiro",
+          "numero": 44,
+          "idade": 23
+        },
+        {
+          "nome": "Marcelinho",
+          "posicao": "Zagueiro"
+        },
+        {
+          "nome": "Willian Machado",
+          "posicao": "Zagueiro",
+          "numero": 3,
+          "idade": 30
+        },
+        {
+          "nome": "Rodrigues",
+          "posicao": "Zagueiro",
+          "numero": 97,
+          "idade": 29
+        },
+        {
+          "nome": "Lucas Oliveira",
+          "posicao": "Zagueiro",
+          "numero": 2,
+          "idade": 30
+        },
+        {
+          "nome": "João Victor",
+          "posicao": "Zagueiro",
+          "numero": 34,
+          "idade": 28
+        },
+        {
+          "nome": "Wallisson",
+          "posicao": "Meio-campista",
+          "numero": 80,
+          "idade": 29
+        },
+        {
+          "nome": "Gustavo Cazonatti",
+          "posicao": "Meio-campista",
+          "idade": 30
+        },
+        {
+          "nome": "Japa",
+          "posicao": "Meio-campista",
+          "numero": 5,
+          "idade": 22
+        },
+        {
+          "nome": "Gabriel Pires",
+          "posicao": "Meio-campista",
+          "numero": 18,
+          "idade": 33
+        },
+        {
+          "nome": "Neto Moura",
+          "posicao": "Meio-campista",
+          "numero": 25,
+          "idade": 30
+        },
+        {
+          "nome": "Shaylon",
+          "posicao": "Meio-campista",
+          "numero": 7,
+          "idade": 29
+        },
+        {
+          "nome": "Eduardo",
+          "posicao": "Meio-campista",
+          "numero": 33,
+          "idade": 37
+        },
+        {
+          "nome": "Denilson",
+          "posicao": "Meio-campista",
+          "numero": 8,
+          "idade": 25
+        },
+        {
+          "nome": "Chico Kim",
+          "posicao": "Meio-campista",
+          "numero": 10,
+          "idade": 35
+        },
+        {
+          "nome": "Aldo Filho",
+          "posicao": "Meio-campista",
+          "numero": 21
+        },
+        {
+          "nome": "Zé Roberto",
+          "posicao": "Atacante",
+          "numero": 99,
+          "idade": 33
+        },
+        {
+          "nome": "Fernandinho",
+          "posicao": "Atacante",
+          "numero": 17,
+          "idade": 41
+        },
+        {
+          "nome": "Bruno Santos",
+          "posicao": "Atacante",
+          "numero": 30
+        },
+        {
+          "nome": "Gustavo Silva",
+          "posicao": "Atacante",
+          "numero": 19,
+          "idade": 29
+        },
+        {
+          "nome": "Tiquinho Soares",
+          "posicao": "Atacante",
+          "numero": 29,
+          "idade": 35
+        },
+        {
+          "nome": "Negueba",
+          "posicao": "Atacante",
+          "numero": 11,
+          "idade": 26
+        },
+        {
+          "nome": "Nathan Fogaça",
+          "posicao": "Atacante",
+          "numero": 9,
+          "idade": 27
+        },
+        {
+          "nome": "Galeano",
+          "posicao": "Atacante",
+          "numero": 27,
+          "idade": 26
+        },
+        {
+          "nome": "Galdino",
+          "posicao": "Atacante",
+          "numero": 17,
+          "idade": 29
+        },
+        {
+          "nome": "Edson Carioca",
+          "posicao": "Atacante",
+          "numero": 95,
+          "idade": 29
+        },
+        {
+          "nome": "Carlos Eduardo",
+          "posicao": "Atacante",
+          "numero": 96,
+          "idade": 30
+        },
+        {
+          "nome": "André Luis",
+          "posicao": "Atacante",
+          "numero": 99,
+          "idade": 29
+        },
+        {
+          "nome": "Alesson",
+          "posicao": "Atacante",
+          "numero": 77,
+          "idade": 27
+        }
+      ],
+      "comissao": [
+        {
+          "nome": "Mozart",
+          "funcao": "Técnico"
+        }
+      ]
+    },
+    {
+      "clube": "portuguesa",
+      "informacoes": [
+        {
+          "rotulo": "Nome no regulamento",
+          "valor": "Portuguesa SAF"
+        },
+        {
+          "rotulo": "Cidade",
+          "valor": "São Paulo"
+        },
+        {
+          "rotulo": "Pote no sorteio",
+          "valor": "B"
+        },
+        {
+          "rotulo": "Adversários na Primeira Fase",
+          "valor": "São Paulo, Santos, Mirassol, Juventus, Ferroviária, Novorizontino, Red Bull Bragantino, Capivariano"
+        },
+        {
+          "rotulo": "Site oficial",
+          "valor": "https://www.portuguesa.com.br/"
+        }
+      ],
+      "escudo": "portuguesa.png",
+      "fonteUrl": "https://www.portuguesa.com.br/",
+      "elenco": [
+        {
+          "nome": "Ricardo Friedrich",
+          "posicao": "Goleiro",
+          "idade": 33
+        },
+        {
+          "nome": "Tiago Gomes",
+          "posicao": "Goleiro"
+        },
+        {
+          "nome": "Kauã (Sub-20)",
+          "posicao": "Goleiro"
+        },
+        {
+          "nome": "João Vitor",
+          "posicao": "Lateral",
+          "numero": 2
+        },
+        {
+          "nome": "Caio Roque",
+          "posicao": "Lateral-esquerdo",
+          "idade": 24
+        },
+        {
+          "nome": "Salomão",
+          "posicao": "Lateral"
+        },
+        {
+          "nome": "Sciência",
+          "posicao": "Lateral"
+        },
+        {
+          "nome": "Gustavo Henrique",
+          "posicao": "Zagueiro",
+          "numero": 3
+        },
+        {
+          "nome": "Eric Botteghin",
+          "posicao": "Zagueiro",
+          "numero": 13,
+          "idade": 39
+        },
+        {
+          "nome": "Carlos Lima",
+          "posicao": "Zagueiro"
+        },
+        {
+          "nome": "Guilherme Aquino",
+          "posicao": "Zagueiro"
+        },
+        {
+          "nome": "Wellington",
+          "posicao": "Zagueiro"
+        },
+        {
+          "nome": "Cesinha",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "Eduardo Person",
+          "posicao": "Meio-campista",
+          "idade": 29
+        },
+        {
+          "nome": "Marcelo Freitas",
+          "posicao": "Meio-campista",
+          "idade": 32
+        },
+        {
+          "nome": "Wesley Dias",
+          "posicao": "Meio-campista",
+          "idade": 31
+        },
+        {
+          "nome": "Igor Torres",
+          "posicao": "Atacante",
+          "numero": 15,
+          "idade": 26
+        },
+        {
+          "nome": "Romarinho",
+          "posicao": "Atacante",
+          "numero": 21,
+          "idade": 36
+        },
+        {
+          "nome": "Cadorini",
+          "posicao": "Atacante",
+          "idade": 24
+        },
+        {
+          "nome": "Caíque Calito",
+          "posicao": "Atacante"
+        },
+        {
+          "nome": "Echaporã",
+          "posicao": "Atacante",
+          "idade": 26
+        },
+        {
+          "nome": "Kauã Rodrigo",
+          "posicao": "Atacante"
+        },
+        {
+          "nome": "Pedro Felipe",
+          "posicao": "Atacante"
+        },
+        {
+          "nome": "Ryan Evaristo",
+          "posicao": "Atacante"
+        }
+      ],
+      "comissao": [
+        {
+          "nome": "Márcio Zanardi",
+          "funcao": "Técnico"
+        }
+      ]
+    },
+    {
+      "clube": "primavera",
+      "informacoes": [
+        {
+          "rotulo": "Nome no regulamento",
+          "valor": "Primavera SAF"
+        },
+        {
+          "rotulo": "Cidade",
+          "valor": "Indaiatuba"
+        },
+        {
+          "rotulo": "Pote no sorteio",
+          "valor": "C"
+        },
+        {
+          "rotulo": "Adversários na Primeira Fase",
+          "valor": "Corinthians, Palmeiras, Capivariano, Noroeste, São Bernardo, Botafogo, Mirassol, Guarani"
+        }
+      ],
+      "escudo": "primavera.png",
+      "elenco": [
+        {
+          "nome": "Levy",
+          "posicao": "Goleiro"
+        },
+        {
+          "nome": "Kevin",
+          "posicao": "Lateral-direito"
+        },
+        {
+          "nome": "Guilherme Souza",
+          "posicao": "Zagueiro"
+        },
+        {
+          "nome": "Reginaldo Júnior",
+          "posicao": "Zagueiro"
+        },
+        {
+          "nome": "Danilo Busiello",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "Diego Iatecola",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "Endris Scaramelli",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "Fabinho",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "Nicolò Ballabio",
+          "posicao": "Meio-campista"
+        },
+        {
+          "nome": "Luciano Vulcano",
+          "posicao": "Atacante"
+        },
+        {
+          "nome": "Pedro Victor",
+          "posicao": "Atacante"
+        },
+        {
+          "nome": "Renan",
+          "posicao": "Atacante"
+        }
+      ],
+      "comissao": [
+        {
+          "nome": "Rafael Marques",
+          "funcao": "Técnico"
+        }
+      ]
+    },
+    {
+      "clube": "red-bull-bragantino",
+      "informacoes": [
+        {
+          "rotulo": "Nome no regulamento",
+          "valor": "Red Bull Bragantino Futebol Ltda."
+        },
+        {
+          "rotulo": "Cidade",
+          "valor": "Bragança Paulista"
+        },
+        {
+          "rotulo": "Pote no sorteio",
+          "valor": "B"
+        },
+        {
+          "rotulo": "Adversários na Primeira Fase",
+          "valor": "Santos, Palmeiras, Guarani, Noroeste, Ferroviária, Novorizontino, Portuguesa, Capivariano"
+        },
+        {
+          "rotulo": "Site oficial",
+          "valor": "https://www.redbullbragantino.com/"
+        }
+      ],
+      "escudo": "red-bull-bragantino.png",
+      "fonteUrl": "https://www.redbullbragantino.com/br-pt/jogadores",
+      "elenco": [
+        {
+          "nome": "Cleiton",
+          "posicao": "Goleiro",
+          "numero": 1,
+          "idade": 29
+        },
+        {
+          "nome": "Tiago Volpi",
+          "posicao": "Goleiro",
+          "numero": 18,
+          "idade": 36
+        },
+        {
+          "nome": "Fabrício",
+          "posicao": "Goleiro",
+          "numero": 37
+        },
+        {
+          "nome": "Gustavo Reis",
+          "posicao": "Goleiro",
+          "numero": 56
+        },
+        {
+          "nome": "Guzmán Rodríguez",
+          "posicao": "Zagueiro",
+          "numero": 2,
+          "idade": 26
+        },
+        {
+          "nome": "Eduardo Santos",
+          "posicao": "Zagueiro",
+          "numero": 3,
+          "idade": 29
+        },
+        {
+          "nome": "Alix Vinícius",
+          "posicao": "Zagueiro",
+          "numero": 4
+        },
+        {
+          "nome": "Gustavo Marques",
+          "posicao": "Zagueiro",
+          "numero": 16,
+          "idade": 25
+        },
+        {
+          "nome": "Agustín Sant'Anna",
+          "posicao": "Lateral-direito",
+          "numero": 23,
+          "idade": 29
+        },
+        {
+          "nome": "Andrés Hurtado",
+          "posicao": "Lateral-direito",
+          "numero": 34,
+          "idade": 25
+        },
+        {
+          "nome": "Ryan",
+          "posicao": "Lateral-direito",
+          "numero": 52
+        },
+        {
+          "nome": "Vanderlan",
+          "posicao": "Lateral-esquerdo",
+          "numero": 12,
+          "idade": 24
+        },
+        {
+          "nome": "Juninho Capixaba",
+          "posicao": "Lateral-esquerdo",
+          "numero": 29,
+          "idade": 29
+        },
+        {
+          "nome": "Cauê",
+          "posicao": "Lateral-esquerdo",
+          "numero": 51
+        },
+        {
+          "nome": "Fabinho",
+          "posicao": "Meio-campo",
+          "numero": 5,
+          "idade": 24
+        },
+        {
+          "nome": "Gabriel Girotto",
+          "posicao": "Meio-campo",
+          "numero": 6,
+          "idade": 34
+        },
+        {
+          "nome": "Eric Ramires",
+          "posicao": "Meio-campo",
+          "numero": 7
+        },
+        {
+          "nome": "Nacho Sosa",
+          "posicao": "Meio-campo",
+          "numero": 15
+        },
+        {
+          "nome": "Bruninho",
+          "posicao": "Meio-campo",
+          "numero": 19
+        },
+        {
+          "nome": "Sasha",
+          "posicao": "Atacante",
+          "numero": 8,
+          "idade": 34
+        },
+        {
+          "nome": "Pitta",
+          "posicao": "Atacante",
+          "numero": 9,
+          "idade": 27
+        },
+        {
+          "nome": "Fernando",
+          "posicao": "Atacante",
+          "numero": 11,
+          "idade": 27
+        },
+        {
+          "nome": "Vinicinho Pereira",
+          "posicao": "Atacante",
+          "numero": 17
+        },
+        {
+          "nome": "Lucas Barbosa",
+          "posicao": "Atacante",
+          "numero": 21
+        }
+      ],
+      "comissao": [
+        {
+          "nome": "Vagner Mancini",
+          "funcao": "Técnico"
+        }
+      ]
+    },
+    {
+      "clube": "santos",
+      "informacoes": [
+        {
+          "rotulo": "Nome no regulamento",
+          "valor": "Santos Futebol Clube"
+        },
+        {
+          "rotulo": "Cidade",
+          "valor": "Santos"
+        },
+        {
+          "rotulo": "Pote no sorteio",
+          "valor": "A"
+        },
+        {
+          "rotulo": "Adversários na Primeira Fase",
+          "valor": "Corinthians, Palmeiras, São Paulo, Juventus, Guarani, Mirassol, Red Bull Bragantino, Portuguesa"
+        },
+        {
+          "rotulo": "Site oficial",
+          "valor": "https://www.santosfc.com.br/"
+        },
+        {
+          "rotulo": "Fundação",
+          "valor": "14 de abril de 1912"
+        },
+        {
+          "rotulo": "Estádio",
+          "valor": "Vila Belmiro"
+        }
+      ],
+      "escudo": "santos.png",
+      "fonteUrl": "https://www.santosfc.com.br/masculino/",
+      "elenco": [
+        {
+          "nome": "Diógenes",
+          "posicao": "Goleiro",
+          "numero": 1,
+          "idade": 25
+        },
+        {
+          "nome": "Gabriel Brazão",
+          "posicao": "Goleiro",
+          "numero": 77,
+          "idade": 26
+        },
+        {
+          "nome": "João Paulo",
+          "posicao": "Goleiro",
+          "numero": 34,
+          "idade": 31
+        },
+        {
+          "nome": "João Pedro",
+          "posicao": "Goleiro"
+        },
+        {
+          "nome": "Rodrigo Falcão",
+          "posicao": "Goleiro",
+          "numero": 67
+        },
+        {
+          "nome": "João Alencar",
+          "posicao": "Zagueiro",
+          "numero": 42
+        },
+        {
+          "nome": "João Ananias",
+          "posicao": "Zagueiro",
+          "numero": 26
+        },
+        {
+          "nome": "Luan Peres",
+          "posicao": "Zagueiro",
+          "numero": 14,
+          "idade": 32
+        },
+        {
+          "nome": "Lucas Veríssimo",
+          "posicao": "Zagueiro",
+          "numero": 4,
+          "idade": 31
+        },
+        {
+          "nome": "Escobar",
+          "posicao": "Lateral Esquerdo",
+          "numero": 31,
+          "idade": 29
+        },
+        {
+          "nome": "Rafael Gonzaga",
+          "posicao": "Lateral Esquerdo"
+        },
+        {
+          "nome": "Vinícius Lira",
+          "posicao": "Lateral Esquerdo",
+          "numero": 3,
+          "idade": 19
+        },
+        {
+          "nome": "Davizinho",
+          "posicao": "Lateral Direito"
+        },
+        {
+          "nome": "Igor Vinícius",
+          "posicao": "Lateral Direito",
+          "numero": 2,
+          "idade": 29
+        },
+        {
+          "nome": "Rodinei",
+          "posicao": "Lateral Direito",
+          "numero": 23,
+          "idade": 34
+        },
+        {
+          "nome": "Benjamin Rollheiser",
+          "posicao": "Meio Campista",
+          "numero": 32,
+          "idade": 26
+        },
+        {
+          "nome": "Coutinho",
+          "posicao": "Meio Campista",
+          "numero": 11,
+          "idade": 34
+        },
+        {
+          "nome": "Gabriel Bontempo",
+          "posicao": "Meio Campista",
+          "numero": 8,
+          "idade": 22
+        },
+        {
+          "nome": "Gabriel Menino",
+          "posicao": "Meio Campista"
+        },
+        {
+          "nome": "Lima",
+          "posicao": "Meio Campista"
+        },
+        {
+          "nome": "Miguelito",
+          "posicao": "Meio Campista",
+          "numero": 30,
+          "idade": 22
+        },
+        {
+          "nome": "Arthur",
+          "posicao": "Volante",
+          "numero": 6,
+          "idade": 30
+        },
+        {
+          "nome": "Gustavo Henrique",
+          "posicao": "Volante",
+          "numero": 48
+        },
+        {
+          "nome": "João Schmidt",
+          "posicao": "Volante",
+          "numero": 5,
+          "idade": 33
+        },
+        {
+          "nome": "Oliva",
+          "posicao": "Volante",
+          "numero": 28,
+          "idade": 30
+        },
+        {
+          "nome": "Samuel Pierri",
+          "posicao": "Volante"
+        },
+        {
+          "nome": "Willian Arão",
+          "posicao": "Volante",
+          "numero": 15,
+          "idade": 34
+        },
+        {
+          "nome": "Barreal",
+          "posicao": "Atacante",
+          "numero": 22,
+          "idade": 26
+        },
+        {
+          "nome": "Caballero",
+          "posicao": "Atacante"
+        },
+        {
+          "nome": "Everton",
+          "posicao": "Atacante",
+          "numero": 7,
+          "idade": 30
+        },
+        {
+          "nome": "Gabriel Barbosa",
+          "posicao": "Atacante",
+          "numero": 9,
+          "idade": 30
+        },
+        {
+          "nome": "Moisés",
+          "posicao": "Atacante"
+        },
+        {
+          "nome": "Neymar Jr",
+          "posicao": "Atacante",
+          "numero": 10,
+          "idade": 34
+        },
+        {
+          "nome": "Rony",
+          "posicao": "Atacante",
+          "numero": 33,
+          "idade": 31
+        },
+        {
+          "nome": "Thaciano",
+          "posicao": "Atacante",
+          "numero": 16,
+          "idade": 31
+        }
+      ],
+      "comissao": [
+        {
+          "nome": "Cuca",
+          "funcao": "Técnico"
+        }
+      ]
+    },
+    {
+      "clube": "sao-bernardo",
+      "informacoes": [
+        {
+          "rotulo": "Nome no regulamento",
+          "valor": "São Bernardo Futebol Clube SAF"
+        },
+        {
+          "rotulo": "Cidade",
+          "valor": "São Bernardo do Campo"
+        },
+        {
+          "rotulo": "Pote no sorteio",
+          "valor": "D"
+        },
+        {
+          "rotulo": "Adversários na Primeira Fase",
+          "valor": "São Paulo, Novorizontino, Capivariano, Botafogo, Primavera, Juventus, Ferroviária, Noroeste"
+        }
+      ],
+      "escudo": "sao-bernardo.webp",
+      "elenco": [
+        {
+          "nome": "Alex Alves",
+          "posicao": "Goleiro",
+          "numero": 1,
+          "idade": 38
+        },
+        {
+          "nome": "Júnior Oliveira",
+          "posicao": "Goleiro",
+          "numero": 12,
+          "idade": 35
+        },
+        {
+          "nome": "Léo Lang",
+          "posicao": "Goleiro",
+          "numero": 22,
+          "idade": 27
+        },
+        {
+          "nome": "Arthur Bassi",
+          "posicao": "Goleiro",
+          "numero": 23,
+          "idade": 18
+        },
+        {
+          "nome": "Rodrigo Ferreira",
+          "posicao": "Lateral-direito",
+          "numero": 2,
+          "idade": 30
+        },
+        {
+          "nome": "Hugo Sanches",
+          "posicao": "Lateral-direito",
+          "numero": 21,
+          "idade": 32
+        },
+        {
+          "nome": "Anderson Pará",
+          "posicao": "Lateral-esquerdo",
+          "numero": 6,
+          "idade": 29
+        },
+        {
+          "nome": "João Pedro",
+          "posicao": "Lateral-esquerdo",
+          "numero": 16,
+          "idade": 20
+        },
+        {
+          "nome": "Mário Sérgio",
+          "posicao": "Lateral-esquerdo",
+          "numero": 33,
+          "idade": 32
+        },
+        {
+          "nome": "Hélder Maciel",
+          "posicao": "Zagueiro",
+          "numero": 3,
+          "idade": 34
+        },
+        {
+          "nome": "Matheus Salustiano",
+          "posicao": "Zagueiro",
+          "numero": 5,
+          "idade": 31
+        },
+        {
+          "nome": "Wellington Manzoli",
+          "posicao": "Zagueiro",
+          "numero": 25,
+          "idade": 24
+        },
+        {
+          "nome": "Jemerson",
+          "posicao": "Zagueiro",
+          "numero": 35,
+          "idade": 33
+        },
+        {
+          "nome": "Caio Garcez",
+          "posicao": "Zagueiro",
+          "numero": 44
+        },
+        {
+          "nome": "Luizão",
+          "posicao": "Zagueiro",
+          "numero": 90,
+          "idade": 24
+        },
+        {
+          "nome": "Augusto",
+          "posicao": "Zagueiro",
+          "numero": 97,
+          "idade": 28
+        },
+        {
+          "nome": "Foguinho",
+          "posicao": "Volante",
+          "numero": 8,
+          "idade": 32
+        },
+        {
+          "nome": "Romisson",
+          "posicao": "Volante",
+          "numero": 17,
+          "idade": 29
+        },
+        {
+          "nome": "Felipe Rodrigues",
+          "posicao": "Volante",
+          "numero": 20,
+          "idade": 17
+        },
+        {
+          "nome": "Rodrigo Andrade",
+          "posicao": "Volante",
+          "numero": 32,
+          "idade": 28
+        },
+        {
+          "nome": "Marcão",
+          "posicao": "Volante",
+          "numero": 77,
+          "idade": 35
+        },
+        {
+          "nome": "Lucas Lima",
+          "posicao": "Meio-campista",
+          "numero": 14,
+          "idade": 26
+        },
+        {
+          "nome": "Dudu Miraíma",
+          "posicao": "Meio-campista",
+          "numero": 26,
+          "idade": 25
+        },
+        {
+          "nome": "Breno Melo",
+          "posicao": "Meio-campista",
+          "numero": 30,
+          "idade": 21
+        },
+        {
+          "nome": "Lucas Fernandes",
+          "posicao": "Meio-campista",
+          "numero": 31,
+          "idade": 28
+        },
+        {
+          "nome": "Galdino",
+          "posicao": "Meio-campista",
+          "numero": 36,
+          "idade": 21
+        },
+        {
+          "nome": "Hyoran",
+          "posicao": "Meio-campista",
+          "numero": 42,
+          "idade": 32
+        },
+        {
+          "nome": "Lucas Rian",
+          "posicao": "Atacante",
+          "numero": 7,
+          "idade": 25
+        },
+        {
+          "nome": "Pedro Vitor",
+          "posicao": "Atacante",
+          "numero": 11,
+          "idade": 27
+        },
+        {
+          "nome": "Pedrinho",
+          "posicao": "Atacante",
+          "numero": 29,
+          "idade": 26
+        },
+        {
+          "nome": "Daniel Davi",
+          "posicao": "Atacante",
+          "numero": 37,
+          "idade": 20
+        },
+        {
+          "nome": "Hwaskar",
+          "posicao": "Atacante",
+          "numero": 39,
+          "idade": 20
+        },
+        {
+          "nome": "Lucas Reis",
+          "posicao": "Atacante",
+          "numero": 70,
+          "idade": 25
+        },
+        {
+          "nome": "Daniel Amorim",
+          "posicao": "Atacante",
+          "numero": 89,
+          "idade": 36
+        },
+        {
+          "nome": "Léo Jabá",
+          "posicao": "Atacante",
+          "numero": 98,
+          "idade": 28
+        }
+      ],
+      "comissao": [
+        {
+          "nome": "Vinicius Bergantin",
+          "funcao": "Técnico"
+        }
+      ]
+    },
+    {
+      "clube": "sao-paulo",
+      "informacoes": [
+        {
+          "rotulo": "Nome no regulamento",
+          "valor": "São Paulo Futebol Clube"
+        },
+        {
+          "rotulo": "Cidade",
+          "valor": "São Paulo"
+        },
+        {
+          "rotulo": "Pote no sorteio",
+          "valor": "A"
+        },
+        {
+          "rotulo": "Adversários na Primeira Fase",
+          "valor": "Corinthians, Palmeiras, Santos, São Bernardo, Mirassol, Botafogo, Portuguesa, Novorizontino"
+        },
+        {
+          "rotulo": "Site oficial",
+          "valor": "https://www.saopaulofc.net/"
+        },
+        {
+          "rotulo": "Fundação",
+          "valor": "25 de janeiro de 1930"
+        },
+        {
+          "rotulo": "Estádio",
+          "valor": "MorumBIS (66.795 pessoas)"
+        }
+      ],
+      "escudo": "sao-paulo.png",
+      "fonteUrl": "https://www.saopaulofc.net/esporte/futebol-masculino-profissional/",
+      "elenco": [
+        {
+          "nome": "Rafael Toloi",
+          "posicao": "Zagueiro",
+          "numero": 2,
+          "idade": 36
+        },
+        {
+          "nome": "Arboleda",
+          "posicao": "Zagueiro",
+          "numero": 5,
+          "idade": 35
+        },
+        {
+          "nome": "Lucas",
+          "posicao": "Atacante",
+          "numero": 7,
+          "idade": 34
+        },
+        {
+          "nome": "Marcos Antonio",
+          "posicao": "Volante",
+          "numero": 8,
+          "idade": 26
+        },
+        {
+          "nome": "Calleri",
+          "posicao": "Centro-avante",
+          "numero": 9,
+          "idade": 33
+        },
+        {
+          "nome": "Luciano",
+          "posicao": "Atacante",
+          "numero": 10,
+          "idade": 33
+        },
+        {
+          "nome": "Ferreira",
+          "posicao": "Atacante",
+          "numero": 11,
+          "idade": 28
+        },
+        {
+          "nome": "Iago",
+          "posicao": "Lateral-esquerda",
+          "numero": 12
+        },
+        {
+          "nome": "Enzo",
+          "posicao": "Lateral-esquerda",
+          "numero": 13
+        },
+        {
+          "nome": "Bobadilla",
+          "posicao": "Meia",
+          "numero": 16,
+          "idade": 25
+        },
+        {
+          "nome": "André Silva",
+          "posicao": "Atacante",
+          "numero": 17,
+          "idade": 29
+        },
+        {
+          "nome": "Wendell",
+          "posicao": "Lateral-esquerda",
+          "numero": 18,
+          "idade": 33
+        },
+        {
+          "nome": "Lucas Ramon",
+          "posicao": "Lateral-direita",
+          "numero": 19,
+          "idade": 32
+        },
+        {
+          "nome": "Buta",
+          "posicao": "Lateral",
+          "numero": 20,
+          "idade": 29
+        },
+        {
+          "nome": "Cédric",
+          "posicao": "Lateral-direita",
+          "numero": 21
+        },
+        {
+          "nome": "Domingos Duarte",
+          "posicao": "Zagueiro",
+          "numero": 22,
+          "idade": 31
+        },
+        {
+          "nome": "Rafael",
+          "posicao": "Goleiro",
+          "numero": 23,
+          "idade": 37
+        },
+        {
+          "nome": "Victor Sá",
+          "posicao": "Atacante",
+          "numero": 27,
+          "idade": 32
+        },
+        {
+          "nome": "Newton Jr.",
+          "posicao": "Volante",
+          "numero": 28,
+          "idade": 26
+        },
+        {
+          "nome": "Pablo Maia",
+          "posicao": "Meia",
+          "numero": 29,
+          "idade": 24
+        },
+        {
+          "nome": "Coronel",
+          "posicao": "Goleiro",
+          "numero": 31,
+          "idade": 30
+        },
+        {
+          "nome": "Pedro Lima",
+          "posicao": "Lateral-direita",
+          "numero": 32,
+          "idade": 20
+        },
+        {
+          "nome": "Tete",
+          "posicao": "Atacante",
+          "numero": 34,
+          "idade": 26
+        },
+        {
+          "nome": "Sabino",
+          "posicao": "Zagueiro",
+          "numero": 35,
+          "idade": 30
+        },
+        {
+          "nome": "Artur",
+          "posicao": "Atacante",
+          "numero": 37
+        },
+        {
+          "nome": "João Pedro Pantiga",
+          "posicao": "Goleiro",
+          "numero": 41
+        },
+        {
+          "nome": "Gustavo Santana",
+          "posicao": "Atacante",
+          "numero": 43
+        },
+        {
+          "nome": "Lucca",
+          "posicao": "Atacante",
+          "numero": 45,
+          "idade": 19
+        },
+        {
+          "nome": "Pedro Ferreira",
+          "posicao": "Meia",
+          "numero": 46
+        },
+        {
+          "nome": "Djhordney",
+          "posicao": "Volante",
+          "numero": 48
+        },
+        {
+          "nome": "Ryan Francisco",
+          "posicao": "Atacante",
+          "numero": 49,
+          "idade": 20
+        },
+        {
+          "nome": "Young",
+          "posicao": "Goleiro",
+          "numero": 50
+        },
+        {
+          "nome": "Felipe Preis",
+          "posicao": "Goleiro",
+          "numero": 52
+        },
+        {
+          "nome": "Isac",
+          "posicao": "Zagueiro",
+          "numero": 53
+        },
+        {
+          "nome": "Osorio",
+          "posicao": "Zagueiro",
+          "numero": 54
+        },
+        {
+          "nome": "Nicolas",
+          "posicao": "Lateral-esquerda",
+          "numero": 56
+        },
+        {
+          "nome": "Cauly",
+          "posicao": "Meia",
+          "numero": 80
+        },
+        {
+          "nome": "Danielzinho",
+          "posicao": "Meia",
+          "numero": 94,
+          "idade": 32
+        }
+      ],
+      "comissao": [
+        {
+          "nome": "Rafinha",
+          "funcao": "Executivo de futebol"
+        },
+        {
+          "nome": "Michel Gazola",
+          "funcao": "Supervisor de futebol"
+        },
+        {
+          "nome": "José Carlos dos Santos",
+          "funcao": "Gerente de futebol"
+        },
+        {
+          "nome": "Rafael Guanaes",
+          "funcao": "Técnico"
+        },
+        {
+          "nome": "Lucas Silvestre",
+          "funcao": "Auxiliar técnico"
+        },
+        {
+          "nome": "Pedro Sotero",
+          "funcao": "Auxiliar técnico"
+        },
+        {
+          "nome": "Milton Cruz",
+          "funcao": "Auxiliar técnico"
+        },
+        {
+          "nome": "Pedro Campos",
+          "funcao": "Preparador físico"
+        },
+        {
+          "nome": "Ricardo Ferreira",
+          "funcao": "Preparador físico"
+        },
+        {
+          "nome": "Octavio Ohl",
+          "funcao": "Preparador de goleiros"
+        },
+        {
+          "nome": "Márcio Aguiar",
+          "funcao": "Preparador de goleiros"
+        },
+        {
+          "nome": "Dr. José Sanchez",
+          "funcao": "Coordenador Médico de Transição"
+        },
+        {
+          "nome": "Dr. Hilton Lutfi",
+          "funcao": "Médico"
+        },
+        {
+          "nome": "Dr. Bruno Schiefer",
+          "funcao": "Médico"
+        },
+        {
+          "nome": "Igor Phillip",
+          "funcao": "Fisioterapeuta"
+        },
+        {
+          "nome": "Bruno Nestlehner",
+          "funcao": "Fisioterapeuta"
+        },
+        {
+          "nome": "Leandro Carvalho",
+          "funcao": "Fisioterapeuta"
+        },
+        {
+          "nome": "Gilvan Arruda",
+          "funcao": "Fisioterapeuta"
+        },
+        {
+          "nome": "João Ribeiro",
+          "funcao": "Fisioterapeuta"
+        },
+        {
+          "nome": "Rafael Grazioli",
+          "funcao": "Fisiologista"
+        },
+        {
+          "nome": "Elias de França",
+          "funcao": "Cientista do Esporte"
+        },
+        {
+          "nome": "Gabriela Giglio",
+          "funcao": "Nutricionista"
+        },
+        {
+          "nome": "Jaqueline Guedes",
+          "funcao": "Nutricionista"
+        },
+        {
+          "nome": "João Marcos Soares",
+          "funcao": "Analista"
+        },
+        {
+          "nome": "Guilherme Lyra",
+          "funcao": "Analista"
+        },
+        {
+          "nome": "Luis Hoenen",
+          "funcao": "Analista"
+        },
+        {
+          "nome": "Guilherme Pires",
+          "funcao": "Analista"
+        },
+        {
+          "nome": "Caio Pires",
+          "funcao": "Analista"
+        },
+        {
+          "nome": "Matheus Steinmetz",
+          "funcao": "Analista"
+        },
+        {
+          "nome": "Mairon Rodrigues",
+          "funcao": "Analista"
+        },
+        {
+          "nome": "Gustavo Somavilla",
+          "funcao": "Analista"
+        },
+        {
+          "nome": "Bruno Belle",
+          "funcao": "Analista"
+        },
+        {
+          "nome": "Felipe Espindola",
+          "funcao": "Assessor de imprensa"
+        },
+        {
+          "nome": "Fellipe Lucena",
+          "funcao": "Assessor de imprensa"
+        },
+        {
+          "nome": "Thyago Souza",
+          "funcao": "Massagista"
+        },
+        {
+          "nome": "Marcos Raimundo",
+          "funcao": "Massagista"
+        },
+        {
+          "nome": "Etemberg Melo",
+          "funcao": "Massagista"
+        },
+        {
+          "nome": "Gabriela Barboza",
+          "funcao": "Podóloga"
+        },
+        {
+          "nome": "Valdeci Nascimento",
+          "funcao": "Roupeiro"
+        },
+        {
+          "nome": "Edson Santos",
+          "funcao": "Roupeiro"
+        },
+        {
+          "nome": "Ranierio Olimpio",
+          "funcao": "Roupeiro"
+        },
+        {
+          "nome": "Gercino Nascimento",
+          "funcao": "Roupeiro"
+        },
+        {
+          "nome": "Thiago Bettega",
+          "funcao": "Psicólogo"
+        }
+      ]
+    },
+    {
+      "clube": "palmeiras",
+      "informacoes": [
+        {
+          "rotulo": "Nome no regulamento",
+          "valor": "Sociedade Esportiva Palmeiras"
+        },
+        {
+          "rotulo": "Cidade",
+          "valor": "São Paulo"
+        },
+        {
+          "rotulo": "Pote no sorteio",
+          "valor": "A"
+        },
+        {
+          "rotulo": "Adversários na Primeira Fase",
+          "valor": "Corinthians, São Paulo, Santos, Red Bull Bragantino, Capivariano, Guarani, Primavera, Ferroviária"
+        },
+        {
+          "rotulo": "Site oficial",
+          "valor": "https://www.palmeiras.com.br/"
+        },
+        {
+          "rotulo": "Estádio",
+          "valor": "Nubank Parque"
+        }
+      ],
+      "escudo": "palmeiras.png",
+      "fonteUrl": "https://www.palmeiras.com.br/elenco/",
+      "elenco": [
+        {
+          "nome": "Bruno Bertinato",
+          "posicao": "Goleiro",
+          "numero": 21,
+          "idade": 28
+        },
+        {
+          "nome": "Carlos Miguel",
+          "posicao": "Goleiro",
+          "numero": 1,
+          "idade": 28
+        },
+        {
+          "nome": "Marcelo Lomba",
+          "posicao": "Goleiro",
+          "numero": 14,
+          "idade": 40
+        },
+        {
+          "nome": "Alexander Barboza",
+          "posicao": "Zagueiro",
+          "numero": 2,
+          "idade": 31
+        },
+        {
+          "nome": "Benedetti",
+          "posicao": "Zagueiro",
+          "numero": 43,
+          "idade": 20
+        },
+        {
+          "nome": "Bruno Fuchs",
+          "posicao": "Zagueiro",
+          "numero": 3,
+          "idade": 27
+        },
+        {
+          "nome": "Gustavo Gómez",
+          "posicao": "Zagueiro",
+          "numero": 15,
+          "idade": 33
+        },
+        {
+          "nome": "Murilo",
+          "posicao": "Zagueiro",
+          "numero": 26,
+          "idade": 29
+        },
+        {
+          "nome": "Agustín Giay",
+          "posicao": "Lateral-direito",
+          "numero": 4,
+          "idade": 22
+        },
+        {
+          "nome": "Khellven",
+          "posicao": "Lateral-direito",
+          "numero": 12,
+          "idade": 25
+        },
+        {
+          "nome": "Arthur",
+          "posicao": "Lateral-esquerdo",
+          "numero": 56
+        },
+        {
+          "nome": "Jefté",
+          "posicao": "Lateral-esquerdo",
+          "numero": 6,
+          "idade": 23
+        },
+        {
+          "nome": "Joaquín Piquerez",
+          "posicao": "Lateral-esquerdo",
+          "numero": 22,
+          "idade": 28
+        },
+        {
+          "nome": "Andreas Pereira",
+          "posicao": "Meio-campista",
+          "numero": 8,
+          "idade": 30
+        },
+        {
+          "nome": "Emiliano Martínez",
+          "posicao": "Meio-campista",
+          "numero": 32,
+          "idade": 27
+        },
+        {
+          "nome": "Felipe Anderson",
+          "posicao": "Meio-campista",
+          "numero": 7,
+          "idade": 33
+        },
+        {
+          "nome": "Larson",
+          "posicao": "Meio-campista",
+          "numero": 48
+        },
+        {
+          "nome": "Lucas Evangelista",
+          "posicao": "Meio-campista",
+          "numero": 30,
+          "idade": 31
+        },
+        {
+          "nome": "Marlon Freitas",
+          "posicao": "Meio-campista",
+          "numero": 17,
+          "idade": 31
+        },
+        {
+          "nome": "Mauricio",
+          "posicao": "Meio-campista",
+          "numero": 18,
+          "idade": 25
+        },
+        {
+          "nome": "Jhon Arias",
+          "posicao": "Atacante",
+          "numero": 11,
+          "idade": 29
+        },
+        {
+          "nome": "López",
+          "posicao": "Atacante",
+          "numero": 42,
+          "idade": 26
+        },
+        {
+          "nome": "Paulinho",
+          "posicao": "Atacante",
+          "numero": 10,
+          "idade": 26
+        },
+        {
+          "nome": "Ramón Sosa",
+          "posicao": "Atacante",
+          "numero": 19,
+          "idade": 27
+        },
+        {
+          "nome": "Vitor Roque",
+          "posicao": "Atacante",
+          "numero": 9,
+          "idade": 21
+        }
+      ],
+      "comissao": [
+        {
+          "nome": "Abel Ferreira",
+          "funcao": "Técnico"
+        },
+        {
+          "nome": "João Martins",
+          "funcao": "Auxiliar Técnico"
+        },
+        {
+          "nome": "Vitor Castanheira",
+          "funcao": "Auxiliar Técnico"
+        },
+        {
+          "nome": "Carlos Martinho",
+          "funcao": "Auxiliar Técnico"
+        },
+        {
+          "nome": "Andrey Lopes",
+          "funcao": "Auxiliar Técnico"
+        },
+        {
+          "nome": "Tiago Costa",
+          "funcao": "Observador Técnico"
+        },
+        {
+          "nome": "Rogério Godoy",
+          "funcao": "Treinador de Goleiros"
+        },
+        {
+          "nome": "Thales Damasceno",
+          "funcao": "Treinador de Goleiros"
+        }
+      ]
+    },
+    {
+      "clube": "corinthians",
+      "informacoes": [
+        {
+          "rotulo": "Nome no regulamento",
+          "valor": "Sport Club Corinthians Paulista"
+        },
+        {
+          "rotulo": "Cidade",
+          "valor": "São Paulo"
+        },
+        {
+          "rotulo": "Pote no sorteio",
+          "valor": "A"
+        },
+        {
+          "rotulo": "Adversários na Primeira Fase",
+          "valor": "Palmeiras, São Paulo, Santos, Noroeste, Botafogo, Primavera, Novorizontino, Capivariano"
+        },
+        {
+          "rotulo": "Site oficial",
+          "valor": "https://www.corinthians.com.br/"
+        }
+      ],
+      "escudo": "corinthians.png",
+      "elenco": [
+        {
+          "nome": "Hugo Souza",
+          "posicao": "Goleiro",
+          "numero": 1,
+          "idade": 27
+        },
+        {
+          "nome": "Felipe Longo",
+          "posicao": "Goleiro",
+          "numero": 40,
+          "idade": 21
+        },
+        {
+          "nome": "Kauê",
+          "posicao": "Goleiro",
+          "numero": 51,
+          "idade": 22
+        },
+        {
+          "nome": "Matheuzinho",
+          "posicao": "Lateral-direito",
+          "numero": 2,
+          "idade": 26
+        },
+        {
+          "nome": "Pedro Milans",
+          "posicao": "Lateral-direito",
+          "numero": 20,
+          "idade": 24
+        },
+        {
+          "nome": "João Vitor",
+          "posicao": "Lateral-direito",
+          "numero": 59
+        },
+        {
+          "nome": "Matheus Bidu",
+          "posicao": "Lateral-esquerdo",
+          "numero": 21,
+          "idade": 27
+        },
+        {
+          "nome": "Fabrizio Angileri",
+          "posicao": "Lateral-esquerdo",
+          "numero": 26,
+          "idade": 32
+        },
+        {
+          "nome": "Hugo",
+          "posicao": "Lateral-esquerdo",
+          "numero": 46,
+          "idade": 29
+        },
+        {
+          "nome": "Gabriel Paulista",
+          "posicao": "Zagueiro",
+          "numero": 3,
+          "idade": 36
+        },
+        {
+          "nome": "João Pedro Tchoca",
+          "posicao": "Zagueiro",
+          "numero": 4,
+          "idade": 23
+        },
+        {
+          "nome": "André Ramalho",
+          "posicao": "Zagueiro",
+          "numero": 5,
+          "idade": 34
+        },
+        {
+          "nome": "Gustavo Henrique",
+          "posicao": "Zagueiro",
+          "numero": 13,
+          "idade": 33
+        },
+        {
+          "nome": "Iago Machado",
+          "posicao": "Zagueiro",
+          "numero": 55
+        },
+        {
+          "nome": "Raniele",
+          "posicao": "Volante",
+          "numero": 14,
+          "idade": 29
+        },
+        {
+          "nome": "Allan",
+          "posicao": "Volante",
+          "numero": 29,
+          "idade": 29
+        },
+        {
+          "nome": "Charles",
+          "posicao": "Volante",
+          "numero": 35,
+          "idade": 30
+        },
+        {
+          "nome": "André",
+          "posicao": "Volante",
+          "numero": 49
+        },
+        {
+          "nome": "Luiz Gustavo",
+          "posicao": "Volante",
+          "numero": 54
+        },
+        {
+          "nome": "Alex Santana",
+          "posicao": "Volante",
+          "numero": 80,
+          "idade": 31
+        },
+        {
+          "nome": "Breno Bidon",
+          "posicao": "Meio-campista",
+          "numero": 7,
+          "idade": 21
+        },
+        {
+          "nome": "Rodrigo Garro",
+          "posicao": "Meio-campista",
+          "numero": 8,
+          "idade": 28
+        },
+        {
+          "nome": "André Carrillo",
+          "posicao": "Meio-campista",
+          "numero": 19,
+          "idade": 35
+        },
+        {
+          "nome": "Matheus Pereira",
+          "posicao": "Meio-campista",
+          "numero": 23,
+          "idade": 28
+        },
+        {
+          "nome": "Gui Amorim",
+          "posicao": "Meio-campista",
+          "numero": 48
+        },
+        {
+          "nome": "Dieguinho",
+          "posicao": "Meio-campista",
+          "numero": 61
+        },
+        {
+          "nome": "Yuri Alberto",
+          "posicao": "Atacante",
+          "numero": 9,
+          "idade": 25
+        },
+        {
+          "nome": "Memphis Depay",
+          "posicao": "Atacante",
+          "numero": 10,
+          "idade": 32
+        },
+        {
+          "nome": "Vitinho",
+          "posicao": "Atacante",
+          "numero": 11,
+          "idade": 33
+        },
+        {
+          "nome": "Pedro Raul",
+          "posicao": "Atacante",
+          "numero": 18,
+          "idade": 30
+        },
+        {
+          "nome": "Kayke",
+          "posicao": "Atacante",
+          "numero": 31,
+          "idade": 22
+        },
+        {
+          "nome": "Kaio César",
+          "posicao": "Atacante",
+          "numero": 37,
+          "idade": 22
+        },
+        {
+          "nome": "Zakaria Labyad",
+          "posicao": "Atacante",
+          "numero": 52,
+          "idade": 33
+        },
+        {
+          "nome": "Gui Negão",
+          "posicao": "Atacante",
+          "numero": 56,
+          "idade": 19
+        },
+        {
+          "nome": "Jesse Lingard",
+          "posicao": "Atacante",
+          "numero": 77,
+          "idade": 34
+        }
+      ],
+      "comissao": [
+        {
+          "nome": "Clarence Seedorf",
+          "funcao": "Técnico"
+        }
+      ]
+    }
+  ]
+}

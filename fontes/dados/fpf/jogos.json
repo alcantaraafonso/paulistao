@@ -1,0 +1,661 @@
+{
+  "origem": "Tabela de Jogos do Paulistão 2027, conforme fontes/tabela-do-paulistão-2027.md; estádios conforme sites dos clubes e o Terra",
+  "coletadoEm": "2026-12-30",
+  "dados": [
+    {
+      "id": "r1-corinthians-novorizontino",
+      "fase": "Primeira Fase",
+      "rodada": 1,
+      "data": "2027-01-09T16:00:00-03:00",
+      "mandante": "corinthians",
+      "visitante": "novorizontino",
+      "situacao": "agendada",
+      "placar": null,
+      "estadio": "Neo Química Arena"
+    },
+    {
+      "id": "r1-ferroviaria-portuguesa",
+      "fase": "Primeira Fase",
+      "rodada": 1,
+      "data": "2027-01-09T17:00:00-03:00",
+      "mandante": "ferroviaria",
+      "visitante": "portuguesa",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r1-red-bull-bragantino-noroeste",
+      "fase": "Primeira Fase",
+      "rodada": 1,
+      "data": "2027-01-09T18:45:00-03:00",
+      "mandante": "red-bull-bragantino",
+      "visitante": "noroeste",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r1-capivariano-palmeiras",
+      "fase": "Primeira Fase",
+      "rodada": 1,
+      "data": "2027-01-09T20:30:00-03:00",
+      "mandante": "capivariano",
+      "visitante": "palmeiras",
+      "situacao": "agendada",
+      "placar": null,
+      "estadio": "Arena Capivari"
+    },
+    {
+      "id": "r1-juventus-sao-bernardo",
+      "fase": "Primeira Fase",
+      "rodada": 1,
+      "data": "2027-01-10T15:00:00-03:00",
+      "mandante": "juventus",
+      "visitante": "sao-bernardo",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r1-santos-guarani",
+      "fase": "Primeira Fase",
+      "rodada": 1,
+      "data": "2027-01-10T16:00:00-03:00",
+      "mandante": "santos",
+      "visitante": "guarani",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r1-primavera-botafogo",
+      "fase": "Primeira Fase",
+      "rodada": 1,
+      "data": "2027-01-10T17:00:00-03:00",
+      "mandante": "primavera",
+      "visitante": "botafogo",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r1-sao-paulo-mirassol",
+      "fase": "Primeira Fase",
+      "rodada": 1,
+      "data": "2027-01-10T20:30:00-03:00",
+      "mandante": "sao-paulo",
+      "visitante": "mirassol",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r2-novorizontino-capivariano",
+      "fase": "Primeira Fase",
+      "rodada": 2,
+      "data": "2027-01-12T19:00:00-03:00",
+      "mandante": "novorizontino",
+      "visitante": "capivariano",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r2-guarani-red-bull-bragantino",
+      "fase": "Primeira Fase",
+      "rodada": 2,
+      "data": "2027-01-13T19:00:00-03:00",
+      "mandante": "guarani",
+      "visitante": "red-bull-bragantino",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r2-palmeiras-santos",
+      "fase": "Primeira Fase",
+      "rodada": 2,
+      "data": "2027-01-13T19:30:00-03:00",
+      "mandante": "palmeiras",
+      "visitante": "santos",
+      "situacao": "agendada",
+      "placar": null,
+      "estadio": "Nubank Parque"
+    },
+    {
+      "id": "r2-botafogo-juventus",
+      "fase": "Primeira Fase",
+      "rodada": 2,
+      "data": "2027-01-13T20:00:00-03:00",
+      "mandante": "botafogo",
+      "visitante": "juventus",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r2-sao-bernardo-primavera",
+      "fase": "Primeira Fase",
+      "rodada": 2,
+      "data": "2027-01-13T21:00:00-03:00",
+      "mandante": "sao-bernardo",
+      "visitante": "primavera",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r2-mirassol-ferroviaria",
+      "fase": "Primeira Fase",
+      "rodada": 2,
+      "data": "2027-01-14T19:00:00-03:00",
+      "mandante": "mirassol",
+      "visitante": "ferroviaria",
+      "situacao": "agendada",
+      "placar": null,
+      "estadio": "Estádio Maião"
+    },
+    {
+      "id": "r2-noroeste-corinthians",
+      "fase": "Primeira Fase",
+      "rodada": 2,
+      "data": "2027-01-14T19:30:00-03:00",
+      "mandante": "noroeste",
+      "visitante": "corinthians",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r2-portuguesa-sao-paulo",
+      "fase": "Primeira Fase",
+      "rodada": 2,
+      "data": "2027-01-14T21:30:00-03:00",
+      "mandante": "portuguesa",
+      "visitante": "sao-paulo",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r3-santos-juventus",
+      "fase": "Primeira Fase",
+      "rodada": 3,
+      "data": "2027-01-16T16:00:00-03:00",
+      "mandante": "santos",
+      "visitante": "juventus",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r3-novorizontino-red-bull-bragantino",
+      "fase": "Primeira Fase",
+      "rodada": 3,
+      "data": "2027-01-16T17:00:00-03:00",
+      "mandante": "novorizontino",
+      "visitante": "red-bull-bragantino",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r3-capivariano-sao-bernardo",
+      "fase": "Primeira Fase",
+      "rodada": 3,
+      "data": "2027-01-16T18:30:00-03:00",
+      "mandante": "capivariano",
+      "visitante": "sao-bernardo",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r3-primavera-palmeiras",
+      "fase": "Primeira Fase",
+      "rodada": 3,
+      "data": "2027-01-16T20:30:00-03:00",
+      "mandante": "primavera",
+      "visitante": "palmeiras",
+      "situacao": "agendada",
+      "placar": null,
+      "estadio": "Ítalo Mário Limongi"
+    },
+    {
+      "id": "r3-portuguesa-mirassol",
+      "fase": "Primeira Fase",
+      "rodada": 3,
+      "data": "2027-01-17T15:00:00-03:00",
+      "mandante": "portuguesa",
+      "visitante": "mirassol",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r3-ferroviaria-noroeste",
+      "fase": "Primeira Fase",
+      "rodada": 3,
+      "data": "2027-01-17T17:00:00-03:00",
+      "mandante": "ferroviaria",
+      "visitante": "noroeste",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r3-botafogo-guarani",
+      "fase": "Primeira Fase",
+      "rodada": 3,
+      "data": "2027-01-17T18:30:00-03:00",
+      "mandante": "botafogo",
+      "visitante": "guarani",
+      "situacao": "agendada",
+      "placar": null,
+      "estadio": "Estádio Santa Cruz (Arena Nicnet)"
+    },
+    {
+      "id": "r3-sao-paulo-corinthians",
+      "fase": "Primeira Fase",
+      "rodada": 3,
+      "data": "2027-01-17T20:30:00-03:00",
+      "mandante": "sao-paulo",
+      "visitante": "corinthians",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r4-sao-bernardo-novorizontino",
+      "fase": "Primeira Fase",
+      "rodada": 4,
+      "data": "2027-01-20T19:00:00-03:00",
+      "mandante": "sao-bernardo",
+      "visitante": "novorizontino",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r4-santos-sao-paulo",
+      "fase": "Primeira Fase",
+      "rodada": 4,
+      "data": "2027-01-20T19:45:00-03:00",
+      "mandante": "santos",
+      "visitante": "sao-paulo",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r4-noroeste-primavera",
+      "fase": "Primeira Fase",
+      "rodada": 4,
+      "data": "2027-01-20T20:00:00-03:00",
+      "mandante": "noroeste",
+      "visitante": "primavera",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r4-mirassol-botafogo",
+      "fase": "Primeira Fase",
+      "rodada": 4,
+      "data": "2027-01-20T21:00:00-03:00",
+      "mandante": "mirassol",
+      "visitante": "botafogo",
+      "situacao": "agendada",
+      "placar": null,
+      "estadio": "Estádio Maião"
+    },
+    {
+      "id": "r4-red-bull-bragantino-portuguesa",
+      "fase": "Primeira Fase",
+      "rodada": 4,
+      "data": "2027-01-21T19:00:00-03:00",
+      "mandante": "red-bull-bragantino",
+      "visitante": "portuguesa",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r4-guarani-palmeiras",
+      "fase": "Primeira Fase",
+      "rodada": 4,
+      "data": "2027-01-21T19:30:00-03:00",
+      "mandante": "guarani",
+      "visitante": "palmeiras",
+      "situacao": "agendada",
+      "placar": null,
+      "estadio": "Brinco de Ouro"
+    },
+    {
+      "id": "r4-juventus-ferroviaria",
+      "fase": "Primeira Fase",
+      "rodada": 4,
+      "data": "2027-01-21T20:30:00-03:00",
+      "mandante": "juventus",
+      "visitante": "ferroviaria",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r4-corinthians-capivariano",
+      "fase": "Primeira Fase",
+      "rodada": 4,
+      "data": "2027-01-21T21:30:00-03:00",
+      "mandante": "corinthians",
+      "visitante": "capivariano",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r5-botafogo-novorizontino",
+      "fase": "Primeira Fase",
+      "rodada": 5,
+      "data": "2027-01-23T18:30:00-03:00",
+      "mandante": "botafogo",
+      "visitante": "novorizontino",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r5-sao-bernardo-sao-paulo",
+      "fase": "Primeira Fase",
+      "rodada": 5,
+      "data": "2027-01-23T20:30:00-03:00",
+      "mandante": "sao-bernardo",
+      "visitante": "sao-paulo",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r5-portuguesa-juventus",
+      "fase": "Primeira Fase",
+      "rodada": 5,
+      "data": "2027-01-24T11:00:00-03:00",
+      "mandante": "portuguesa",
+      "visitante": "juventus",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r5-mirassol-primavera",
+      "fase": "Primeira Fase",
+      "rodada": 5,
+      "data": "2027-01-24T16:00:00-03:00",
+      "mandante": "mirassol",
+      "visitante": "primavera",
+      "situacao": "agendada",
+      "placar": null,
+      "estadio": "Estádio Maião"
+    },
+    {
+      "id": "r5-guarani-noroeste",
+      "fase": "Primeira Fase",
+      "rodada": 5,
+      "data": "2027-01-24T17:00:00-03:00",
+      "mandante": "guarani",
+      "visitante": "noroeste",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r5-capivariano-red-bull-bragantino",
+      "fase": "Primeira Fase",
+      "rodada": 5,
+      "data": "2027-01-24T18:30:00-03:00",
+      "mandante": "capivariano",
+      "visitante": "red-bull-bragantino",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r5-corinthians-santos",
+      "fase": "Primeira Fase",
+      "rodada": 5,
+      "data": "2027-01-24T20:30:00-03:00",
+      "mandante": "corinthians",
+      "visitante": "santos",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r5-palmeiras-ferroviaria",
+      "fase": "Primeira Fase",
+      "rodada": 5,
+      "data": "2027-01-24",
+      "mandante": "palmeiras",
+      "visitante": "ferroviaria",
+      "situacao": "agendada",
+      "placar": null,
+      "estadio": "Nubank Parque"
+    },
+    {
+      "id": "r6-novorizontino-portuguesa",
+      "fase": "Primeira Fase",
+      "rodada": 6,
+      "data": "2027-01-30T16:00:00-03:00",
+      "mandante": "novorizontino",
+      "visitante": "portuguesa",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r6-noroeste-sao-bernardo",
+      "fase": "Primeira Fase",
+      "rodada": 6,
+      "data": "2027-01-30T17:00:00-03:00",
+      "mandante": "noroeste",
+      "visitante": "sao-bernardo",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r6-primavera-capivariano",
+      "fase": "Primeira Fase",
+      "rodada": 6,
+      "data": "2027-01-30T18:30:00-03:00",
+      "mandante": "primavera",
+      "visitante": "capivariano",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r6-sao-paulo-botafogo",
+      "fase": "Primeira Fase",
+      "rodada": 6,
+      "data": "2027-01-30T20:30:00-03:00",
+      "mandante": "sao-paulo",
+      "visitante": "botafogo",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r6-ferroviaria-guarani",
+      "fase": "Primeira Fase",
+      "rodada": 6,
+      "data": "2027-01-31T15:00:00-03:00",
+      "mandante": "ferroviaria",
+      "visitante": "guarani",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r6-palmeiras-corinthians",
+      "fase": "Primeira Fase",
+      "rodada": 6,
+      "data": "2027-01-31T16:00:00-03:00",
+      "mandante": "palmeiras",
+      "visitante": "corinthians",
+      "situacao": "agendada",
+      "placar": null,
+      "estadio": "Nubank Parque"
+    },
+    {
+      "id": "r6-juventus-mirassol",
+      "fase": "Primeira Fase",
+      "rodada": 6,
+      "data": "2027-01-31T17:00:00-03:00",
+      "mandante": "juventus",
+      "visitante": "mirassol",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r6-red-bull-bragantino-santos",
+      "fase": "Primeira Fase",
+      "rodada": 6,
+      "data": "2027-01-31T20:30:00-03:00",
+      "mandante": "red-bull-bragantino",
+      "visitante": "santos",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r7-sao-paulo-palmeiras",
+      "fase": "Primeira Fase",
+      "rodada": 7,
+      "data": "2027-02-06T16:00:00-03:00",
+      "mandante": "sao-paulo",
+      "visitante": "palmeiras",
+      "situacao": "agendada",
+      "placar": null,
+      "estadio": "Morumbis"
+    },
+    {
+      "id": "r7-capivariano-noroeste",
+      "fase": "Primeira Fase",
+      "rodada": 7,
+      "data": "2027-02-06T17:00:00-03:00",
+      "mandante": "capivariano",
+      "visitante": "noroeste",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r7-guarani-mirassol",
+      "fase": "Primeira Fase",
+      "rodada": 7,
+      "data": "2027-02-06T19:30:00-03:00",
+      "mandante": "guarani",
+      "visitante": "mirassol",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r7-sao-bernardo-botafogo",
+      "fase": "Primeira Fase",
+      "rodada": 7,
+      "data": "2027-02-06T20:30:00-03:00",
+      "mandante": "sao-bernardo",
+      "visitante": "botafogo",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r7-juventus-novorizontino",
+      "fase": "Primeira Fase",
+      "rodada": 7,
+      "data": "2027-02-07T15:00:00-03:00",
+      "mandante": "juventus",
+      "visitante": "novorizontino",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r7-santos-portuguesa",
+      "fase": "Primeira Fase",
+      "rodada": 7,
+      "data": "2027-02-07T16:00:00-03:00",
+      "mandante": "santos",
+      "visitante": "portuguesa",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r7-red-bull-bragantino-ferroviaria",
+      "fase": "Primeira Fase",
+      "rodada": 7,
+      "data": "2027-02-07T18:30:00-03:00",
+      "mandante": "red-bull-bragantino",
+      "visitante": "ferroviaria",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r7-corinthians-primavera",
+      "fase": "Primeira Fase",
+      "rodada": 7,
+      "data": "2027-02-07T20:30:00-03:00",
+      "mandante": "corinthians",
+      "visitante": "primavera",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r8-botafogo-corinthians",
+      "fase": "Primeira Fase",
+      "rodada": 8,
+      "data": "2027-02-14T20:30:00-03:00",
+      "mandante": "botafogo",
+      "visitante": "corinthians",
+      "situacao": "agendada",
+      "placar": null,
+      "estadio": "Estádio Santa Cruz (Arena Nicnet)"
+    },
+    {
+      "id": "r8-noroeste-juventus",
+      "fase": "Primeira Fase",
+      "rodada": 8,
+      "data": "2027-02-14T20:30:00-03:00",
+      "mandante": "noroeste",
+      "visitante": "juventus",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r8-primavera-guarani",
+      "fase": "Primeira Fase",
+      "rodada": 8,
+      "data": "2027-02-14T20:30:00-03:00",
+      "mandante": "primavera",
+      "visitante": "guarani",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r8-ferroviaria-sao-bernardo",
+      "fase": "Primeira Fase",
+      "rodada": 8,
+      "data": "2027-02-14T20:30:00-03:00",
+      "mandante": "ferroviaria",
+      "visitante": "sao-bernardo",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r8-mirassol-santos",
+      "fase": "Primeira Fase",
+      "rodada": 8,
+      "data": "2027-02-14T20:30:00-03:00",
+      "mandante": "mirassol",
+      "visitante": "santos",
+      "situacao": "agendada",
+      "placar": null,
+      "estadio": "Estádio Maião"
+    },
+    {
+      "id": "r8-novorizontino-sao-paulo",
+      "fase": "Primeira Fase",
+      "rodada": 8,
+      "data": "2027-02-14T20:30:00-03:00",
+      "mandante": "novorizontino",
+      "visitante": "sao-paulo",
+      "situacao": "agendada",
+      "placar": null
+    },
+    {
+      "id": "r8-palmeiras-red-bull-bragantino",
+      "fase": "Primeira Fase",
+      "rodada": 8,
+      "data": "2027-02-14T20:30:00-03:00",
+      "mandante": "palmeiras",
+      "visitante": "red-bull-bragantino",
+      "situacao": "agendada",
+      "placar": null,
+      "estadio": "Nubank Parque"
+    },
+    {
+      "id": "r8-portuguesa-capivariano",
+      "fase": "Primeira Fase",
+      "rodada": 8,
+      "data": "2027-02-14T20:30:00-03:00",
+      "mandante": "portuguesa",
+      "visitante": "capivariano",
+      "situacao": "agendada",
+      "placar": null
+    }
+  ]
+}

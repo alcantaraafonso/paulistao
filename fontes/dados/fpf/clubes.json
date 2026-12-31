@@ -1,0 +1,70 @@
+{
+  "origem": "Regulamento Específico do Paulistão Série A1 2027, FPF (publicação 33619), conforme fontes/regulamento_paulista_2027.md",
+  "coletadoEm": "2026-12-30",
+  "dados": [
+    {
+      "id": "botafogo",
+      "nome": "Botafogo"
+    },
+    {
+      "id": "capivariano",
+      "nome": "Capivariano"
+    },
+    {
+      "id": "corinthians",
+      "nome": "Corinthians"
+    },
+    {
+      "id": "ferroviaria",
+      "nome": "Ferroviária"
+    },
+    {
+      "id": "guarani",
+      "nome": "Guarani"
+    },
+    {
+      "id": "juventus",
+      "nome": "Juventus"
+    },
+    {
+      "id": "mirassol",
+      "nome": "Mirassol"
+    },
+    {
+      "id": "noroeste",
+      "nome": "Noroeste"
+    },
+    {
+      "id": "novorizontino",
+      "nome": "Novorizontino"
+    },
+    {
+      "id": "palmeiras",
+      "nome": "Palmeiras"
+    },
+    {
+      "id": "portuguesa",
+      "nome": "Portuguesa"
+    },
+    {
+      "id": "primavera",
+      "nome": "Primavera"
+    },
+    {
+      "id": "red-bull-bragantino",
+      "nome": "Red Bull Bragantino"
+    },
+    {
+      "id": "santos",
+      "nome": "Santos"
+    },
+    {
+      "id": "sao-bernardo",
+      "nome": "São Bernardo"
+    },
+    {
+      "id": "sao-paulo",
+      "nome": "São Paulo"
+    }
+  ]
+}

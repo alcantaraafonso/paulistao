@@ -1,0 +1,3430 @@
+{
+  "origem": "RSSSF Brasil, edições de 2020 a 2024 e 2026, por Gerson R. Magalhães e Décio Chiciuc Vital",
+  "coletadoEm": "2026-12-30",
+  "dados": {
+    "campanhas": [
+      {
+        "clube": "botafogo",
+        "ano": 2020,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "capivariano",
+        "ano": 2020,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "noroeste",
+        "ano": 2020,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "ferroviaria",
+        "ano": 2020,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "novorizontino",
+        "ano": 2020,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "guarani",
+        "ano": 2020,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "juventus",
+        "ano": 2020,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "mirassol",
+        "ano": 2020,
+        "resultado": "Semifinal"
+      },
+      {
+        "clube": "portuguesa",
+        "ano": 2020,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "primavera",
+        "ano": 2020,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "red-bull-bragantino",
+        "ano": 2020,
+        "resultado": "Quartas de final"
+      },
+      {
+        "clube": "santos",
+        "ano": 2020,
+        "resultado": "Quartas de final"
+      },
+      {
+        "clube": "sao-bernardo",
+        "ano": 2020,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "sao-paulo",
+        "ano": 2020,
+        "resultado": "Quartas de final"
+      },
+      {
+        "clube": "palmeiras",
+        "ano": 2020,
+        "resultado": "Campeão"
+      },
+      {
+        "clube": "corinthians",
+        "ano": 2020,
+        "resultado": "Vice-campeão"
+      },
+      {
+        "clube": "botafogo",
+        "ano": 2021,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "capivariano",
+        "ano": 2021,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "noroeste",
+        "ano": 2021,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "ferroviaria",
+        "ano": 2021,
+        "resultado": "Quartas de final"
+      },
+      {
+        "clube": "novorizontino",
+        "ano": 2021,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "guarani",
+        "ano": 2021,
+        "resultado": "Quartas de final"
+      },
+      {
+        "clube": "juventus",
+        "ano": 2021,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "mirassol",
+        "ano": 2021,
+        "resultado": "Semifinal"
+      },
+      {
+        "clube": "portuguesa",
+        "ano": 2021,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "primavera",
+        "ano": 2021,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "red-bull-bragantino",
+        "ano": 2021,
+        "resultado": "Quartas de final"
+      },
+      {
+        "clube": "santos",
+        "ano": 2021,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "sao-bernardo",
+        "ano": 2021,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "sao-paulo",
+        "ano": 2021,
+        "resultado": "Campeão"
+      },
+      {
+        "clube": "palmeiras",
+        "ano": 2021,
+        "resultado": "Vice-campeão"
+      },
+      {
+        "clube": "corinthians",
+        "ano": 2021,
+        "resultado": "Semifinal"
+      },
+      {
+        "clube": "botafogo",
+        "ano": 2022,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "capivariano",
+        "ano": 2022,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "noroeste",
+        "ano": 2022,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "ferroviaria",
+        "ano": 2022,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "novorizontino",
+        "ano": 2022,
+        "resultado": "Rebaixado"
+      },
+      {
+        "clube": "guarani",
+        "ano": 2022,
+        "resultado": "Quartas de final"
+      },
+      {
+        "clube": "juventus",
+        "ano": 2022,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "mirassol",
+        "ano": 2022,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "portuguesa",
+        "ano": 2022,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "primavera",
+        "ano": 2022,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "red-bull-bragantino",
+        "ano": 2022,
+        "resultado": "Semifinal"
+      },
+      {
+        "clube": "santos",
+        "ano": 2022,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "sao-bernardo",
+        "ano": 2022,
+        "resultado": "Quartas de final"
+      },
+      {
+        "clube": "sao-paulo",
+        "ano": 2022,
+        "resultado": "Vice-campeão"
+      },
+      {
+        "clube": "palmeiras",
+        "ano": 2022,
+        "resultado": "Campeão"
+      },
+      {
+        "clube": "corinthians",
+        "ano": 2022,
+        "resultado": "Semifinal"
+      },
+      {
+        "clube": "botafogo",
+        "ano": 2023,
+        "resultado": "Quartas de final"
+      },
+      {
+        "clube": "capivariano",
+        "ano": 2023,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "noroeste",
+        "ano": 2023,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "ferroviaria",
+        "ano": 2023,
+        "resultado": "Rebaixado"
+      },
+      {
+        "clube": "novorizontino",
+        "ano": 2023,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "guarani",
+        "ano": 2023,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "juventus",
+        "ano": 2023,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "mirassol",
+        "ano": 2023,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "portuguesa",
+        "ano": 2023,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "primavera",
+        "ano": 2023,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "red-bull-bragantino",
+        "ano": 2023,
+        "resultado": "Semifinal"
+      },
+      {
+        "clube": "santos",
+        "ano": 2023,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "sao-bernardo",
+        "ano": 2023,
+        "resultado": "Quartas de final"
+      },
+      {
+        "clube": "sao-paulo",
+        "ano": 2023,
+        "resultado": "Quartas de final"
+      },
+      {
+        "clube": "palmeiras",
+        "ano": 2023,
+        "resultado": "Campeão"
+      },
+      {
+        "clube": "corinthians",
+        "ano": 2023,
+        "resultado": "Quartas de final"
+      },
+      {
+        "clube": "botafogo",
+        "ano": 2024,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "capivariano",
+        "ano": 2024,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "noroeste",
+        "ano": 2024,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "ferroviaria",
+        "ano": 2024,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "novorizontino",
+        "ano": 2024,
+        "resultado": "Semifinal"
+      },
+      {
+        "clube": "guarani",
+        "ano": 2024,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "juventus",
+        "ano": 2024,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "mirassol",
+        "ano": 2024,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "portuguesa",
+        "ano": 2024,
+        "resultado": "Quartas de final"
+      },
+      {
+        "clube": "primavera",
+        "ano": 2024,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "red-bull-bragantino",
+        "ano": 2024,
+        "resultado": "Semifinal"
+      },
+      {
+        "clube": "santos",
+        "ano": 2024,
+        "resultado": "Vice-campeão"
+      },
+      {
+        "clube": "sao-bernardo",
+        "ano": 2024,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "sao-paulo",
+        "ano": 2024,
+        "resultado": "Quartas de final"
+      },
+      {
+        "clube": "palmeiras",
+        "ano": 2024,
+        "resultado": "Campeão"
+      },
+      {
+        "clube": "corinthians",
+        "ano": 2024,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "botafogo",
+        "ano": 2026,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "capivariano",
+        "ano": 2026,
+        "resultado": "Quartas de final"
+      },
+      {
+        "clube": "noroeste",
+        "ano": 2026,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "ferroviaria",
+        "ano": 2026,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "novorizontino",
+        "ano": 2026,
+        "resultado": "Vice-campeão"
+      },
+      {
+        "clube": "guarani",
+        "ano": 2026,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "juventus",
+        "ano": 2026,
+        "resultado": "Fora da Série A1"
+      },
+      {
+        "clube": "mirassol",
+        "ano": 2026,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "portuguesa",
+        "ano": 2026,
+        "resultado": "Quartas de final"
+      },
+      {
+        "clube": "primavera",
+        "ano": 2026,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "red-bull-bragantino",
+        "ano": 2026,
+        "resultado": "Quartas de final"
+      },
+      {
+        "clube": "santos",
+        "ano": 2026,
+        "resultado": "Quartas de final"
+      },
+      {
+        "clube": "sao-bernardo",
+        "ano": 2026,
+        "resultado": "Primeira fase"
+      },
+      {
+        "clube": "sao-paulo",
+        "ano": 2026,
+        "resultado": "Semifinal"
+      },
+      {
+        "clube": "palmeiras",
+        "ano": 2026,
+        "resultado": "Campeão"
+      },
+      {
+        "clube": "corinthians",
+        "ano": 2026,
+        "resultado": "Semifinal"
+      }
+    ],
+    "confrontos": [
+      {
+        "data": "2020-01-23",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "santos",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2020-01-23",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 4,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2020-01-23",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "ferroviaria",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2020-01-26",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2020-01-26",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2020-01-27",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2020-01-29",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "ferroviaria",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2020-01-30",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2020-01-30",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2020-02-02",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2020-02-02",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2020-02-03",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "novorizontino",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2020-02-03",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 0,
+          "visitante": 6
+        }
+      },
+      {
+        "data": "2020-02-07",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2020-02-10",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "santos",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2020-02-15",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "novorizontino",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2020-02-15",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2020-02-16",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 3,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2020-02-16",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "ferroviaria",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2020-02-20",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2020-02-21",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2020-02-29",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "santos",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2020-03-01",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "ferroviaria",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2020-03-07",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "ferroviaria",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2020-03-07",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2020-03-07",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "santos",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 3,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2020-03-08",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2020-03-14",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "ferroviaria",
+        "visitante": "novorizontino",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2020-03-14",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2020-07-22",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2020-07-23",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 2,
+          "visitante": 3
+        }
+      },
+      {
+        "data": "2020-07-23",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2020-07-26",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 3
+        }
+      },
+      {
+        "data": "2020-07-26",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2020-07-26",
+        "competicao": "Paulista 2020, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 3,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2020-07-29",
+        "competicao": "Paulista 2020, Troféu do Interior",
+        "mandante": "novorizontino",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 0,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2020-08-01",
+        "competicao": "Paulista 2020, Troféu do Interior",
+        "mandante": "red-bull-bragantino",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2020-08-04",
+        "competicao": "Paulista 2020, Troféu do Interior",
+        "mandante": "red-bull-bragantino",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2020-07-29",
+        "competicao": "Paulista 2020, Quartas de final",
+        "mandante": "sao-paulo",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 2,
+          "visitante": 3
+        }
+      },
+      {
+        "data": "2020-07-30",
+        "competicao": "Paulista 2020, Quartas de final",
+        "mandante": "red-bull-bragantino",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 0,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2020-08-02",
+        "competicao": "Paulista 2020, Semifinal",
+        "mandante": "corinthians",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2020-08-05",
+        "competicao": "Paulista 2020, Final",
+        "mandante": "corinthians",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2020-08-08",
+        "competicao": "Paulista 2020, Final",
+        "mandante": "palmeiras",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-02-28",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2021-02-28",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-03-02",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "novorizontino",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-03-03",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "santos",
+        "visitante": "ferroviaria",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-03-03",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 2,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2021-03-04",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-03-06",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 4,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2021-03-07",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-03-08",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "ferroviaria",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 5,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2021-03-13",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-03-14",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "ferroviaria",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2021-03-23",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-04-16",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-04-20",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "ferroviaria",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2021-04-17",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-04-17",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "ferroviaria",
+        "placar": {
+          "mandante": 3,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-04-18",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2021-04-12",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2021-04-21",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-04-23",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2021-04-23",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2021-04-25",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2021-04-25",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "ferroviaria",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2021-04-25",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "santos",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 0,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2021-04-10",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "santos",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2021-04-13",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "ferroviaria",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-04-14",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 3,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2021-05-01",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-05-02",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 2,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2021-05-02",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "novorizontino",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-05-03",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "ferroviaria",
+        "placar": {
+          "mandante": 1,
+          "visitante": 3
+        }
+      },
+      {
+        "data": "2021-04-11",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-05-06",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 2,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2021-05-06",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 3,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2021-05-09",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-05-09",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "novorizontino",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-05-09",
+        "competicao": "Paulista 2021, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-05-12",
+        "competicao": "Paulista 2021, Quartas de final",
+        "mandante": "mirassol",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2021-05-14",
+        "competicao": "Paulista 2021, Quartas de final",
+        "mandante": "red-bull-bragantino",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2021-05-14",
+        "competicao": "Paulista 2021, Quartas de final",
+        "mandante": "sao-paulo",
+        "visitante": "ferroviaria",
+        "placar": {
+          "mandante": 4,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2021-05-16",
+        "competicao": "Paulista 2021, Semifinal",
+        "mandante": "corinthians",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 0,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2021-05-16",
+        "competicao": "Paulista 2021, Semifinal",
+        "mandante": "sao-paulo",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 4,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2021-05-20",
+        "competicao": "Paulista 2021, Final",
+        "mandante": "palmeiras",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2021-05-23",
+        "competicao": "Paulista 2021, Final",
+        "mandante": "sao-paulo",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2022-01-25",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "ferroviaria",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2022-01-27",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 3,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-01-27",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-01-29",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "santos",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-01-29",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "sao-bernardo",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-01-30",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2022-01-31",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2022-02-01",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "ferroviaria",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-02-02",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2022-02-03",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2022-02-03",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 4,
+          "visitante": 3
+        }
+      },
+      {
+        "data": "2022-02-06",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-02-06",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "ferroviaria",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-03-10",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-01-23",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 0,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2022-02-09",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 0,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2022-02-10",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "santos",
+        "visitante": "sao-bernardo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-02-10",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-02-12",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2022-02-13",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "sao-bernardo",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2022-02-16",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "ferroviaria",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 0,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2022-02-16",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "sao-bernardo",
+        "placar": {
+          "mandante": 3,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2022-02-17",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 3,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2022-02-19",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-02-20",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "santos",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 0,
+          "visitante": 3
+        }
+      },
+      {
+        "data": "2022-02-20",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 0,
+          "visitante": 3
+        }
+      },
+      {
+        "data": "2022-02-27",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2022-02-27",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "santos",
+        "visitante": "novorizontino",
+        "placar": {
+          "mandante": 2,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2022-02-27",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "sao-bernardo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2022-03-05",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2022-03-06",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2022-03-06",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "sao-bernardo",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-03-06",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2022-03-11",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "ferroviaria",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-03-13",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 0,
+          "visitante": 3
+        }
+      },
+      {
+        "data": "2022-03-13",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2022-03-13",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "novorizontino",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-03-16",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "ferroviaria",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 3,
+          "visitante": 3
+        }
+      },
+      {
+        "data": "2022-03-17",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-03-19",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "ferroviaria",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2022-03-19",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "sao-bernardo",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2022-03-19",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-03-20",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-03-20",
+        "competicao": "Paulista 2022, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-03-22",
+        "competicao": "Paulista 2022, Quartas de final",
+        "mandante": "sao-paulo",
+        "visitante": "sao-bernardo",
+        "placar": {
+          "mandante": 4,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-03-24",
+        "competicao": "Paulista 2022, Quartas de final",
+        "mandante": "corinthians",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-03-26",
+        "competicao": "Paulista 2022, Semifinal",
+        "mandante": "palmeiras",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-03-27",
+        "competicao": "Paulista 2022, Semifinal",
+        "mandante": "sao-paulo",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-03-30",
+        "competicao": "Paulista 2022, Final",
+        "mandante": "sao-paulo",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 3,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2022-04-03",
+        "competicao": "Paulista 2022, Final",
+        "mandante": "palmeiras",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 4,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2023-01-14",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "santos",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-01-14",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "portuguesa",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 0,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2023-01-15",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2023-01-18",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "sao-bernardo",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-01-18",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2023-01-19",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-01-19",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "ferroviaria",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2023-01-21",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "portuguesa",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 3,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2023-01-22",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2023-01-22",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-01-22",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "sao-bernardo",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-01-24",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-01-25",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "ferroviaria",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2023-01-26",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "portuguesa",
+        "placar": {
+          "mandante": 4,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-01-26",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "sao-bernardo",
+        "placar": {
+          "mandante": 4,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-01-28",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "santos",
+        "visitante": "ferroviaria",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-01-28",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 3,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2023-01-29",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2023-02-01",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 0,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2023-02-04",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 3,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-02-04",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-02-04",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "ferroviaria",
+        "visitante": "sao-bernardo",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-02-05",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2023-02-07",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "ferroviaria",
+        "placar": {
+          "mandante": 4,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-02-08",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "portuguesa",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-02-08",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-02-09",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "sao-bernardo",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2023-02-11",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2023-02-11",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "ferroviaria",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2023-02-12",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 3,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-02-12",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "portuguesa",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2023-02-15",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "portuguesa",
+        "visitante": "ferroviaria",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-02-15",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "sao-bernardo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 5
+        }
+      },
+      {
+        "data": "2023-02-16",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 2,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2023-02-18",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "ferroviaria",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2023-02-19",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "santos",
+        "visitante": "portuguesa",
+        "placar": {
+          "mandante": 4,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2023-02-19",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "sao-bernardo",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-02-19",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 3,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2023-02-22",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2023-02-25",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "sao-bernardo",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-02-26",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "santos",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 2,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2023-02-26",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "ferroviaria",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-03-05",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "portuguesa",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2023-03-05",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 3
+        }
+      },
+      {
+        "data": "2023-03-05",
+        "competicao": "Paulista 2023, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2023-03-10",
+        "competicao": "Paulista 2023, Taça Independência",
+        "mandante": "guarani",
+        "visitante": "portuguesa",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2023-03-17",
+        "competicao": "Paulista 2023, Taça Independência",
+        "mandante": "mirassol",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2023-03-26",
+        "competicao": "Paulista 2023, Taça Independência",
+        "mandante": "sao-bernardo",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2023-03-11",
+        "competicao": "Paulista 2023, Quartas de final",
+        "mandante": "palmeiras",
+        "visitante": "sao-bernardo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2023-03-12",
+        "competicao": "Paulista 2023, Quartas de final",
+        "mandante": "red-bull-bragantino",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2024-01-20",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2024-01-21",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2024-01-21",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2024-01-23",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2024-01-24",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "portuguesa",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2024-01-24",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "sao-bernardo",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2024-01-27",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2024-01-27",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "portuguesa",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2024-01-27",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "sao-bernardo",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2024-01-28",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2024-01-28",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "novorizontino",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2024-01-30",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2024-01-31",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2024-01-31",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 2,
+          "visitante": 3
+        }
+      },
+      {
+        "data": "2024-02-04",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "novorizontino",
+        "placar": {
+          "mandante": 1,
+          "visitante": 3
+        }
+      },
+      {
+        "data": "2024-02-04",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "santos",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2024-02-07",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "santos",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2024-02-07",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 0,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2024-02-07",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "sao-bernardo",
+        "visitante": "portuguesa",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2024-02-10",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "sao-bernardo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2024-02-11",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "portuguesa",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2024-02-11",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 2,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2024-02-12",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2024-02-14",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2024-02-14",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 1,
+          "visitante": 4
+        }
+      },
+      {
+        "data": "2024-02-15",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "sao-bernardo",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2024-02-17",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2024-02-17",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 2,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2024-02-17",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "santos",
+        "visitante": "novorizontino",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2024-02-17",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 2,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2024-02-17",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "portuguesa",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2024-02-24",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 3,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2024-02-25",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "santos",
+        "visitante": "sao-bernardo",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2024-02-25",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "portuguesa",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2024-02-25",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2024-02-28",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "portuguesa",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 0,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2024-03-02",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "portuguesa",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2024-03-02",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2024-03-03",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2024-03-03",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2024-03-09",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2024-03-10",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2024-03-10",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "sao-bernardo",
+        "placar": {
+          "mandante": 0,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2024-03-10",
+        "competicao": "Paulista 2024, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "portuguesa",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2024-03-17",
+        "competicao": "Paulista 2024, Quartas de final",
+        "mandante": "santos",
+        "visitante": "portuguesa",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2024-03-17",
+        "competicao": "Paulista 2024, Quartas de final",
+        "mandante": "sao-paulo",
+        "visitante": "novorizontino",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2024-03-26",
+        "competicao": "Paulista 2024, Semifinal",
+        "mandante": "santos",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 3,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2024-03-27",
+        "competicao": "Paulista 2024, Semifinal",
+        "mandante": "palmeiras",
+        "visitante": "novorizontino",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2024-03-31",
+        "competicao": "Paulista 2024, Final",
+        "mandante": "santos",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2024-04-07",
+        "competicao": "Paulista 2024, Final",
+        "mandante": "palmeiras",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-01-10",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "santos",
+        "visitante": "novorizontino",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-01-10",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "primavera",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-01-10",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "portuguesa",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-01-10",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "sao-bernardo",
+        "visitante": "capivariano",
+        "placar": {
+          "mandante": 4,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-01-11",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "noroeste",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-01-11",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 3,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-01-13",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-01-13",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "capivariano",
+        "visitante": "portuguesa",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-01-14",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-01-14",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "primavera",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 3,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-01-15",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "noroeste",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-01-15",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 3,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-01-15",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "sao-bernardo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-01-17",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-01-17",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "primavera",
+        "visitante": "novorizontino",
+        "placar": {
+          "mandante": 3,
+          "visitante": 4
+        }
+      },
+      {
+        "data": "2026-01-18",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "sao-bernardo",
+        "visitante": "noroeste",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-01-18",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 5,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-01-18",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-01-18",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-01-20",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 4,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-01-21",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "noroeste",
+        "visitante": "capivariano",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-01-21",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "portuguesa",
+        "placar": {
+          "mandante": 2,
+          "visitante": 3
+        }
+      },
+      {
+        "data": "2026-01-21",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-01-22",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "santos",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-01-22",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "primavera",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-01-24",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "sao-bernardo",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 0,
+          "visitante": 4
+        }
+      },
+      {
+        "data": "2026-01-24",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 3,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-01-25",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "santos",
+        "visitante": "red-bull-bragantino",
+        "placar": {
+          "mandante": 0,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-01-25",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "capivariano",
+        "visitante": "primavera",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2026-01-25",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-01-26",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "portuguesa",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-01-31",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 2,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-01-31",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "primavera",
+        "visitante": "portuguesa",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2026-02-01",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "sao-bernardo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-02-01",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "novorizontino",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-02-01",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-02-05",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "capivariano",
+        "placar": {
+          "mandante": 3,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-02-07",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "sao-paulo",
+        "visitante": "primavera",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-02-07",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "guarani",
+        "visitante": "botafogo",
+        "placar": {
+          "mandante": 0,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2026-02-07",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "novorizontino",
+        "visitante": "sao-bernardo",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-02-08",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "corinthians",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-02-08",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "noroeste",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2026-02-08",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "capivariano",
+        "visitante": "mirassol",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-02-15",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "red-bull-bragantino",
+        "visitante": "novorizontino",
+        "placar": {
+          "mandante": 3,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-02-15",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "sao-bernardo",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-02-15",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "palmeiras",
+        "visitante": "guarani",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-02-15",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "botafogo",
+        "visitante": "capivariano",
+        "placar": {
+          "mandante": 0,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-02-15",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "primavera",
+        "visitante": "noroeste",
+        "placar": {
+          "mandante": 3,
+          "visitante": 3
+        }
+      },
+      {
+        "data": "2026-02-15",
+        "competicao": "Paulista 2026, Primeira fase",
+        "mandante": "mirassol",
+        "visitante": "portuguesa",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2026-02-21",
+        "competicao": "Paulista 2026, Quartas de final",
+        "mandante": "palmeiras",
+        "visitante": "capivariano",
+        "placar": {
+          "mandante": 4,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-02-21",
+        "competicao": "Paulista 2026, Quartas de final",
+        "mandante": "red-bull-bragantino",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      },
+      {
+        "data": "2026-02-22",
+        "competicao": "Paulista 2026, Quartas de final",
+        "mandante": "novorizontino",
+        "visitante": "santos",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-02-22",
+        "competicao": "Paulista 2026, Quartas de final",
+        "mandante": "portuguesa",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 1,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-02-28",
+        "competicao": "Paulista 2026, Semifinal",
+        "mandante": "novorizontino",
+        "visitante": "corinthians",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-03-01",
+        "competicao": "Paulista 2026, Semifinal",
+        "mandante": "palmeiras",
+        "visitante": "sao-paulo",
+        "placar": {
+          "mandante": 2,
+          "visitante": 1
+        }
+      },
+      {
+        "data": "2026-03-04",
+        "competicao": "Paulista 2026, Final",
+        "mandante": "palmeiras",
+        "visitante": "novorizontino",
+        "placar": {
+          "mandante": 1,
+          "visitante": 0
+        }
+      },
+      {
+        "data": "2026-03-08",
+        "competicao": "Paulista 2026, Final",
+        "mandante": "novorizontino",
+        "visitante": "palmeiras",
+        "placar": {
+          "mandante": 1,
+          "visitante": 2
+        }
+      }
+    ]
+  }
+}

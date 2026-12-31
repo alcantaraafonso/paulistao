@@ -1,0 +1,47 @@
+{
+  "titulo": "Paulistão 2027",
+  "porta": 3027,
+  "demonstracao": false,
+  "pastaFontes": "fontes/dados",
+  "pastaBase": "dados",
+  "clubesDestaque": ["corinthians", "palmeiras", "santos", "sao-paulo"],
+  "projecao": { "minimoJogosPorClube": 4, "simulacoes": 2000 },
+  "fontes": [
+    {
+      "id": "fpf",
+      "nome": "Federação Paulista de Futebol (FPF)",
+      "url": "https://www.futebolpaulista.com.br/",
+      "ativa": true,
+      "conjuntos": ["regulamento", "clubes", "jogos", "classificacao", "artilharia"]
+    },
+    {
+      "id": "sportradar",
+      "nome": "Sportradar",
+      "url": "https://www.sportradar.com/",
+      "ativa": false,
+      "motivo": "Acesso e licença ainda não validados.",
+      "conjuntos": ["estatisticas"]
+    },
+    {
+      "id": "rsssf",
+      "nome": "RSSSF Brasil",
+      "url": "https://rsssfbrasil.com/",
+      "ativa": true,
+      "conjuntos": ["historico"]
+    },
+    {
+      "id": "clubes",
+      "nome": "Sites oficiais dos clubes",
+      "url": null,
+      "ativa": true,
+      "conjuntos": ["institucional"]
+    },
+    {
+      "id": "cbf",
+      "nome": "Confederação Brasileira de Futebol (CBF)",
+      "url": "https://www.cbf.com.br/",
+      "ativa": true,
+      "conjuntos": ["ranking"]
+    }
+  ]
+}

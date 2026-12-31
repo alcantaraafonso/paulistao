@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paulistão 2027</title>
+  <link rel="icon" href="/icone.svg">
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+  <div id="faixa-demo" class="faixa-demo" hidden><strong>Demonstração.</strong> Times, jogos, regras e números desta tela são fictícios.</div>
+  <header class="topo">
+    <div class="topo-linha">
+      <a class="marca" href="#/">Paulistão <b>2027</b></a>
+      <div class="atualizacao">
+        <span id="ultima"></span>
+        <button id="atualizar" type="button">Atualizar dados</button>
+      </div>
+    </div>
+    <nav id="menu" aria-label="Principal"></nav>
+  </header>
+  <div id="resultado" role="status"></div>
+  <main id="conteudo" tabindex="-1"><p>Carregando…</p></main>
+  <footer>Plataforma informativa. Cada bloco indica a fonte e a data da coleta.</footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

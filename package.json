@@ -1,0 +1,12 @@
+{
+  "name": "paulistao-2027",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server/servidor.js",
+    "demo": "node demo/gerar.js && node src/server/servidor.js demo/config.json",
+    "test": "node --test"
+  }
+}

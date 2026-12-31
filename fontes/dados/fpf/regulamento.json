@@ -1,0 +1,40 @@
+{
+  "origem": "Regulamento Específico do Paulistão Série A1 2027, FPF (publicação 33619), conforme fontes/regulamento_paulista_2027.md",
+  "coletadoEm": "2026-12-30",
+  "dados": {
+    "fases": [
+      "Primeira Fase",
+      "Quartas de Final",
+      "Semifinal",
+      "Fase Final"
+    ],
+    "faseClassificacao": "Primeira Fase",
+    "pontos": {
+      "vitoria": 3,
+      "empate": 1,
+      "derrota": 0
+    },
+    "criteriosDesempate": [
+      "vitorias",
+      "saldoGols",
+      "golsPro",
+      "menosVermelhos",
+      "menosAmarelos",
+      "sorteio"
+    ],
+    "zonas": [
+      {
+        "nome": "Quartas de Final",
+        "tipo": "classificacao",
+        "de": 1,
+        "ate": 8
+      },
+      {
+        "nome": "Rebaixamento à Série A2 de 2028",
+        "tipo": "rebaixamento",
+        "de": 15,
+        "ate": 16
+      }
+    ]
+  }
+}
