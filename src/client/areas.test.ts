@@ -1,0 +1,9 @@
+import { expect, test } from 'vitest';
+import { areaDe } from './areas.ts';
+
+test('área de um endereço', () => {
+  expect(areaDe('/')?.nome).toBe('Início');
+  expect(areaDe('/clubes/santos')?.nome).toBe('Clubes');
+  expect(areaDe('/clubes-antigos')).toBeUndefined();
+  expect(areaDe('/nao-existe')).toBeUndefined();
+});

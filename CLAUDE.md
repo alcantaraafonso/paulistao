@@ -99,15 +99,19 @@ Todo o código-fonte do portal fica em `src/`. Na raiz ficam apenas arquivos de 
     ├── client/
     │   ├── index.html
     │   ├── main.tsx       # rotas da interface
+    │   ├── areas.ts       # áreas do menu
+    │   ├── formatacao.ts  # datas e horários
+    │   ├── estilo.css     # identidade visual, além do Bootstrap
     │   ├── public/        # arquivos estáticos (escudos)
     │   ├── pages/
-    │   ├── components/    # a criar com o primeiro componente reutilizável
+    │   ├── components/    # moldura das páginas e componentes reutilizáveis
     │   └── services/      # chamadas à API
     ├── server/
     │   ├── index.ts       # inicia o servidor
     │   ├── app.ts         # monta o Fastify e as dependências
     │   ├── dev.ts         # sobe Vite e Fastify juntos
     │   ├── raiz.ts        # localiza a raiz do projeto
+    │   ├── clubes-destaque.ts # clubes em destaque na página inicial
     │   ├── routes/
     │   ├── services/
     │   ├── repositories/

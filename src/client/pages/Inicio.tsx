@@ -1,26 +1,21 @@
-import { useEffect, useState } from 'react';
-import type { Status, Totais } from '../../shared/types/status.ts';
-import { buscarStatus } from '../services/status.ts';
+import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router';
+import type { Inicio as DadosInicio, Resumo } from '../../shared/types/inicio.ts';
+import { BarChart } from '../components/BarChart.tsx';
+import { ListaJogos } from '../components/ListaJogos.tsx';
+import { formatarDia } from '../formatacao.ts';
+import { buscarInicio } from '../services/inicio.ts';
 
-type Consulta = { fase: 'carregando' } | { fase: 'erro' } | { fase: 'pronta'; status: Status };
+type Consulta = { fase: 'carregando' } | { fase: 'erro' } | { fase: 'pronta'; dados: DadosInicio };
 
-const ROTULOS: Record<keyof Totais, string> = {
-  clubes: 'Clubes',
-  jogadores: 'Jogadores',
-  jogos: 'Jogos',
-  rodadas: 'Rodadas',
-  clubesNoRanking: 'Clubes no ranking',
-};
-
-/** Página provisória: confirma a comunicação com a API até a Landing Page existir. */
 export function Inicio() {
   const [consulta, setConsulta] = useState<Consulta>({ fase: 'carregando' });
   const [tentativa, setTentativa] = useState(0);
 
   useEffect(() => {
     const controle = new AbortController();
-    buscarStatus(controle.signal).then(
-      (status) => setConsulta({ fase: 'pronta', status }),
+    buscarInicio(controle.signal).then(
+      (dados) => setConsulta({ fase: 'pronta', dados }),
       () => { if (!controle.signal.aborted) setConsulta({ fase: 'erro' }); },
     );
     return () => controle.abort();
@@ -31,45 +26,129 @@ export function Inicio() {
     setTentativa((n) => n + 1);
   };
 
+  const dados = consulta.fase === 'pronta' ? consulta.dados : null;
   return (
     <>
-      <h1>Portal Paulistão 2027</h1>
-      <p className="lead">As páginas do portal ainda estão em construção.</p>
-      {consulta.fase === 'carregando' && <p role="status">Consultando a API…</p>}
+      <Hero resumo={dados?.resumo ?? null} jogosSemResultado={dados?.jogosSemResultado ?? 0} />
+      {consulta.fase === 'carregando' && <p role="status">Carregando os dados do campeonato…</p>}
       {consulta.fase === 'erro' && (
         <div className="alert alert-danger" role="alert">
-          <p>Não foi possível consultar a API.</p>
-          <button type="button" className="btn btn-danger" onClick={tentarNovamente}>
+          <p>Não foi possível carregar os dados do campeonato.</p>
+          <button type="button" className="btn btn-primary" onClick={tentarNovamente}>
             Tentar novamente
           </button>
         </div>
       )}
-      {consulta.fase === 'pronta' && <Resultado totais={consulta.status.totais} />}
+      {dados && <Conteudo dados={dados} />}
     </>
   );
 }
 
-function Resultado({ totais }: { totais: Totais }) {
-  const vazio = Object.values(totais).every((n) => n === 0);
+function Hero({ resumo, jogosSemResultado: pendentes }: { resumo: Resumo | null; jogosSemResultado: number }) {
+  return (
+    <section className="hero mb-4">
+      <h1>Campeonato Paulista 2027</h1>
+      {resumo && (
+        <>
+          <p className="hero-rodada">
+            {resumo.fase}, rodada {resumo.rodada}
+          </p>
+          {pendentes > 0 && (
+            <p className="alert alert-warning" role="note">
+              <strong>Os dados podem estar desatualizados.</strong>{' '}
+              {pendentes === 1 ? '1 jogo com data passada está sem resultado.' : `${pendentes} jogos com data passada estão sem resultado.`}
+            </p>
+          )}
+          <dl className="numeros">
+            <Numero rotulo="Jogos encerrados" valor={`${resumo.jogosEncerrados} de ${resumo.totalJogos}`} />
+            <Numero rotulo="Gols" valor={resumo.gols} />
+            <Numero rotulo="Clubes" valor={resumo.clubes} />
+            <Numero rotulo="Adiados" valor={resumo.adiados} />
+          </dl>
+        </>
+      )}
+    </section>
+  );
+}
+
+function Numero({ rotulo, valor }: { rotulo: string; valor: string | number }) {
+  return (
+    <div>
+      <dt>{rotulo}</dt>
+      <dd>{valor}</dd>
+    </div>
+  );
+}
+
+function Conteudo({ dados: { resumo, jogos, ranking } }: { dados: DadosInicio }) {
+  const semDados = !resumo && !ranking.itens.length;
   return (
     <>
-      <p role="status">A API está disponível.</p>
-      {vazio ? (
-        <div className="alert alert-warning">
-          Os dados iniciais ainda não foram carregados. Execute <code>npm run db:seed</code> e recarregue a página.
+      {semDados && <p className="alert alert-warning">Os dados do campeonato ainda não foram carregados.</p>}
+      <div className="row g-4">
+        {!semDados && (
+          <div className="col-lg-7">
+            <Jogos jogos={jogos} />
+          </div>
+        )}
+        <div className={semDados ? 'col-12' : 'col-lg-5'}>
+          {!semDados && <Ranking ranking={ranking} />}
+          <ChamadaSimulador />
         </div>
-      ) : (
-        <dl className="row row-cols-2 row-cols-md-5 g-3">
-          {(Object.keys(ROTULOS) as (keyof Totais)[]).map((chave) => (
-            <div className="col" key={chave}>
-              <div className="border rounded p-3 h-100">
-                <dt className="fw-normal text-body-secondary">{ROTULOS[chave]}</dt>
-                <dd className="fs-2 fw-semibold mb-0">{totais[chave].toLocaleString('pt-BR')}</dd>
-              </div>
-            </div>
-          ))}
-        </dl>
-      )}
+      </div>
     </>
+  );
+}
+
+function Jogos({ jogos: { tipo, itens, origem, coletadoEm } }: { jogos: DadosInicio['jogos'] }) {
+  return (
+    <section>
+      <h2>{tipo === 'ultimos' && itens.length ? 'Últimos resultados' : 'Próximos jogos'}</h2>
+      {itens.length ? <ListaJogos jogos={itens} /> : <p className="vazio">Não há jogos para exibir.</p>}
+      {itens.length > 0 && origem && (
+        <p className="small text-body-secondary mt-2">
+          Fonte: {origem}
+          {coletadoEm && `. Coleta em ${formatarDia(coletadoEm)}`}.
+        </p>
+      )}
+    </section>
+  );
+}
+
+function Ranking({ ranking: { itens, semPontuacao, origem, dataReferencia } }: { ranking: DadosInicio['ranking'] }) {
+  const rotulos = useMemo(() => itens.map((i) => i.clube.nome), [itens]);
+  const valores = useMemo(() => itens.map((i) => i.pontos), [itens]);
+  return (
+    <section className="mb-4">
+      <h2>Ranking FPF</h2>
+      {itens.length ? (
+        <>
+          <div className="card card-body">
+            <BarChart titulo="Pontuação dos principais clubes no ranking" rotulos={rotulos} valores={valores} />
+          </div>
+          {semPontuacao.length > 0 && <p className="small mt-2 mb-0">{semPontuacao.join(', ')}: sem pontuação informada.</p>}
+          <p className="small text-body-secondary mt-2">
+            {origem && `Pontuação: ${origem}`}
+            {origem && dataReferencia && `, com referência em ${formatarDia(dataReferencia)}`}
+            {origem && '. '}A FPF não publica um ranking próprio.
+          </p>
+          <Link to="/ranking">Ver ranking completo</Link>
+        </>
+      ) : (
+        <p className="vazio">O ranking não está disponível.</p>
+      )}
+    </section>
+  );
+}
+
+function ChamadaSimulador() {
+  return (
+    <section className="card card-body chamada">
+      <h2>E se o seu time vencer?</h2>
+      <p>No simulador, você informa os placares da próxima rodada e vê como fica a classificação.</p>
+      <Link to="/simulador" className="btn btn-primary align-self-start">
+        Abrir o simulador
+      </Link>
+    </section>
   );
 }

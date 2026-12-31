@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { FastifyInstance } from 'fastify';
 import { afterEach, beforeEach, expect, test } from 'vitest';
+import { inicioSchema } from '../shared/types/inicio.ts';
 import { statusSchema } from '../shared/types/status.ts';
 import { criarApp } from './app.ts';
 import { migrarBanco, type Banco } from './db/conexao.ts';
@@ -20,7 +21,7 @@ beforeEach(() => {
   writeFileSync(join(clientDir, 'index.html'), '<title>Portal</title>');
   writeFileSync(join(clientDir, 'app.js'), 'const x = 1;');
   banco = migrarBanco(':memory:');
-  app = criarApp({ banco, clientDir });
+  app = criarApp({ banco, clientDir, agora: () => new Date('2026-12-31T15:00:00Z') });
 });
 afterEach(async () => {
   await app.close();
@@ -65,4 +66,42 @@ test('falha interna responde 500 sem detalhes', async () => {
   expect(r.statusCode).toBe(500);
   expect(r.json()).toEqual({ error: 'Erro interno. Tente novamente mais tarde.' });
   expect(r.body).not.toMatch(/ranking_fpf|sql/i);
+});
+
+test('início com banco vazio não traz resumo, jogos nem ranking', async () => {
+  const r = await app.inject('/api/inicio');
+  expect(r.statusCode).toBe(200);
+  expect(inicioSchema.parse(r.json())).toEqual({
+    resumo: null,
+    jogosSemResultado: 0,
+    jogos: { tipo: 'ultimos', itens: [], origem: null, coletadoEm: null },
+    ranking: { itens: [], semPontuacao: [], origem: null, dataReferencia: null },
+  });
+});
+
+test('início com os dados oficiais, antes da estreia', async () => {
+  carregarDados(banco, validarConjuntos(lerSeed()));
+  const r = await app.inject('/api/inicio');
+  const inicio = inicioSchema.strict().parse(r.json());
+  expect(inicio.resumo).toEqual({ fase: 'Primeira Fase', rodada: 1, jogosEncerrados: 0, totalJogos: 64, gols: 0, clubes: 16, adiados: 0 });
+  expect(inicio.jogosSemResultado).toBe(0);
+  expect(inicio.jogos.tipo).toBe('proximos');
+  expect(inicio.jogos.itens.map((j) => j.rodada)).toEqual(Array(8).fill(1));
+  expect(inicio.jogos.itens[0]).toMatchObject({
+    mandante: { nome: 'Corinthians' }, visitante: { nome: 'Novorizontino' }, estadio: 'Neo Química Arena', inicioUtc: '2027-01-09T19:00:00.000Z',
+  });
+  expect(inicio.jogos.itens[0]).not.toHaveProperty('remarcada');
+  expect(inicio.jogos.origem).toBe('Tabela de Jogos do Paulistão 2027; estádios conforme sites dos clubes e o Terra');
+  expect(inicio.jogos.coletadoEm).toBe('2026-12-30');
+  expect(inicio.ranking.itens.map((i) => [i.clube.nome, i.pontos])).toEqual([['Palmeiras', 15480], ['Corinthians', 14206], ['São Paulo', 12442], ['Santos', 10272]]);
+  expect(inicio.ranking.origem).toBe('Ranking Nacional de Clubes (RNC) 2027 da CBF');
+  expect(inicio.ranking.dataReferencia).toBe('2026-12-07');
+  expect(r.body).not.toContain('fontes/');
+});
+
+test('falha ao montar o início responde 500 sem detalhes', async () => {
+  banco.$client.exec('DROP TABLE ranking_fpf');
+  const r = await app.inject('/api/inicio');
+  expect(r.statusCode).toBe(500);
+  expect(r.json()).toEqual({ error: 'Erro interno. Tente novamente mais tarde.' });
 });

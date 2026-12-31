@@ -1,6 +1,6 @@
 # Portal Paulistão 2027
 
-Portal informativo do Campeonato Paulista 2027. Nesta etapa existe a fundação: servidor, banco com os dados oficiais e uma página inicial provisória. O escopo e as regras estão em [CLAUDE.md](CLAUDE.md) e em [docs/PRD.md](docs/PRD.md).
+Portal informativo do Campeonato Paulista 2027. Nesta etapa existem o servidor, o banco com os dados oficiais e a página inicial, com os próximos jogos e o Ranking FPF. As demais áreas do menu estão em construção. O escopo e as regras estão em [CLAUDE.md](CLAUDE.md) e em [docs/PRD.md](docs/PRD.md).
 
 ## Como executar
 

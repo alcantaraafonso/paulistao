@@ -1,8 +1,14 @@
 import fastifyStatic from '@fastify/static';
 import Fastify, { type FastifyError, type FastifyInstance, type FastifyServerOptions } from 'fastify';
+import { CLUBES_DESTAQUE } from './clubes-destaque.ts';
 import type { Banco } from './db/conexao.ts';
+import { criarJogosRepository } from './repositories/jogos-repository.ts';
+import { criarProcedenciaRepository } from './repositories/procedencia-repository.ts';
+import { criarRankingRepository } from './repositories/ranking-repository.ts';
 import { criarStatusRepository } from './repositories/status-repository.ts';
+import { inicioRoutes } from './routes/inicio-routes.ts';
 import { statusRoutes } from './routes/status-routes.ts';
+import { criarInicioService } from './services/inicio-service.ts';
 import { criarStatusService } from './services/status-service.ts';
 
 interface Opcoes {
@@ -10,12 +16,21 @@ interface Opcoes {
   /** Pasta da interface compilada. Em desenvolvimento, quem a entrega é o Vite. */
   clientDir?: string;
   logger?: FastifyServerOptions['logger'];
+  /** Data atual; os testes a fixam. */
+  agora?: () => Date;
 }
 
 /** Monta o servidor e suas dependências, sem abrir porta. */
-export function criarApp({ banco, clientDir, logger = false }: Opcoes): FastifyInstance {
+export function criarApp({ banco, clientDir, logger = false, agora = () => new Date() }: Opcoes): FastifyInstance {
   const app = Fastify({ logger });
   const statusService = criarStatusService(criarStatusRepository(banco));
+  const inicioService = criarInicioService({
+    jogos: criarJogosRepository(banco),
+    ranking: criarRankingRepository(banco),
+    procedencia: criarProcedenciaRepository(banco),
+    clubesDestaque: CLUBES_DESTAQUE,
+    agora,
+  });
 
   app.setErrorHandler((erro: FastifyError, req, reply) => {
     const codigo = erro.statusCode ?? 500;
@@ -25,6 +40,7 @@ export function criarApp({ banco, clientDir, logger = false }: Opcoes): FastifyI
   });
 
   app.register(statusRoutes(statusService), { prefix: '/api' });
+  app.register(inicioRoutes(inicioService), { prefix: '/api' });
   if (clientDir) app.register(fastifyStatic, { root: clientDir });
 
   app.setNotFoundHandler((req, reply) => {

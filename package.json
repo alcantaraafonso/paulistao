@@ -31,6 +31,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "bootstrap": "^5.3.9",
+    "chart.js": "^4.6.4",
     "drizzle-kit": "^0.31.11",
     "esbuild": "^0.28.2",
     "react": "^19.3.1",
