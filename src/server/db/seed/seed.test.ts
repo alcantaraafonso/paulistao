@@ -63,6 +63,20 @@ describe('validação', () => {
     const reg = { ...dados.regulamento, dados: { ...dados.regulamento.dados, criteriosDesempate: ['cara-ou-coroa'] } };
     expect(() => validarConjuntos({ ...dados, regulamento: reg })).toThrow(/regulamento\.json/);
   });
+
+  test('a classificação publicada traz todos os clubes, em rodada e posições existentes', () => {
+    const publicar = (rodada: number, mudar = (l: object[]) => l) => {
+      const linhas = dados.clubes.dados.map((c, i) => ({
+        rodada, clubeId: c.id, posicao: i + 1, pontos: 0, jogos: 0, vitorias: 0, empates: 0, derrotas: 0, golsPro: 0, golsContra: 0, saldoGols: 0,
+      }));
+      return () => validarConjuntos({ ...dados, 'classificacao-publicada': { ...dados['classificacao-publicada'], dados: mudar(linhas) } });
+    };
+    expect(publicar(3)).not.toThrow();
+    const ausente = dados.clubes.dados[0]!.id;
+    expect(publicar(3, (l) => l.slice(1))).toThrow(new RegExp(`classificacao-publicada\\.json: rodada 3: faltam clubes \\(${ausente}\\)`));
+    expect(publicar(9)).toThrow(/a rodada 9 não existe/);
+    expect(publicar(3, (l) => [{ ...l[0], posicao: 17 }, ...l.slice(1)])).toThrow(/posição 17/);
+  });
 });
 
 describe('carga', () => {

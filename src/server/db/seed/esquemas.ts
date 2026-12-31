@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { CRITERIOS } from '../../../shared/classificacao/criterios.ts';
 
 const texto = z.string().trim().min(1);
 const dia = z.iso.date();
@@ -7,8 +8,6 @@ const contagem = z.number().int().nonnegative();
 
 const envelope = <T extends z.ZodType>(dados: T) =>
   z.strictObject({ origem: texto.nullable(), coletadoEm: dia.nullable(), dataReferencia: dia.nullable(), dados });
-
-export const CRITERIOS = ['vitorias', 'saldoGols', 'golsPro', 'golsContra', 'menosVermelhos', 'menosAmarelos', 'sorteio'] as const;
 
 const regulamento = z.strictObject({
   id: texto,

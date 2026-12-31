@@ -2,6 +2,7 @@ import type { Inicio, Jogo, Resumo } from '../../shared/types/inicio.ts';
 import type { JogoRegistrado, JogosRepository } from '../repositories/jogos-repository.ts';
 import type { ProcedenciaRepository } from '../repositories/procedencia-repository.ts';
 import type { RankingRepository } from '../repositories/ranking-repository.ts';
+import { semCaminhos } from './origem.ts';
 
 const MAXIMO_DE_JOGOS = 8;
 
@@ -109,6 +110,3 @@ function rodadaAtual(jogos: JogoRegistrado[], fases: string[]): Pick<Resumo, 'fa
   }
   return ultima;
 }
-
-/** A origem gravada cita os arquivos do projeto, que não interessam ao visitante. */
-const semCaminhos = (origem: string | null | undefined) => origem?.replace(/,? conforme fontes\/[^\s;,]+/g, '') ?? null;

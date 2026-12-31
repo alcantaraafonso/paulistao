@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { formatarInicio } from './formatacao.ts';
+import { formatarFaixa, formatarInicio } from './formatacao.ts';
 
 const INICIO = '2027-01-09T19:00:00.000Z';
 
@@ -16,4 +16,9 @@ test('só com a data, ela não muda com o fuso', () => {
 
 test('sem data', () => {
   expect(formatarInicio(null, null)).toBe('Data a definir');
+});
+
+test('faixa de posições', () => {
+  expect(formatarFaixa(3, 3)).toBe('3º');
+  expect(formatarFaixa(3, 4)).toBe('3º–4º');
 });

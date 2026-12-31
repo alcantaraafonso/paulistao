@@ -46,5 +46,14 @@ export function validarConjuntos(brutos: Record<keyof Conjuntos, unknown>): Conj
     if (j.estadioId && !estadios.has(j.estadioId)) recusar('jogos', `${j.id}: estádio "${j.estadioId}" não existe`);
     if (!fases.includes(j.fase)) recusar('jogos', `${j.id}: fase "${j.fase}" não consta no regulamento`);
   }
+
+  const rodadas = new Set(validos.jogos.dados.filter((j) => j.fase === faseClassificacao).map((j) => j.rodada));
+  for (const [rodada, linhas] of Map.groupBy(validos['classificacao-publicada'].dados, (l) => l.rodada)) {
+    if (!rodadas.has(rodada)) recusar('classificacao-publicada', `a rodada ${rodada} não existe em "${faseClassificacao}"`);
+    const faltam = [...clubes].filter((id) => !linhas.some((l) => l.clubeId === id));
+    if (faltam.length) recusar('classificacao-publicada', `rodada ${rodada}: faltam clubes (${faltam.join(', ')})`);
+    const fora = linhas.find((l) => l.posicao > clubes.size);
+    if (fora) recusar('classificacao-publicada', `rodada ${rodada}, ${fora.clubeId}: posição ${fora.posicao} maior que o total de clubes`);
+  }
   return validos;
 }

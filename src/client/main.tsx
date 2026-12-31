@@ -5,11 +5,13 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { AREAS } from './areas.ts';
 import { Moldura } from './components/Moldura.tsx';
+import { Classificacao } from './pages/Classificacao.tsx';
 import { EmConstrucao } from './pages/EmConstrucao.tsx';
 import { Inicio } from './pages/Inicio.tsx';
 import { NaoEncontrada } from './pages/NaoEncontrada.tsx';
 
-const EM_CONSTRUCAO = AREAS.filter((area) => area.caminho !== '/');
+const PRONTAS = ['/', '/classificacao'];
+const EM_CONSTRUCAO = AREAS.filter((area) => !PRONTAS.includes(area.caminho));
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -17,6 +19,7 @@ createRoot(document.getElementById('root')!).render(
       <Routes>
         <Route element={<Moldura />}>
           <Route path="/" element={<Inicio />} />
+          <Route path="/classificacao" element={<Classificacao />} />
           {EM_CONSTRUCAO.map(({ caminho, nome }) => (
             <Route key={caminho} path={`${caminho}/*`} element={<EmConstrucao titulo={nome} />} />
           ))}

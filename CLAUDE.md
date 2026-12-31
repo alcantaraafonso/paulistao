@@ -100,7 +100,7 @@ Todo o código-fonte do portal fica em `src/`. Na raiz ficam apenas arquivos de 
     │   ├── index.html
     │   ├── main.tsx       # rotas da interface
     │   ├── areas.ts       # áreas do menu
-    │   ├── formatacao.ts  # datas e horários
+    │   ├── formatacao.ts  # datas, horários e faixas de posições
     │   ├── estilo.css     # identidade visual, além do Bootstrap
     │   ├── public/        # arquivos estáticos (escudos)
     │   ├── pages/
@@ -124,7 +124,7 @@ Todo o código-fonte do portal fica em `src/`. Na raiz ficam apenas arquivos de 
     │       └── seed/      # arquivos JSON e scripts de geração e carga
     └── shared/            # usado pelos dois lados
         ├── types/         # tipos e schemas Zod da API
-        └── classificacao/ # cálculo da classificação (a criar)
+        └── classificacao/ # critérios de desempate e cálculo da classificação
 ```
 
 - `client` e `server` podem importar de `shared`, nunca um do outro.
@@ -365,3 +365,16 @@ Carregados por seed a partir de arquivos JSON em `src/server/db/seed/`: regulame
 - Tratar os estados de carregamento, erro e lista vazia em toda tela que consome a API.
 - Manter a interface responsiva, com o grid e os componentes do Bootstrap antes de CSS próprio.
 - Textos da interface em português do Brasil.
+
+## OpenSpec
+
+As mudanças devem:
+
+- Manter escopo reduzido por change
+- Cada change deve possuir um objetivo funcional claro
+- Permitir múltiplas tarefas dentro da mesma change
+- Evitar agrupar capacidades não relacionadas em uma única change
+- Priorizar componentes reutilizáveis
+- Evitar alterações não relacionadas ao objetivo da change
+- Seguir as diretrizes definidas neste documento
+- Utilizar as informações da pasta ./fontes como fonte oficial dos dados do torneio

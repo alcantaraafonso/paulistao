@@ -1,8 +1,11 @@
+import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, expect, test } from 'vitest';
 import { migrarBanco, type Banco } from '../db/conexao.ts';
 import { lerSeed } from '../db/seed/arquivos.ts';
 import { carregarDados } from '../db/seed/carga.ts';
 import { validarConjuntos } from '../db/seed/validar.ts';
+import { clube, jogo } from '../db/schema.ts';
+import { criarClassificacaoRepository } from './classificacao-repository.ts';
 import { criarJogosRepository } from './jogos-repository.ts';
 import { criarProcedenciaRepository } from './procedencia-repository.ts';
 import { criarRankingRepository } from './ranking-repository.ts';
@@ -40,4 +43,25 @@ test('procedência de jogos e ranking', () => {
   const repositorio = criarProcedenciaRepository(banco);
   expect(repositorio.buscar('jogos')?.origem).toMatch(/^Tabela de Jogos do Paulistão 2027/);
   expect(repositorio.buscar('ranking-fpf')?.dataReferencia).toBe('2026-12-07');
+  expect(repositorio.buscar('regulamento')?.origem).toMatch(/^Regulamento Específico/);
+  expect(repositorio.buscar('classificacao-publicada')?.origem).toBeNull();
+});
+
+test('dados da classificação: só a primeira fase, com cartões quando registrados', () => {
+  const repositorio = criarClassificacaoRepository(banco);
+  expect(repositorio.listarClubes()).toHaveLength(16);
+  expect(repositorio.buscarRegulamento()).toMatchObject({ versao: 'Publicação 33619 da FPF', faseClassificacao: 'Primeira Fase', pontos: { vitoria: 3, empate: 1, derrota: 0 } });
+  expect(repositorio.listarPublicadas()).toEqual([]);
+  expect(repositorio.listarJogos('Primeira Fase')).toHaveLength(64);
+  expect(repositorio.listarJogos('Primeira Fase').every((j) => j.cartoes === null)).toBe(true);
+
+  const cartoes = { amarelosMandante: 2, vermelhosMandante: 0, amarelosVisitante: 3, vermelhosVisitante: 1 };
+  const [a, b] = banco.select().from(clube).limit(2).all();
+  banco.update(jogo).set({ situacao: 'encerrada', golsMandante: 2, golsVisitante: 1, ...cartoes }).where(eq(jogo.id, 'r1-corinthians-novorizontino')).run();
+  banco.insert(jogo).values({ id: 'quartas', fase: 'Quartas de Final', rodada: 1, mandanteId: a!.id, visitanteId: b!.id, situacao: 'encerrada', golsMandante: 9, golsVisitante: 0 }).run();
+  const jogos = repositorio.listarJogos('Primeira Fase');
+  expect(jogos).toHaveLength(64);
+  expect(jogos.filter((j) => j.situacao === 'encerrada')).toEqual([
+    { rodada: 1, situacao: 'encerrada', mandanteId: 'corinthians', visitanteId: 'novorizontino', golsMandante: 2, golsVisitante: 1, cartoes },
+  ]);
 });

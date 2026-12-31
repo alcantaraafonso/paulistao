@@ -1,23 +1,24 @@
 import { useEffect, useRef } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router';
+import { Link, Outlet, useLocation } from 'react-router';
 import { areaDe, AREAS } from '../areas.ts';
 
 /** Cabeçalho, menu e rodapé comuns a todas as páginas. */
 export function Moldura() {
   const { pathname } = useLocation();
+  const area = areaDe(pathname);
   const conteudo = useRef<HTMLElement>(null);
   const menu = useRef<HTMLElement>(null);
   const anterior = useRef(pathname);
 
   useEffect(() => {
-    document.title = `${areaDe(pathname)?.nome ?? 'Página não encontrada'} | Portal Paulistão 2027`;
+    document.title = `${area?.nome ?? 'Página não encontrada'} | Portal Paulistão 2027`;
     // No celular o menu rola: mantém a área atual à vista.
     menu.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     if (anterior.current === pathname) return;
     anterior.current = pathname;
     window.scrollTo(0, 0);
     conteudo.current?.focus({ preventScroll: true });
-  }, [pathname]);
+  }, [pathname, area]);
 
   return (
     <>
@@ -31,9 +32,9 @@ export function Moldura() {
           </Link>
           <nav ref={menu} className="menu" aria-label="Principal">
             {AREAS.map(({ caminho, nome }) => (
-              <NavLink key={caminho} to={caminho} end={caminho === '/'}>
+              <Link key={caminho} to={caminho} aria-current={caminho === area?.caminho ? 'page' : undefined}>
                 {nome}
-              </NavLink>
+              </Link>
             ))}
           </nav>
         </div>

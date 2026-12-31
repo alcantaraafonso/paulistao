@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { FastifyInstance } from 'fastify';
 import { afterEach, beforeEach, expect, test } from 'vitest';
+import { classificacaoSchema } from '../shared/types/classificacao.ts';
 import { inicioSchema } from '../shared/types/inicio.ts';
 import { statusSchema } from '../shared/types/status.ts';
 import { criarApp } from './app.ts';
@@ -102,6 +103,34 @@ test('início com os dados oficiais, antes da estreia', async () => {
 test('falha ao montar o início responde 500 sem detalhes', async () => {
   banco.$client.exec('DROP TABLE ranking_fpf');
   const r = await app.inject('/api/inicio');
+  expect(r.statusCode).toBe(500);
+  expect(r.json()).toEqual({ error: 'Erro interno. Tente novamente mais tarde.' });
+});
+
+test('classificação com banco vazio informa o motivo', async () => {
+  const r = await app.inject('/api/classificacao');
+  expect(r.statusCode).toBe(200);
+  expect(classificacaoSchema.strict().parse(r.json())).toEqual({
+    motivo: 'sem-regulamento', regulamento: null, rodadaInicial: null, clubes: [], rodadas: [], fontes: { jogos: null, regulamento: null, classificacaoPublicada: null },
+  });
+});
+
+test('classificação com os dados oficiais, antes da estreia', async () => {
+  carregarDados(banco, validarConjuntos(lerSeed()));
+  const r = await app.inject('/api/classificacao');
+  const c = classificacaoSchema.strict().parse(r.json());
+  expect(c).toMatchObject({ motivo: null, rodadaInicial: null, regulamento: { versao: 'Publicação 33619 da FPF' } });
+  expect(c.rodadas).toHaveLength(1);
+  expect(c.rodadas[0]).toMatchObject({ rodada: null, jogosPendentes: 64 });
+  expect(c.rodadas[0]?.linhas).toHaveLength(16);
+  expect(c.rodadas[0]?.linhas[0]).toMatchObject({ clubeId: 'botafogo', posicao: 1, posicaoFim: 16, pontos: 0 });
+  expect(c.fontes.regulamento?.origem).toBe('Regulamento Específico do Paulistão Série A1 2027, FPF (publicação 33619)');
+  expect(r.body).not.toContain('fontes/');
+});
+
+test('falha ao montar a classificação responde 500 sem detalhes', async () => {
+  banco.$client.exec('DROP TABLE regulamento');
+  const r = await app.inject('/api/classificacao');
   expect(r.statusCode).toBe(500);
   expect(r.json()).toEqual({ error: 'Erro interno. Tente novamente mais tarde.' });
 });
