@@ -1,0 +1,110 @@
+# dados-campeonato Specification
+
+## Purpose
+
+Define os dados oficiais do Paulistão 2027 que o portal armazena, de onde eles vêm, como são carregados sem duplicação e como a falta de informação é tratada.
+
+## Requirements
+
+### Requirement: Criação do banco por migration
+`npm run db:migrate` DEVE (MUST) criar o banco no caminho definido por `DATABASE_PATH`, com padrão `./data/portalpaulistao2027.db`, e aplicar somente as migrations pendentes.
+
+#### Scenario: Primeira execução
+- **WHEN** o comando é executado sem banco existente
+- **THEN** o arquivo e sua pasta são criados com todas as tabelas
+
+#### Scenario: Nova execução
+- **WHEN** o comando é executado de novo sem migrations novas
+- **THEN** ele termina com sucesso e os dados existentes não mudam
+
+### Requirement: Carga inicial
+`npm run db:seed` DEVE (MUST) carregar regulamento, clubes, estádios, jogadores, jogos, classificação publicada e ranking a partir de arquivos JSON do projeto, sem acessar a internet.
+
+#### Scenario: Banco vazio
+- **WHEN** a carga é executada em um banco recém-criado
+- **THEN** o banco passa a ter 16 clubes, 398 jogadores, 64 jogos em 8 rodadas e 19 clubes no ranking, dos quais 13 disputam o Paulistão 2027
+
+#### Scenario: Banco sem tabelas
+- **WHEN** a carga é executada antes da migration
+- **THEN** ela termina com erro e orienta a executar `npm run db:migrate`
+
+### Requirement: Carga repetível
+A carga DEVE (MUST) poder ser repetida: ela atualiza os registros existentes, inclui os novos e remove dados oficiais que saíram dos arquivos, sem duplicar nada.
+
+#### Scenario: Repetição sem mudança
+- **WHEN** a carga é executada duas vezes com os mesmos arquivos
+- **THEN** as quantidades e os identificadores dos registros permanecem iguais
+
+#### Scenario: Resultado novo
+- **WHEN** um jogo dos arquivos passa a ter placar e a carga é repetida
+- **THEN** o mesmo jogo passa a ter o placar no banco, sem criar outro registro
+
+#### Scenario: Jogador que deixou o clube
+- **WHEN** um jogador sai dos arquivos e a carga é repetida
+- **THEN** ele deixa de existir no banco
+
+### Requirement: Carga íntegra
+A carga DEVE (MUST) validar todos os arquivos antes de gravar e ser aplicada por inteiro ou não ser aplicada.
+
+#### Scenario: Arquivo inválido
+- **WHEN** um arquivo traz um jogo com clube inexistente
+- **THEN** a carga termina com erro, indica o arquivo e o motivo, e o banco permanece como estava
+
+### Requirement: Procedência dos dados
+O portal DEVE (MUST) armazenar a fonte, a data da coleta e a data de referência de cada conjunto de dados carregado.
+
+#### Scenario: Procedência do ranking
+- **WHEN** a procedência do ranking é consultada no banco
+- **THEN** ela informa o Ranking Nacional de Clubes (RNC) da CBF para 2027, com referência em 07/12/2026, e não atribui a pontuação à FPF
+
+### Requirement: Dados ausentes
+Informações que a fonte não traz DEVEM (MUST) permanecer nulas ou ausentes, nunca preenchidas com zero ou valor deduzido, e a carga DEVE (MUST) avisar o que falta.
+
+#### Scenario: Avisos da carga
+- **WHEN** a carga termina com os dados atuais
+- **THEN** ela lista a quantidade de jogadores sem data de nascimento, gols e participações, e de jogos sem estádio, resultado e cartões
+- **AND** informa que os 16 clubes estão sem sigla e que não há classificação publicada
+
+#### Scenario: Avisos do ranking
+- **WHEN** a carga termina com os dados atuais
+- **THEN** ela avisa que Capivariano, Juventus e Noroeste estão sem pontuação e que Velo Clube, XV de Piracicaba, Santo André e Primavera estão sem posições e variação
+
+#### Scenario: Idade informada
+- **WHEN** a fonte traz somente a idade de um jogador em 2026
+- **THEN** a data de nascimento fica nula e nenhuma data é estimada
+
+### Requirement: Regulamento como dado
+Pontuação, ordem dos critérios de desempate e zonas da primeira fase DEVEM (MUST) ser armazenadas como dados do regulamento, com a identificação da sua versão.
+
+#### Scenario: Regulamento carregado
+- **WHEN** o regulamento é consultado no banco após a carga
+- **THEN** ele traz vitória 3, empate 1 e derrota 0, os seis critérios de desempate na ordem oficial, a zona de quartas de final do 1º ao 8º lugar e a de rebaixamento no 15º e 16º
+
+### Requirement: Jogos consistentes
+O banco DEVE (MUST) recusar jogos inconsistentes, inclusive por gravação direta.
+
+#### Scenario: Clube contra si mesmo
+- **WHEN** se tenta gravar um jogo com o mesmo clube como mandante e visitante
+- **THEN** a gravação é recusada
+
+#### Scenario: Placar incompatível com a situação
+- **WHEN** se tenta gravar um jogo encerrado sem placar completo ou um jogo agendado com placar
+- **THEN** a gravação é recusada
+
+### Requirement: Data e horário dos jogos
+O horário dos jogos DEVE (MUST) ser armazenado em UTC, no formato ISO 8601. Quando só a data for conhecida, o horário fica nulo.
+
+#### Scenario: Jogo com horário
+- **WHEN** a fonte informa 09/01/2027 às 16h em São Paulo
+- **THEN** o banco registra o início como `2027-01-09T19:00:00.000Z`
+
+#### Scenario: Jogo sem horário definido
+- **WHEN** a fonte informa somente 24/01/2027 para Palmeiras x Ferroviária
+- **THEN** o banco registra a data `2027-01-24` e o horário nulo
+
+### Requirement: Clubes do ranking fora do campeonato
+O ranking DEVE (MUST) aceitar clubes que não disputam o Paulistão 2027, sem criá-los como clubes participantes.
+
+#### Scenario: Clube de fora
+- **WHEN** o ranking é carregado com Ponte Preta e Ituano
+- **THEN** ambos ficam no ranking sem vínculo com um clube participante, e o total de clubes continua 16
