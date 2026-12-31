@@ -1,0 +1,167 @@
+{
+  "origem": "Regulamento Específico do Paulistão Série A1 2027, FPF (publicação 33619), conforme fontes/regulamento_paulista_2027.md; Regulamento Específico do Paulistão Série A1 2027 (FPF), sites oficiais dos clubes e fontes/elencos.md",
+  "coletadoEm": "2026-12-30",
+  "dataReferencia": "2026-12-30",
+  "dados": [
+    {
+      "id": "botafogo",
+      "nome": "Botafogo",
+      "sigla": null,
+      "nomeOficial": "Botafogo Futebol S/A",
+      "cidade": "Ribeirão Preto",
+      "site": "https://botafogofutebolsa.com.br/",
+      "fundacao": null,
+      "escudo": "botafogo.png"
+    },
+    {
+      "id": "capivariano",
+      "nome": "Capivariano",
+      "sigla": null,
+      "nomeOficial": "Capivariano Futebol Clube S.A.F.",
+      "cidade": "Capivari",
+      "site": "https://www.capivarianofc.com.br/",
+      "fundacao": "12 de outubro de 1918",
+      "escudo": "capivariano.png"
+    },
+    {
+      "id": "corinthians",
+      "nome": "Corinthians",
+      "sigla": null,
+      "nomeOficial": "Sport Club Corinthians Paulista",
+      "cidade": "São Paulo",
+      "site": "https://www.corinthians.com.br/",
+      "fundacao": null,
+      "escudo": "corinthians.png"
+    },
+    {
+      "id": "ferroviaria",
+      "nome": "Ferroviária",
+      "sigla": null,
+      "nomeOficial": "Ferroviária S.A.F.",
+      "cidade": "Araraquara",
+      "site": null,
+      "fundacao": null,
+      "escudo": "ferroviaria.png"
+    },
+    {
+      "id": "guarani",
+      "nome": "Guarani",
+      "sigla": null,
+      "nomeOficial": "Guarani Futebol Clube",
+      "cidade": "Campinas",
+      "site": "https://guaranifc.com.br/",
+      "fundacao": null,
+      "escudo": "guarani.png"
+    },
+    {
+      "id": "juventus",
+      "nome": "Juventus",
+      "sigla": null,
+      "nomeOficial": "Juventus SAF",
+      "cidade": "São Paulo",
+      "site": "https://www.juventus.com.br/",
+      "fundacao": "20 de abril de 1924",
+      "escudo": "juventus.png"
+    },
+    {
+      "id": "mirassol",
+      "nome": "Mirassol",
+      "sigla": null,
+      "nomeOficial": "Mirassol Futebol Clube",
+      "cidade": "Mirassol",
+      "site": "https://mirassolfc.com.br/",
+      "fundacao": null,
+      "escudo": "mirassol.png"
+    },
+    {
+      "id": "noroeste",
+      "nome": "Noroeste",
+      "sigla": null,
+      "nomeOficial": "Esporte Clube Noroeste SAF",
+      "cidade": "Bauru",
+      "site": null,
+      "fundacao": null,
+      "escudo": "noroeste.png"
+    },
+    {
+      "id": "novorizontino",
+      "nome": "Novorizontino",
+      "sigla": null,
+      "nomeOficial": "Grêmio Novorizontino SAF",
+      "cidade": "Novo Horizonte",
+      "site": "https://www.gremionovorizontino.com.br/",
+      "fundacao": null,
+      "escudo": "novorizontino.png"
+    },
+    {
+      "id": "palmeiras",
+      "nome": "Palmeiras",
+      "sigla": null,
+      "nomeOficial": "Sociedade Esportiva Palmeiras",
+      "cidade": "São Paulo",
+      "site": "https://www.palmeiras.com.br/",
+      "fundacao": null,
+      "escudo": "palmeiras.png"
+    },
+    {
+      "id": "portuguesa",
+      "nome": "Portuguesa",
+      "sigla": null,
+      "nomeOficial": "Portuguesa SAF",
+      "cidade": "São Paulo",
+      "site": "https://www.portuguesa.com.br/",
+      "fundacao": null,
+      "escudo": "portuguesa.png"
+    },
+    {
+      "id": "primavera",
+      "nome": "Primavera",
+      "sigla": null,
+      "nomeOficial": "Primavera SAF",
+      "cidade": "Indaiatuba",
+      "site": null,
+      "fundacao": null,
+      "escudo": "primavera.png"
+    },
+    {
+      "id": "red-bull-bragantino",
+      "nome": "Red Bull Bragantino",
+      "sigla": null,
+      "nomeOficial": "Red Bull Bragantino Futebol Ltda.",
+      "cidade": "Bragança Paulista",
+      "site": "https://www.redbullbragantino.com/",
+      "fundacao": null,
+      "escudo": "red-bull-bragantino.png"
+    },
+    {
+      "id": "santos",
+      "nome": "Santos",
+      "sigla": null,
+      "nomeOficial": "Santos Futebol Clube",
+      "cidade": "Santos",
+      "site": "https://www.santosfc.com.br/",
+      "fundacao": "14 de abril de 1912",
+      "escudo": "santos.png"
+    },
+    {
+      "id": "sao-bernardo",
+      "nome": "São Bernardo",
+      "sigla": null,
+      "nomeOficial": "São Bernardo Futebol Clube SAF",
+      "cidade": "São Bernardo do Campo",
+      "site": null,
+      "fundacao": null,
+      "escudo": "sao-bernardo.webp"
+    },
+    {
+      "id": "sao-paulo",
+      "nome": "São Paulo",
+      "sigla": null,
+      "nomeOficial": "São Paulo Futebol Clube",
+      "cidade": "São Paulo",
+      "site": "https://www.saopaulofc.net/",
+      "fundacao": "25 de janeiro de 1930",
+      "escudo": "sao-paulo.png"
+    }
+  ]
+}

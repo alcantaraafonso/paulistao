@@ -1,12 +1,43 @@
 {
-  "name": "paulistao-2027",
+  "name": "portal-paulistao-2027",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "start": "node src/server/servidor.js",
-    "demo": "node demo/gerar.js && node src/server/servidor.js demo/config.json",
-    "test": "node --test"
+    "dev": "node src/server/dev.ts",
+    "build": "vite build && esbuild src/server/index.ts --bundle --platform=node --format=esm --target=node24 --packages=external --outfile=dist/server/index.js",
+    "start": "node dist/server/index.js",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node src/server/db/migrate.ts",
+    "db:seed:gerar": "node src/server/db/seed/gerar.ts",
+    "db:seed": "node src/server/db/seed/carregar.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "better-sqlite3": "^13.2.0",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "bootstrap": "^5.3.9",
+    "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }

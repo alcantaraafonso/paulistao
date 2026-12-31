@@ -90,7 +90,7 @@ O gerador fica no projeto porque resultados e elencos vão mudar a partir de 09/
 
 Envelope: `{ origem, coletadoEm, dataReferencia, dados }`. No ranking, `dataReferencia` é 2026-12-07; nos demais, é a data da coleta. A classificação publicada começa com `dados: []` e origem nula.
 
-A carga valida todos os arquivos, depois grava tudo em uma transação: inclui ou atualiza por chave e, em seguida, remove o que saiu dos arquivos. Não usar `INSERT OR REPLACE`: ele apaga a linha antes de inserir e atingiria as simulações.
+A carga valida todos os arquivos, depois grava tudo em uma transação. Clubes, estádios e jogos são atualizados por chave, e o que saiu dos arquivos é removido em seguida: as simulações apontam para eles, então não podem ser apagados e reinseridos (por isso, nada de `INSERT OR REPLACE`). As demais tabelas não são referenciadas e têm chaves vindas dos arquivos, então são regravadas por inteiro.
 
 Os avisos de dados ausentes são calculados a partir dos dados, não escritos à mão, e somem quando a informação chega.
 
@@ -128,10 +128,10 @@ Ferramentas necessárias que a tabela não cita por nome: `typescript`, `esbuild
     │   ├── services/              # consulta a /api/status
     │   └── public/escudos/        # gerado por db:seed:gerar (versionado)
     ├── server/
-    │   ├── index.ts, app.ts, dev.ts
+    │   ├── index.ts, app.ts, dev.ts, raiz.ts
     │   ├── routes/, services/, repositories/   # só o estado da aplicação
     │   └── db/
-    │       ├── schema.ts, conexao.ts, migrate.ts
+    │       ├── schema.ts, conexao.ts, migrate.ts, executar.ts
     │       ├── migrations/        # gerado por db:generate (versionado)
     │       └── seed/              # scripts, schemas Zod e JSON gerados (versionados)
     └── shared/types/              # contrato de /api/status

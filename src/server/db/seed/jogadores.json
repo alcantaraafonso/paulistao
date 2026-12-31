@@ -1,0 +1,3987 @@
+{
+  "origem": "Regulamento Específico do Paulistão Série A1 2027 (FPF), sites oficiais dos clubes e fontes/elencos.md",
+  "coletadoEm": "2026-12-30",
+  "dataReferencia": "2026-12-30",
+  "dados": [
+    {
+      "id": "botafogo/jordan",
+      "clubeId": "botafogo",
+      "nome": "Jordan",
+      "posicao": "Goleiro",
+      "numero": 12,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/victor-souza",
+      "clubeId": "botafogo",
+      "nome": "Victor Souza",
+      "posicao": "Goleiro",
+      "numero": 1,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/adriano",
+      "clubeId": "botafogo",
+      "nome": "Adriano",
+      "posicao": "Goleiro",
+      "numero": 25,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/badaro",
+      "clubeId": "botafogo",
+      "nome": "Badaró",
+      "posicao": "Zagueiro",
+      "numero": 34,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/gabriel-cruz",
+      "clubeId": "botafogo",
+      "nome": "Gabriel Cruz",
+      "posicao": "Zagueiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/carlos-eduardo",
+      "clubeId": "botafogo",
+      "nome": "Carlos Eduardo",
+      "posicao": "Zagueiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/vilar",
+      "clubeId": "botafogo",
+      "nome": "Vilar",
+      "posicao": "Zagueiro",
+      "numero": 4,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/wallace",
+      "clubeId": "botafogo",
+      "nome": "Wallace",
+      "posicao": "Zagueiro",
+      "numero": 13,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/darlan",
+      "clubeId": "botafogo",
+      "nome": "Darlan",
+      "posicao": "Zagueiro",
+      "numero": 27,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/ivan-alvarino",
+      "clubeId": "botafogo",
+      "nome": "Ivan Alvariño",
+      "posicao": "Zagueiro / volante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/henrique-teles",
+      "clubeId": "botafogo",
+      "nome": "Henrique Teles",
+      "posicao": "Lateral esquerdo",
+      "numero": 18,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/pedrinho",
+      "clubeId": "botafogo",
+      "nome": "Pedrinho",
+      "posicao": "Lateral direito",
+      "numero": 31,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/jonathan",
+      "clubeId": "botafogo",
+      "nome": "Jonathan",
+      "posicao": "Lateral direito",
+      "numero": 2,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/gabriel-inocencio",
+      "clubeId": "botafogo",
+      "nome": "Gabriel Inocêncio",
+      "posicao": "Lateral esquerdo",
+      "numero": 22,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/heron",
+      "clubeId": "botafogo",
+      "nome": "Heron",
+      "posicao": "Lateral esquerdo",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/reverson",
+      "clubeId": "botafogo",
+      "nome": "Reverson",
+      "posicao": "Lateral esquerdo",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/erik",
+      "clubeId": "botafogo",
+      "nome": "Erik",
+      "posicao": "Volante",
+      "numero": 19,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/yuri-felipe",
+      "clubeId": "botafogo",
+      "nome": "Yuri Felipe",
+      "posicao": "Volante",
+      "numero": 20,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/penha",
+      "clubeId": "botafogo",
+      "nome": "Penha",
+      "posicao": "Meia",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/matheus-mineiro",
+      "clubeId": "botafogo",
+      "nome": "Matheus Mineiro",
+      "posicao": "Volante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/everton-morelli",
+      "clubeId": "botafogo",
+      "nome": "Everton Morelli",
+      "posicao": "Meio-campista",
+      "numero": 8,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/rafael-gava",
+      "clubeId": "botafogo",
+      "nome": "Rafael Gava",
+      "posicao": "Meio-campista",
+      "numero": 10,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/matheus-sales",
+      "clubeId": "botafogo",
+      "nome": "Matheus Sales",
+      "posicao": "Meio-campista",
+      "numero": 16,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/thiago-moraes",
+      "clubeId": "botafogo",
+      "nome": "Thiago Moraes",
+      "posicao": "Meio-campista",
+      "numero": 29,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/gustavo-barreto",
+      "clubeId": "botafogo",
+      "nome": "Gustavo Barreto",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/iago-morais",
+      "clubeId": "botafogo",
+      "nome": "Iago Morais",
+      "posicao": "Extremo",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/hygor",
+      "clubeId": "botafogo",
+      "nome": "Hygor",
+      "posicao": "Atacante",
+      "numero": 9,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/wesley-santos",
+      "clubeId": "botafogo",
+      "nome": "Wesley Santos",
+      "posicao": "Atacante",
+      "numero": 23,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/ze-hugo",
+      "clubeId": "botafogo",
+      "nome": "Zé Hugo",
+      "posicao": "Atacante",
+      "numero": 30,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/jadson",
+      "clubeId": "botafogo",
+      "nome": "Jadson",
+      "posicao": "Atacante",
+      "numero": 21,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/bruno-jose",
+      "clubeId": "botafogo",
+      "nome": "Bruno José",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "botafogo/derek",
+      "clubeId": "botafogo",
+      "nome": "Derek",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "capivariano/guilherme-nogueira",
+      "clubeId": "capivariano",
+      "nome": "Guilherme Nogueira",
+      "posicao": "Goleiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "capivariano/matheus-teixeira",
+      "clubeId": "capivariano",
+      "nome": "Matheus Teixeira",
+      "posicao": "Goleiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "capivariano/diogo-mateus",
+      "clubeId": "capivariano",
+      "nome": "Diogo Mateus",
+      "posicao": "Lateral",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "capivariano/marcos-moser",
+      "clubeId": "capivariano",
+      "nome": "Marcos Moser",
+      "posicao": "Lateral",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "capivariano/leonan",
+      "clubeId": "capivariano",
+      "nome": "Leonan",
+      "posicao": "Lateral",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "capivariano/lucas-dias",
+      "clubeId": "capivariano",
+      "nome": "Lucas Dias",
+      "posicao": "Zagueiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "capivariano/wendel-lomar",
+      "clubeId": "capivariano",
+      "nome": "Wendel Lomar",
+      "posicao": "Zagueiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "capivariano/bruno-silva",
+      "clubeId": "capivariano",
+      "nome": "Bruno Silva",
+      "posicao": "Volante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "capivariano/tiaguinho",
+      "clubeId": "capivariano",
+      "nome": "Tiaguinho",
+      "posicao": "Volante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "capivariano/balao",
+      "clubeId": "capivariano",
+      "nome": "Balão",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "capivariano/carlos-eduardo",
+      "clubeId": "capivariano",
+      "nome": "Carlos Eduardo",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "capivariano/gabriel-paris",
+      "clubeId": "capivariano",
+      "nome": "Gabriel Paris",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "capivariano/joao-paulo",
+      "clubeId": "capivariano",
+      "nome": "João Paulo",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "capivariano/ravanelli",
+      "clubeId": "capivariano",
+      "nome": "Ravanelli",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "capivariano/matheus-guilherme",
+      "clubeId": "capivariano",
+      "nome": "Matheus Guilherme",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "capivariano/rafinha",
+      "clubeId": "capivariano",
+      "nome": "Rafinha",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "capivariano/vinicius-popo",
+      "clubeId": "capivariano",
+      "nome": "Vinícius Popó",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "noroeste/gustavo",
+      "clubeId": "noroeste",
+      "nome": "Gustavo",
+      "posicao": "Goleiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "noroeste/eric-melo",
+      "clubeId": "noroeste",
+      "nome": "Eric Melo",
+      "posicao": "Lateral-esquerdo",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "noroeste/leonardo-leocovick",
+      "clubeId": "noroeste",
+      "nome": "Leonardo Leocovick",
+      "posicao": "Lateral-esquerdo",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "noroeste/guilherme-pacheco",
+      "clubeId": "noroeste",
+      "nome": "Guilherme Pacheco",
+      "posicao": "Lateral-direito",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "noroeste/pedro-carrerette",
+      "clubeId": "noroeste",
+      "nome": "Pedro Carrerette",
+      "posicao": "Zagueiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "noroeste/maycon",
+      "clubeId": "noroeste",
+      "nome": "Maycon",
+      "posicao": "Zagueiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "noroeste/renan",
+      "clubeId": "noroeste",
+      "nome": "Renan",
+      "posicao": "Zagueiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "noroeste/igor",
+      "clubeId": "noroeste",
+      "nome": "Igor",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "noroeste/leo-sena",
+      "clubeId": "noroeste",
+      "nome": "Léo Sena",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "noroeste/lucas-fernandes",
+      "clubeId": "noroeste",
+      "nome": "Lucas Fernandes",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "noroeste/thiago-lopes",
+      "clubeId": "noroeste",
+      "nome": "Thiago Lopes",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "noroeste/bruno-henrique",
+      "clubeId": "noroeste",
+      "nome": "Bruno Henrique",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "noroeste/emerson-urso",
+      "clubeId": "noroeste",
+      "nome": "Emerson Urso",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "noroeste/fabricio-daniel",
+      "clubeId": "noroeste",
+      "nome": "Fabrício Daniel",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "noroeste/marlyson",
+      "clubeId": "noroeste",
+      "nome": "Marlyson",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "ferroviaria/thiago-coelho",
+      "clubeId": "ferroviaria",
+      "nome": "Thiago Coelho",
+      "posicao": "Goleiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "ferroviaria/lucas-lovat",
+      "clubeId": "ferroviaria",
+      "nome": "Lucas Lovat",
+      "posicao": "Lateral-esquerdo",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "ferroviaria/igor-morais",
+      "clubeId": "ferroviaria",
+      "nome": "Igor Morais",
+      "posicao": "Zagueiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "ferroviaria/alencar",
+      "clubeId": "ferroviaria",
+      "nome": "Alencar",
+      "posicao": "Volante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "ferroviaria/bernardo",
+      "clubeId": "ferroviaria",
+      "nome": "Bernardo",
+      "posicao": "Volante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "ferroviaria/fernandinho",
+      "clubeId": "ferroviaria",
+      "nome": "Fernandinho",
+      "posicao": "Volante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "ferroviaria/rafael-carrilho",
+      "clubeId": "ferroviaria",
+      "nome": "Rafael Carrilho",
+      "posicao": "Volante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "ferroviaria/raoni",
+      "clubeId": "ferroviaria",
+      "nome": "Raoni",
+      "posicao": "Volante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "ferroviaria/ricardinho",
+      "clubeId": "ferroviaria",
+      "nome": "Ricardinho",
+      "posicao": "Volante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "ferroviaria/schilling",
+      "clubeId": "ferroviaria",
+      "nome": "Schilling",
+      "posicao": "Volante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "ferroviaria/vinicius-meireles",
+      "clubeId": "ferroviaria",
+      "nome": "Vinícius Meireles",
+      "posicao": "Volante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "ferroviaria/abner",
+      "clubeId": "ferroviaria",
+      "nome": "Abner",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "ferroviaria/alan-stence",
+      "clubeId": "ferroviaria",
+      "nome": "Alan Stence",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "ferroviaria/albano",
+      "clubeId": "ferroviaria",
+      "nome": "Albano",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "ferroviaria/david-souza",
+      "clubeId": "ferroviaria",
+      "nome": "David Souza",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "ferroviaria/jaderson",
+      "clubeId": "ferroviaria",
+      "nome": "Jáderson",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "ferroviaria/jhonatan-garcia",
+      "clubeId": "ferroviaria",
+      "nome": "Jhonatan Garcia",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "ferroviaria/pedro-vitor",
+      "clubeId": "ferroviaria",
+      "nome": "Pedro Vitor",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/cesar-augusto",
+      "clubeId": "novorizontino",
+      "nome": "César Augusto",
+      "posicao": "Goleiro",
+      "numero": 31,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/joao-scapin",
+      "clubeId": "novorizontino",
+      "nome": "João Scapin",
+      "posicao": "Goleiro",
+      "numero": 12,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/jordi",
+      "clubeId": "novorizontino",
+      "nome": "Jordi",
+      "posicao": "Goleiro",
+      "numero": 93,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/madson",
+      "clubeId": "novorizontino",
+      "nome": "Madson",
+      "posicao": "Lateral-direito",
+      "numero": 2,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/sander",
+      "clubeId": "novorizontino",
+      "nome": "Sander",
+      "posicao": "Lateral-esquerdo",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/eduardo-brock",
+      "clubeId": "novorizontino",
+      "nome": "Eduardo Brock",
+      "posicao": "Zagueiro",
+      "numero": 14,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/gabriel-bahia",
+      "clubeId": "novorizontino",
+      "nome": "Gabriel Bahia",
+      "posicao": "Zagueiro",
+      "numero": 26,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/patrick",
+      "clubeId": "novorizontino",
+      "nome": "Patrick",
+      "posicao": "Zagueiro",
+      "numero": 4,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/juninho",
+      "clubeId": "novorizontino",
+      "nome": "Juninho",
+      "posicao": "Volante",
+      "numero": 50,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/leo-naldi",
+      "clubeId": "novorizontino",
+      "nome": "Léo Naldi",
+      "posicao": "Volante",
+      "numero": 18,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/luis-oyama",
+      "clubeId": "novorizontino",
+      "nome": "Luís Oyama",
+      "posicao": "Volante",
+      "numero": 6,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/miguel-contiero",
+      "clubeId": "novorizontino",
+      "nome": "Miguel Contiero",
+      "posicao": "Volante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/diego-galo",
+      "clubeId": "novorizontino",
+      "nome": "Diego Galo",
+      "posicao": "Meio-campo",
+      "numero": 19,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/hector",
+      "clubeId": "novorizontino",
+      "nome": "Hector",
+      "posicao": "Meio-campo",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/matheus-bianqui",
+      "clubeId": "novorizontino",
+      "nome": "Matheus Bianqui",
+      "posicao": "Meio-campo",
+      "numero": 17,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/tavinho",
+      "clubeId": "novorizontino",
+      "nome": "Tavinho",
+      "posicao": "Meia-atacante",
+      "numero": 15,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/helio-borges",
+      "clubeId": "novorizontino",
+      "nome": "Hélio Borges",
+      "posicao": "Atacante",
+      "numero": 41,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/reidiney",
+      "clubeId": "novorizontino",
+      "nome": "Reidiney",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/robson",
+      "clubeId": "novorizontino",
+      "nome": "Robson",
+      "posicao": "Atacante",
+      "numero": 11,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/ronald-barcellos",
+      "clubeId": "novorizontino",
+      "nome": "Ronald Barcellos",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "novorizontino/titi-ortiz",
+      "clubeId": "novorizontino",
+      "nome": "Titi Ortiz",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "guarani/fred-conte",
+      "clubeId": "guarani",
+      "nome": "Fred Conte",
+      "posicao": "Goleiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "guarani/mateus-claus",
+      "clubeId": "guarani",
+      "nome": "Mateus Claus",
+      "posicao": "Goleiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "guarani/ruan-teixeira",
+      "clubeId": "guarani",
+      "nome": "Ruan Teixeira",
+      "posicao": "Lateral",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "guarani/ericson",
+      "clubeId": "guarani",
+      "nome": "Ericson",
+      "posicao": "Zagueiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "guarani/luiz-otavio",
+      "clubeId": "guarani",
+      "nome": "Luiz Otávio",
+      "posicao": "Zagueiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "guarani/mauricio-antonio",
+      "clubeId": "guarani",
+      "nome": "Maurício Antônio",
+      "posicao": "Zagueiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "guarani/igor-pereira",
+      "clubeId": "guarani",
+      "nome": "Igor Pereira",
+      "posicao": "Volante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "guarani/nathan-melo",
+      "clubeId": "guarani",
+      "nome": "Nathan Melo",
+      "posicao": "Volante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "guarani/vinicius-balieiro",
+      "clubeId": "guarani",
+      "nome": "Vinícius Balieiro",
+      "posicao": "Volante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "guarani/carlos-eduardo",
+      "clubeId": "guarani",
+      "nome": "Carlos Eduardo",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "guarani/guilherme-cachoeira",
+      "clubeId": "guarani",
+      "nome": "Guilherme Cachoeira",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "guarani/hyan-vieira",
+      "clubeId": "guarani",
+      "nome": "Hyan Vieira",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "guarani/felipe-garcia",
+      "clubeId": "guarani",
+      "nome": "Felipe Garcia",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "guarani/junior-todinho",
+      "clubeId": "guarani",
+      "nome": "Júnior Todinho",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "guarani/maranhao",
+      "clubeId": "guarani",
+      "nome": "Maranhão",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "guarani/rafael-freitas",
+      "clubeId": "guarani",
+      "nome": "Rafael Freitas",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "juventus/caio",
+      "clubeId": "juventus",
+      "nome": "Caio",
+      "posicao": "Goleiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "juventus/pedro-suzini",
+      "clubeId": "juventus",
+      "nome": "Pedro Suzini",
+      "posicao": "Goleiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "juventus/arthur",
+      "clubeId": "juventus",
+      "nome": "Arthur",
+      "posicao": "Lateral-direito",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "juventus/marcelinho",
+      "clubeId": "juventus",
+      "nome": "Marcelinho",
+      "posicao": "Lateral-direito",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "juventus/alisson-silva",
+      "clubeId": "juventus",
+      "nome": "Alisson Silva",
+      "posicao": "Defensor",
+      "numero": 6,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "juventus/leo-santos",
+      "clubeId": "juventus",
+      "nome": "Léo Santos",
+      "posicao": "Zagueiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "juventus/matheus-guedes",
+      "clubeId": "juventus",
+      "nome": "Matheus Guedes",
+      "posicao": "Zagueiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "juventus/nathan-barbosa",
+      "clubeId": "juventus",
+      "nome": "Nathan Barbosa",
+      "posicao": "Meio-campista",
+      "numero": 8,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "juventus/diogo-marzagao",
+      "clubeId": "juventus",
+      "nome": "Diogo Marzagão",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "juventus/carlos-eduardo",
+      "clubeId": "juventus",
+      "nome": "Carlos Eduardo",
+      "posicao": "Atacante",
+      "numero": 9,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "juventus/leo-castro",
+      "clubeId": "juventus",
+      "nome": "Léo Castro",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "juventus/rodrigo-carioca",
+      "clubeId": "juventus",
+      "nome": "Rodrigo Carioca",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/georgemy",
+      "clubeId": "mirassol",
+      "nome": "Georgemy",
+      "posicao": "Goleiro",
+      "numero": 1,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/walter",
+      "clubeId": "mirassol",
+      "nome": "Walter",
+      "posicao": "Goleiro",
+      "numero": 22,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/thomazella",
+      "clubeId": "mirassol",
+      "nome": "Thomazella",
+      "posicao": "Goleiro",
+      "numero": 90,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/alex-muralha",
+      "clubeId": "mirassol",
+      "nome": "Alex Muralha",
+      "posicao": "Goleiro",
+      "numero": 23,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/elias",
+      "clubeId": "mirassol",
+      "nome": "Elias",
+      "posicao": "Lateral",
+      "numero": 18,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/caua-victor",
+      "clubeId": "mirassol",
+      "nome": "Cauã Victor",
+      "posicao": "Lateral",
+      "numero": 45,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/victor-luis",
+      "clubeId": "mirassol",
+      "nome": "Victor Luis",
+      "posicao": "Lateral",
+      "numero": 12,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/igor-formiga",
+      "clubeId": "mirassol",
+      "nome": "Igor Formiga",
+      "posicao": "Lateral",
+      "numero": 32,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/daniel-borges",
+      "clubeId": "mirassol",
+      "nome": "Daniel Borges",
+      "posicao": "Lateral",
+      "numero": 20,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/reinaldo",
+      "clubeId": "mirassol",
+      "nome": "Reinaldo",
+      "posicao": "Lateral",
+      "numero": 6,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/gabriel-knesowitsch",
+      "clubeId": "mirassol",
+      "nome": "Gabriel Knesowitsch",
+      "posicao": "Zagueiro",
+      "numero": 44,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/marcelinho",
+      "clubeId": "mirassol",
+      "nome": "Marcelinho",
+      "posicao": "Zagueiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/willian-machado",
+      "clubeId": "mirassol",
+      "nome": "Willian Machado",
+      "posicao": "Zagueiro",
+      "numero": 3,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/rodrigues",
+      "clubeId": "mirassol",
+      "nome": "Rodrigues",
+      "posicao": "Zagueiro",
+      "numero": 97,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/lucas-oliveira",
+      "clubeId": "mirassol",
+      "nome": "Lucas Oliveira",
+      "posicao": "Zagueiro",
+      "numero": 2,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/joao-victor",
+      "clubeId": "mirassol",
+      "nome": "João Victor",
+      "posicao": "Zagueiro",
+      "numero": 34,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/wallisson",
+      "clubeId": "mirassol",
+      "nome": "Wallisson",
+      "posicao": "Meio-campista",
+      "numero": 80,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/gustavo-cazonatti",
+      "clubeId": "mirassol",
+      "nome": "Gustavo Cazonatti",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/japa",
+      "clubeId": "mirassol",
+      "nome": "Japa",
+      "posicao": "Meio-campista",
+      "numero": 5,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/gabriel-pires",
+      "clubeId": "mirassol",
+      "nome": "Gabriel Pires",
+      "posicao": "Meio-campista",
+      "numero": 18,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/neto-moura",
+      "clubeId": "mirassol",
+      "nome": "Neto Moura",
+      "posicao": "Meio-campista",
+      "numero": 25,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/shaylon",
+      "clubeId": "mirassol",
+      "nome": "Shaylon",
+      "posicao": "Meio-campista",
+      "numero": 7,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/eduardo",
+      "clubeId": "mirassol",
+      "nome": "Eduardo",
+      "posicao": "Meio-campista",
+      "numero": 33,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/denilson",
+      "clubeId": "mirassol",
+      "nome": "Denilson",
+      "posicao": "Meio-campista",
+      "numero": 8,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/chico-kim",
+      "clubeId": "mirassol",
+      "nome": "Chico Kim",
+      "posicao": "Meio-campista",
+      "numero": 10,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/aldo-filho",
+      "clubeId": "mirassol",
+      "nome": "Aldo Filho",
+      "posicao": "Meio-campista",
+      "numero": 21,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/ze-roberto",
+      "clubeId": "mirassol",
+      "nome": "Zé Roberto",
+      "posicao": "Atacante",
+      "numero": 99,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/fernandinho",
+      "clubeId": "mirassol",
+      "nome": "Fernandinho",
+      "posicao": "Atacante",
+      "numero": 17,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/bruno-santos",
+      "clubeId": "mirassol",
+      "nome": "Bruno Santos",
+      "posicao": "Atacante",
+      "numero": 30,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/gustavo-silva",
+      "clubeId": "mirassol",
+      "nome": "Gustavo Silva",
+      "posicao": "Atacante",
+      "numero": 19,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/tiquinho-soares",
+      "clubeId": "mirassol",
+      "nome": "Tiquinho Soares",
+      "posicao": "Atacante",
+      "numero": 29,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/negueba",
+      "clubeId": "mirassol",
+      "nome": "Negueba",
+      "posicao": "Atacante",
+      "numero": 11,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/nathan-fogaca",
+      "clubeId": "mirassol",
+      "nome": "Nathan Fogaça",
+      "posicao": "Atacante",
+      "numero": 9,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/galeano",
+      "clubeId": "mirassol",
+      "nome": "Galeano",
+      "posicao": "Atacante",
+      "numero": 27,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/galdino",
+      "clubeId": "mirassol",
+      "nome": "Galdino",
+      "posicao": "Atacante",
+      "numero": 17,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/edson-carioca",
+      "clubeId": "mirassol",
+      "nome": "Edson Carioca",
+      "posicao": "Atacante",
+      "numero": 95,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/carlos-eduardo",
+      "clubeId": "mirassol",
+      "nome": "Carlos Eduardo",
+      "posicao": "Atacante",
+      "numero": 96,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/andre-luis",
+      "clubeId": "mirassol",
+      "nome": "André Luis",
+      "posicao": "Atacante",
+      "numero": 99,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "mirassol/alesson",
+      "clubeId": "mirassol",
+      "nome": "Alesson",
+      "posicao": "Atacante",
+      "numero": 77,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/ricardo-friedrich",
+      "clubeId": "portuguesa",
+      "nome": "Ricardo Friedrich",
+      "posicao": "Goleiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/tiago-gomes",
+      "clubeId": "portuguesa",
+      "nome": "Tiago Gomes",
+      "posicao": "Goleiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/kaua-sub-20",
+      "clubeId": "portuguesa",
+      "nome": "Kauã (Sub-20)",
+      "posicao": "Goleiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/joao-vitor",
+      "clubeId": "portuguesa",
+      "nome": "João Vitor",
+      "posicao": "Lateral",
+      "numero": 2,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/caio-roque",
+      "clubeId": "portuguesa",
+      "nome": "Caio Roque",
+      "posicao": "Lateral-esquerdo",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/salomao",
+      "clubeId": "portuguesa",
+      "nome": "Salomão",
+      "posicao": "Lateral",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/sciencia",
+      "clubeId": "portuguesa",
+      "nome": "Sciência",
+      "posicao": "Lateral",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/gustavo-henrique",
+      "clubeId": "portuguesa",
+      "nome": "Gustavo Henrique",
+      "posicao": "Zagueiro",
+      "numero": 3,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/eric-botteghin",
+      "clubeId": "portuguesa",
+      "nome": "Eric Botteghin",
+      "posicao": "Zagueiro",
+      "numero": 13,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/carlos-lima",
+      "clubeId": "portuguesa",
+      "nome": "Carlos Lima",
+      "posicao": "Zagueiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/guilherme-aquino",
+      "clubeId": "portuguesa",
+      "nome": "Guilherme Aquino",
+      "posicao": "Zagueiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/wellington",
+      "clubeId": "portuguesa",
+      "nome": "Wellington",
+      "posicao": "Zagueiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/cesinha",
+      "clubeId": "portuguesa",
+      "nome": "Cesinha",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/eduardo-person",
+      "clubeId": "portuguesa",
+      "nome": "Eduardo Person",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/marcelo-freitas",
+      "clubeId": "portuguesa",
+      "nome": "Marcelo Freitas",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/wesley-dias",
+      "clubeId": "portuguesa",
+      "nome": "Wesley Dias",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/igor-torres",
+      "clubeId": "portuguesa",
+      "nome": "Igor Torres",
+      "posicao": "Atacante",
+      "numero": 15,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/romarinho",
+      "clubeId": "portuguesa",
+      "nome": "Romarinho",
+      "posicao": "Atacante",
+      "numero": 21,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/cadorini",
+      "clubeId": "portuguesa",
+      "nome": "Cadorini",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/caique-calito",
+      "clubeId": "portuguesa",
+      "nome": "Caíque Calito",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/echapora",
+      "clubeId": "portuguesa",
+      "nome": "Echaporã",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/kaua-rodrigo",
+      "clubeId": "portuguesa",
+      "nome": "Kauã Rodrigo",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/pedro-felipe",
+      "clubeId": "portuguesa",
+      "nome": "Pedro Felipe",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "portuguesa/ryan-evaristo",
+      "clubeId": "portuguesa",
+      "nome": "Ryan Evaristo",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "primavera/levy",
+      "clubeId": "primavera",
+      "nome": "Levy",
+      "posicao": "Goleiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "primavera/kevin",
+      "clubeId": "primavera",
+      "nome": "Kevin",
+      "posicao": "Lateral-direito",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "primavera/guilherme-souza",
+      "clubeId": "primavera",
+      "nome": "Guilherme Souza",
+      "posicao": "Zagueiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "primavera/reginaldo-junior",
+      "clubeId": "primavera",
+      "nome": "Reginaldo Júnior",
+      "posicao": "Zagueiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "primavera/danilo-busiello",
+      "clubeId": "primavera",
+      "nome": "Danilo Busiello",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "primavera/diego-iatecola",
+      "clubeId": "primavera",
+      "nome": "Diego Iatecola",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "primavera/endris-scaramelli",
+      "clubeId": "primavera",
+      "nome": "Endris Scaramelli",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "primavera/fabinho",
+      "clubeId": "primavera",
+      "nome": "Fabinho",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "primavera/nicolo-ballabio",
+      "clubeId": "primavera",
+      "nome": "Nicolò Ballabio",
+      "posicao": "Meio-campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "primavera/luciano-vulcano",
+      "clubeId": "primavera",
+      "nome": "Luciano Vulcano",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "primavera/pedro-victor",
+      "clubeId": "primavera",
+      "nome": "Pedro Victor",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "primavera/renan",
+      "clubeId": "primavera",
+      "nome": "Renan",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/cleiton",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Cleiton",
+      "posicao": "Goleiro",
+      "numero": 1,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/tiago-volpi",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Tiago Volpi",
+      "posicao": "Goleiro",
+      "numero": 18,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/fabricio",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Fabrício",
+      "posicao": "Goleiro",
+      "numero": 37,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/gustavo-reis",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Gustavo Reis",
+      "posicao": "Goleiro",
+      "numero": 56,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/guzman-rodriguez",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Guzmán Rodríguez",
+      "posicao": "Zagueiro",
+      "numero": 2,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/eduardo-santos",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Eduardo Santos",
+      "posicao": "Zagueiro",
+      "numero": 3,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/alix-vinicius",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Alix Vinícius",
+      "posicao": "Zagueiro",
+      "numero": 4,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/gustavo-marques",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Gustavo Marques",
+      "posicao": "Zagueiro",
+      "numero": 16,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/agustin-sant-anna",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Agustín Sant'Anna",
+      "posicao": "Lateral-direito",
+      "numero": 23,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/andres-hurtado",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Andrés Hurtado",
+      "posicao": "Lateral-direito",
+      "numero": 34,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/ryan",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Ryan",
+      "posicao": "Lateral-direito",
+      "numero": 52,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/vanderlan",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Vanderlan",
+      "posicao": "Lateral-esquerdo",
+      "numero": 12,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/juninho-capixaba",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Juninho Capixaba",
+      "posicao": "Lateral-esquerdo",
+      "numero": 29,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/caue",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Cauê",
+      "posicao": "Lateral-esquerdo",
+      "numero": 51,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/fabinho",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Fabinho",
+      "posicao": "Meio-campo",
+      "numero": 5,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/gabriel-girotto",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Gabriel Girotto",
+      "posicao": "Meio-campo",
+      "numero": 6,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/eric-ramires",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Eric Ramires",
+      "posicao": "Meio-campo",
+      "numero": 7,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/nacho-sosa",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Nacho Sosa",
+      "posicao": "Meio-campo",
+      "numero": 15,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/bruninho",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Bruninho",
+      "posicao": "Meio-campo",
+      "numero": 19,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/sasha",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Sasha",
+      "posicao": "Atacante",
+      "numero": 8,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/pitta",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Pitta",
+      "posicao": "Atacante",
+      "numero": 9,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/fernando",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Fernando",
+      "posicao": "Atacante",
+      "numero": 11,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/vinicinho-pereira",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Vinicinho Pereira",
+      "posicao": "Atacante",
+      "numero": 17,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "red-bull-bragantino/lucas-barbosa",
+      "clubeId": "red-bull-bragantino",
+      "nome": "Lucas Barbosa",
+      "posicao": "Atacante",
+      "numero": 21,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/diogenes",
+      "clubeId": "santos",
+      "nome": "Diógenes",
+      "posicao": "Goleiro",
+      "numero": 1,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/gabriel-brazao",
+      "clubeId": "santos",
+      "nome": "Gabriel Brazão",
+      "posicao": "Goleiro",
+      "numero": 77,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/joao-paulo",
+      "clubeId": "santos",
+      "nome": "João Paulo",
+      "posicao": "Goleiro",
+      "numero": 34,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/joao-pedro",
+      "clubeId": "santos",
+      "nome": "João Pedro",
+      "posicao": "Goleiro",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/rodrigo-falcao",
+      "clubeId": "santos",
+      "nome": "Rodrigo Falcão",
+      "posicao": "Goleiro",
+      "numero": 67,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/joao-alencar",
+      "clubeId": "santos",
+      "nome": "João Alencar",
+      "posicao": "Zagueiro",
+      "numero": 42,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/joao-ananias",
+      "clubeId": "santos",
+      "nome": "João Ananias",
+      "posicao": "Zagueiro",
+      "numero": 26,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/luan-peres",
+      "clubeId": "santos",
+      "nome": "Luan Peres",
+      "posicao": "Zagueiro",
+      "numero": 14,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/lucas-verissimo",
+      "clubeId": "santos",
+      "nome": "Lucas Veríssimo",
+      "posicao": "Zagueiro",
+      "numero": 4,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/escobar",
+      "clubeId": "santos",
+      "nome": "Escobar",
+      "posicao": "Lateral Esquerdo",
+      "numero": 31,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/rafael-gonzaga",
+      "clubeId": "santos",
+      "nome": "Rafael Gonzaga",
+      "posicao": "Lateral Esquerdo",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/vinicius-lira",
+      "clubeId": "santos",
+      "nome": "Vinícius Lira",
+      "posicao": "Lateral Esquerdo",
+      "numero": 3,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/davizinho",
+      "clubeId": "santos",
+      "nome": "Davizinho",
+      "posicao": "Lateral Direito",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/igor-vinicius",
+      "clubeId": "santos",
+      "nome": "Igor Vinícius",
+      "posicao": "Lateral Direito",
+      "numero": 2,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/rodinei",
+      "clubeId": "santos",
+      "nome": "Rodinei",
+      "posicao": "Lateral Direito",
+      "numero": 23,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/benjamin-rollheiser",
+      "clubeId": "santos",
+      "nome": "Benjamin Rollheiser",
+      "posicao": "Meio Campista",
+      "numero": 32,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/coutinho",
+      "clubeId": "santos",
+      "nome": "Coutinho",
+      "posicao": "Meio Campista",
+      "numero": 11,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/gabriel-bontempo",
+      "clubeId": "santos",
+      "nome": "Gabriel Bontempo",
+      "posicao": "Meio Campista",
+      "numero": 8,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/gabriel-menino",
+      "clubeId": "santos",
+      "nome": "Gabriel Menino",
+      "posicao": "Meio Campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/lima",
+      "clubeId": "santos",
+      "nome": "Lima",
+      "posicao": "Meio Campista",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/miguelito",
+      "clubeId": "santos",
+      "nome": "Miguelito",
+      "posicao": "Meio Campista",
+      "numero": 30,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/arthur",
+      "clubeId": "santos",
+      "nome": "Arthur",
+      "posicao": "Volante",
+      "numero": 6,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/gustavo-henrique",
+      "clubeId": "santos",
+      "nome": "Gustavo Henrique",
+      "posicao": "Volante",
+      "numero": 48,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/joao-schmidt",
+      "clubeId": "santos",
+      "nome": "João Schmidt",
+      "posicao": "Volante",
+      "numero": 5,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/oliva",
+      "clubeId": "santos",
+      "nome": "Oliva",
+      "posicao": "Volante",
+      "numero": 28,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/samuel-pierri",
+      "clubeId": "santos",
+      "nome": "Samuel Pierri",
+      "posicao": "Volante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/willian-arao",
+      "clubeId": "santos",
+      "nome": "Willian Arão",
+      "posicao": "Volante",
+      "numero": 15,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/barreal",
+      "clubeId": "santos",
+      "nome": "Barreal",
+      "posicao": "Atacante",
+      "numero": 22,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/caballero",
+      "clubeId": "santos",
+      "nome": "Caballero",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/everton",
+      "clubeId": "santos",
+      "nome": "Everton",
+      "posicao": "Atacante",
+      "numero": 7,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/gabriel-barbosa",
+      "clubeId": "santos",
+      "nome": "Gabriel Barbosa",
+      "posicao": "Atacante",
+      "numero": 9,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/moises",
+      "clubeId": "santos",
+      "nome": "Moisés",
+      "posicao": "Atacante",
+      "numero": null,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/neymar-jr",
+      "clubeId": "santos",
+      "nome": "Neymar Jr",
+      "posicao": "Atacante",
+      "numero": 10,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/rony",
+      "clubeId": "santos",
+      "nome": "Rony",
+      "posicao": "Atacante",
+      "numero": 33,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "santos/thaciano",
+      "clubeId": "santos",
+      "nome": "Thaciano",
+      "posicao": "Atacante",
+      "numero": 16,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/alex-alves",
+      "clubeId": "sao-bernardo",
+      "nome": "Alex Alves",
+      "posicao": "Goleiro",
+      "numero": 1,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/junior-oliveira",
+      "clubeId": "sao-bernardo",
+      "nome": "Júnior Oliveira",
+      "posicao": "Goleiro",
+      "numero": 12,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/leo-lang",
+      "clubeId": "sao-bernardo",
+      "nome": "Léo Lang",
+      "posicao": "Goleiro",
+      "numero": 22,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/arthur-bassi",
+      "clubeId": "sao-bernardo",
+      "nome": "Arthur Bassi",
+      "posicao": "Goleiro",
+      "numero": 23,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/rodrigo-ferreira",
+      "clubeId": "sao-bernardo",
+      "nome": "Rodrigo Ferreira",
+      "posicao": "Lateral-direito",
+      "numero": 2,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/hugo-sanches",
+      "clubeId": "sao-bernardo",
+      "nome": "Hugo Sanches",
+      "posicao": "Lateral-direito",
+      "numero": 21,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/anderson-para",
+      "clubeId": "sao-bernardo",
+      "nome": "Anderson Pará",
+      "posicao": "Lateral-esquerdo",
+      "numero": 6,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/joao-pedro",
+      "clubeId": "sao-bernardo",
+      "nome": "João Pedro",
+      "posicao": "Lateral-esquerdo",
+      "numero": 16,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/mario-sergio",
+      "clubeId": "sao-bernardo",
+      "nome": "Mário Sérgio",
+      "posicao": "Lateral-esquerdo",
+      "numero": 33,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/helder-maciel",
+      "clubeId": "sao-bernardo",
+      "nome": "Hélder Maciel",
+      "posicao": "Zagueiro",
+      "numero": 3,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/matheus-salustiano",
+      "clubeId": "sao-bernardo",
+      "nome": "Matheus Salustiano",
+      "posicao": "Zagueiro",
+      "numero": 5,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/wellington-manzoli",
+      "clubeId": "sao-bernardo",
+      "nome": "Wellington Manzoli",
+      "posicao": "Zagueiro",
+      "numero": 25,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/jemerson",
+      "clubeId": "sao-bernardo",
+      "nome": "Jemerson",
+      "posicao": "Zagueiro",
+      "numero": 35,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/caio-garcez",
+      "clubeId": "sao-bernardo",
+      "nome": "Caio Garcez",
+      "posicao": "Zagueiro",
+      "numero": 44,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/luizao",
+      "clubeId": "sao-bernardo",
+      "nome": "Luizão",
+      "posicao": "Zagueiro",
+      "numero": 90,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/augusto",
+      "clubeId": "sao-bernardo",
+      "nome": "Augusto",
+      "posicao": "Zagueiro",
+      "numero": 97,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/foguinho",
+      "clubeId": "sao-bernardo",
+      "nome": "Foguinho",
+      "posicao": "Volante",
+      "numero": 8,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/romisson",
+      "clubeId": "sao-bernardo",
+      "nome": "Romisson",
+      "posicao": "Volante",
+      "numero": 17,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/felipe-rodrigues",
+      "clubeId": "sao-bernardo",
+      "nome": "Felipe Rodrigues",
+      "posicao": "Volante",
+      "numero": 20,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/rodrigo-andrade",
+      "clubeId": "sao-bernardo",
+      "nome": "Rodrigo Andrade",
+      "posicao": "Volante",
+      "numero": 32,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/marcao",
+      "clubeId": "sao-bernardo",
+      "nome": "Marcão",
+      "posicao": "Volante",
+      "numero": 77,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/lucas-lima",
+      "clubeId": "sao-bernardo",
+      "nome": "Lucas Lima",
+      "posicao": "Meio-campista",
+      "numero": 14,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/dudu-miraima",
+      "clubeId": "sao-bernardo",
+      "nome": "Dudu Miraíma",
+      "posicao": "Meio-campista",
+      "numero": 26,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/breno-melo",
+      "clubeId": "sao-bernardo",
+      "nome": "Breno Melo",
+      "posicao": "Meio-campista",
+      "numero": 30,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/lucas-fernandes",
+      "clubeId": "sao-bernardo",
+      "nome": "Lucas Fernandes",
+      "posicao": "Meio-campista",
+      "numero": 31,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/galdino",
+      "clubeId": "sao-bernardo",
+      "nome": "Galdino",
+      "posicao": "Meio-campista",
+      "numero": 36,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/hyoran",
+      "clubeId": "sao-bernardo",
+      "nome": "Hyoran",
+      "posicao": "Meio-campista",
+      "numero": 42,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/lucas-rian",
+      "clubeId": "sao-bernardo",
+      "nome": "Lucas Rian",
+      "posicao": "Atacante",
+      "numero": 7,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/pedro-vitor",
+      "clubeId": "sao-bernardo",
+      "nome": "Pedro Vitor",
+      "posicao": "Atacante",
+      "numero": 11,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/pedrinho",
+      "clubeId": "sao-bernardo",
+      "nome": "Pedrinho",
+      "posicao": "Atacante",
+      "numero": 29,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/daniel-davi",
+      "clubeId": "sao-bernardo",
+      "nome": "Daniel Davi",
+      "posicao": "Atacante",
+      "numero": 37,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/hwaskar",
+      "clubeId": "sao-bernardo",
+      "nome": "Hwaskar",
+      "posicao": "Atacante",
+      "numero": 39,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/lucas-reis",
+      "clubeId": "sao-bernardo",
+      "nome": "Lucas Reis",
+      "posicao": "Atacante",
+      "numero": 70,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/daniel-amorim",
+      "clubeId": "sao-bernardo",
+      "nome": "Daniel Amorim",
+      "posicao": "Atacante",
+      "numero": 89,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-bernardo/leo-jaba",
+      "clubeId": "sao-bernardo",
+      "nome": "Léo Jabá",
+      "posicao": "Atacante",
+      "numero": 98,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/rafael-toloi",
+      "clubeId": "sao-paulo",
+      "nome": "Rafael Toloi",
+      "posicao": "Zagueiro",
+      "numero": 2,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/arboleda",
+      "clubeId": "sao-paulo",
+      "nome": "Arboleda",
+      "posicao": "Zagueiro",
+      "numero": 5,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/lucas",
+      "clubeId": "sao-paulo",
+      "nome": "Lucas",
+      "posicao": "Atacante",
+      "numero": 7,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/marcos-antonio",
+      "clubeId": "sao-paulo",
+      "nome": "Marcos Antonio",
+      "posicao": "Volante",
+      "numero": 8,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/calleri",
+      "clubeId": "sao-paulo",
+      "nome": "Calleri",
+      "posicao": "Centro-avante",
+      "numero": 9,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/luciano",
+      "clubeId": "sao-paulo",
+      "nome": "Luciano",
+      "posicao": "Atacante",
+      "numero": 10,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/ferreira",
+      "clubeId": "sao-paulo",
+      "nome": "Ferreira",
+      "posicao": "Atacante",
+      "numero": 11,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/iago",
+      "clubeId": "sao-paulo",
+      "nome": "Iago",
+      "posicao": "Lateral-esquerda",
+      "numero": 12,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/enzo",
+      "clubeId": "sao-paulo",
+      "nome": "Enzo",
+      "posicao": "Lateral-esquerda",
+      "numero": 13,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/bobadilla",
+      "clubeId": "sao-paulo",
+      "nome": "Bobadilla",
+      "posicao": "Meia",
+      "numero": 16,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/andre-silva",
+      "clubeId": "sao-paulo",
+      "nome": "André Silva",
+      "posicao": "Atacante",
+      "numero": 17,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/wendell",
+      "clubeId": "sao-paulo",
+      "nome": "Wendell",
+      "posicao": "Lateral-esquerda",
+      "numero": 18,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/lucas-ramon",
+      "clubeId": "sao-paulo",
+      "nome": "Lucas Ramon",
+      "posicao": "Lateral-direita",
+      "numero": 19,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/buta",
+      "clubeId": "sao-paulo",
+      "nome": "Buta",
+      "posicao": "Lateral",
+      "numero": 20,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/cedric",
+      "clubeId": "sao-paulo",
+      "nome": "Cédric",
+      "posicao": "Lateral-direita",
+      "numero": 21,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/domingos-duarte",
+      "clubeId": "sao-paulo",
+      "nome": "Domingos Duarte",
+      "posicao": "Zagueiro",
+      "numero": 22,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/rafael",
+      "clubeId": "sao-paulo",
+      "nome": "Rafael",
+      "posicao": "Goleiro",
+      "numero": 23,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/victor-sa",
+      "clubeId": "sao-paulo",
+      "nome": "Victor Sá",
+      "posicao": "Atacante",
+      "numero": 27,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/newton-jr",
+      "clubeId": "sao-paulo",
+      "nome": "Newton Jr.",
+      "posicao": "Volante",
+      "numero": 28,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/pablo-maia",
+      "clubeId": "sao-paulo",
+      "nome": "Pablo Maia",
+      "posicao": "Meia",
+      "numero": 29,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/coronel",
+      "clubeId": "sao-paulo",
+      "nome": "Coronel",
+      "posicao": "Goleiro",
+      "numero": 31,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/pedro-lima",
+      "clubeId": "sao-paulo",
+      "nome": "Pedro Lima",
+      "posicao": "Lateral-direita",
+      "numero": 32,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/tete",
+      "clubeId": "sao-paulo",
+      "nome": "Tete",
+      "posicao": "Atacante",
+      "numero": 34,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/sabino",
+      "clubeId": "sao-paulo",
+      "nome": "Sabino",
+      "posicao": "Zagueiro",
+      "numero": 35,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/artur",
+      "clubeId": "sao-paulo",
+      "nome": "Artur",
+      "posicao": "Atacante",
+      "numero": 37,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/joao-pedro-pantiga",
+      "clubeId": "sao-paulo",
+      "nome": "João Pedro Pantiga",
+      "posicao": "Goleiro",
+      "numero": 41,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/gustavo-santana",
+      "clubeId": "sao-paulo",
+      "nome": "Gustavo Santana",
+      "posicao": "Atacante",
+      "numero": 43,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/lucca",
+      "clubeId": "sao-paulo",
+      "nome": "Lucca",
+      "posicao": "Atacante",
+      "numero": 45,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/pedro-ferreira",
+      "clubeId": "sao-paulo",
+      "nome": "Pedro Ferreira",
+      "posicao": "Meia",
+      "numero": 46,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/djhordney",
+      "clubeId": "sao-paulo",
+      "nome": "Djhordney",
+      "posicao": "Volante",
+      "numero": 48,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/ryan-francisco",
+      "clubeId": "sao-paulo",
+      "nome": "Ryan Francisco",
+      "posicao": "Atacante",
+      "numero": 49,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/young",
+      "clubeId": "sao-paulo",
+      "nome": "Young",
+      "posicao": "Goleiro",
+      "numero": 50,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/felipe-preis",
+      "clubeId": "sao-paulo",
+      "nome": "Felipe Preis",
+      "posicao": "Goleiro",
+      "numero": 52,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/isac",
+      "clubeId": "sao-paulo",
+      "nome": "Isac",
+      "posicao": "Zagueiro",
+      "numero": 53,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/osorio",
+      "clubeId": "sao-paulo",
+      "nome": "Osorio",
+      "posicao": "Zagueiro",
+      "numero": 54,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/nicolas",
+      "clubeId": "sao-paulo",
+      "nome": "Nicolas",
+      "posicao": "Lateral-esquerda",
+      "numero": 56,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/cauly",
+      "clubeId": "sao-paulo",
+      "nome": "Cauly",
+      "posicao": "Meia",
+      "numero": 80,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "sao-paulo/danielzinho",
+      "clubeId": "sao-paulo",
+      "nome": "Danielzinho",
+      "posicao": "Meia",
+      "numero": 94,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/bruno-bertinato",
+      "clubeId": "palmeiras",
+      "nome": "Bruno Bertinato",
+      "posicao": "Goleiro",
+      "numero": 21,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/carlos-miguel",
+      "clubeId": "palmeiras",
+      "nome": "Carlos Miguel",
+      "posicao": "Goleiro",
+      "numero": 1,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/marcelo-lomba",
+      "clubeId": "palmeiras",
+      "nome": "Marcelo Lomba",
+      "posicao": "Goleiro",
+      "numero": 14,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/alexander-barboza",
+      "clubeId": "palmeiras",
+      "nome": "Alexander Barboza",
+      "posicao": "Zagueiro",
+      "numero": 2,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/benedetti",
+      "clubeId": "palmeiras",
+      "nome": "Benedetti",
+      "posicao": "Zagueiro",
+      "numero": 43,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/bruno-fuchs",
+      "clubeId": "palmeiras",
+      "nome": "Bruno Fuchs",
+      "posicao": "Zagueiro",
+      "numero": 3,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/gustavo-gomez",
+      "clubeId": "palmeiras",
+      "nome": "Gustavo Gómez",
+      "posicao": "Zagueiro",
+      "numero": 15,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/murilo",
+      "clubeId": "palmeiras",
+      "nome": "Murilo",
+      "posicao": "Zagueiro",
+      "numero": 26,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/agustin-giay",
+      "clubeId": "palmeiras",
+      "nome": "Agustín Giay",
+      "posicao": "Lateral-direito",
+      "numero": 4,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/khellven",
+      "clubeId": "palmeiras",
+      "nome": "Khellven",
+      "posicao": "Lateral-direito",
+      "numero": 12,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/arthur",
+      "clubeId": "palmeiras",
+      "nome": "Arthur",
+      "posicao": "Lateral-esquerdo",
+      "numero": 56,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/jefte",
+      "clubeId": "palmeiras",
+      "nome": "Jefté",
+      "posicao": "Lateral-esquerdo",
+      "numero": 6,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/joaquin-piquerez",
+      "clubeId": "palmeiras",
+      "nome": "Joaquín Piquerez",
+      "posicao": "Lateral-esquerdo",
+      "numero": 22,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/andreas-pereira",
+      "clubeId": "palmeiras",
+      "nome": "Andreas Pereira",
+      "posicao": "Meio-campista",
+      "numero": 8,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/emiliano-martinez",
+      "clubeId": "palmeiras",
+      "nome": "Emiliano Martínez",
+      "posicao": "Meio-campista",
+      "numero": 32,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/felipe-anderson",
+      "clubeId": "palmeiras",
+      "nome": "Felipe Anderson",
+      "posicao": "Meio-campista",
+      "numero": 7,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/larson",
+      "clubeId": "palmeiras",
+      "nome": "Larson",
+      "posicao": "Meio-campista",
+      "numero": 48,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/lucas-evangelista",
+      "clubeId": "palmeiras",
+      "nome": "Lucas Evangelista",
+      "posicao": "Meio-campista",
+      "numero": 30,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/marlon-freitas",
+      "clubeId": "palmeiras",
+      "nome": "Marlon Freitas",
+      "posicao": "Meio-campista",
+      "numero": 17,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/mauricio",
+      "clubeId": "palmeiras",
+      "nome": "Mauricio",
+      "posicao": "Meio-campista",
+      "numero": 18,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/jhon-arias",
+      "clubeId": "palmeiras",
+      "nome": "Jhon Arias",
+      "posicao": "Atacante",
+      "numero": 11,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/lopez",
+      "clubeId": "palmeiras",
+      "nome": "López",
+      "posicao": "Atacante",
+      "numero": 42,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/paulinho",
+      "clubeId": "palmeiras",
+      "nome": "Paulinho",
+      "posicao": "Atacante",
+      "numero": 10,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/ramon-sosa",
+      "clubeId": "palmeiras",
+      "nome": "Ramón Sosa",
+      "posicao": "Atacante",
+      "numero": 19,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "palmeiras/vitor-roque",
+      "clubeId": "palmeiras",
+      "nome": "Vitor Roque",
+      "posicao": "Atacante",
+      "numero": 9,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/hugo-souza",
+      "clubeId": "corinthians",
+      "nome": "Hugo Souza",
+      "posicao": "Goleiro",
+      "numero": 1,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/felipe-longo",
+      "clubeId": "corinthians",
+      "nome": "Felipe Longo",
+      "posicao": "Goleiro",
+      "numero": 40,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/kaue",
+      "clubeId": "corinthians",
+      "nome": "Kauê",
+      "posicao": "Goleiro",
+      "numero": 51,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/matheuzinho",
+      "clubeId": "corinthians",
+      "nome": "Matheuzinho",
+      "posicao": "Lateral-direito",
+      "numero": 2,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/pedro-milans",
+      "clubeId": "corinthians",
+      "nome": "Pedro Milans",
+      "posicao": "Lateral-direito",
+      "numero": 20,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/joao-vitor",
+      "clubeId": "corinthians",
+      "nome": "João Vitor",
+      "posicao": "Lateral-direito",
+      "numero": 59,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/matheus-bidu",
+      "clubeId": "corinthians",
+      "nome": "Matheus Bidu",
+      "posicao": "Lateral-esquerdo",
+      "numero": 21,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/fabrizio-angileri",
+      "clubeId": "corinthians",
+      "nome": "Fabrizio Angileri",
+      "posicao": "Lateral-esquerdo",
+      "numero": 26,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/hugo",
+      "clubeId": "corinthians",
+      "nome": "Hugo",
+      "posicao": "Lateral-esquerdo",
+      "numero": 46,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/gabriel-paulista",
+      "clubeId": "corinthians",
+      "nome": "Gabriel Paulista",
+      "posicao": "Zagueiro",
+      "numero": 3,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/joao-pedro-tchoca",
+      "clubeId": "corinthians",
+      "nome": "João Pedro Tchoca",
+      "posicao": "Zagueiro",
+      "numero": 4,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/andre-ramalho",
+      "clubeId": "corinthians",
+      "nome": "André Ramalho",
+      "posicao": "Zagueiro",
+      "numero": 5,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/gustavo-henrique",
+      "clubeId": "corinthians",
+      "nome": "Gustavo Henrique",
+      "posicao": "Zagueiro",
+      "numero": 13,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/iago-machado",
+      "clubeId": "corinthians",
+      "nome": "Iago Machado",
+      "posicao": "Zagueiro",
+      "numero": 55,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/raniele",
+      "clubeId": "corinthians",
+      "nome": "Raniele",
+      "posicao": "Volante",
+      "numero": 14,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/allan",
+      "clubeId": "corinthians",
+      "nome": "Allan",
+      "posicao": "Volante",
+      "numero": 29,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/charles",
+      "clubeId": "corinthians",
+      "nome": "Charles",
+      "posicao": "Volante",
+      "numero": 35,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/andre",
+      "clubeId": "corinthians",
+      "nome": "André",
+      "posicao": "Volante",
+      "numero": 49,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/luiz-gustavo",
+      "clubeId": "corinthians",
+      "nome": "Luiz Gustavo",
+      "posicao": "Volante",
+      "numero": 54,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/alex-santana",
+      "clubeId": "corinthians",
+      "nome": "Alex Santana",
+      "posicao": "Volante",
+      "numero": 80,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/breno-bidon",
+      "clubeId": "corinthians",
+      "nome": "Breno Bidon",
+      "posicao": "Meio-campista",
+      "numero": 7,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/rodrigo-garro",
+      "clubeId": "corinthians",
+      "nome": "Rodrigo Garro",
+      "posicao": "Meio-campista",
+      "numero": 8,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/andre-carrillo",
+      "clubeId": "corinthians",
+      "nome": "André Carrillo",
+      "posicao": "Meio-campista",
+      "numero": 19,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/matheus-pereira",
+      "clubeId": "corinthians",
+      "nome": "Matheus Pereira",
+      "posicao": "Meio-campista",
+      "numero": 23,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/gui-amorim",
+      "clubeId": "corinthians",
+      "nome": "Gui Amorim",
+      "posicao": "Meio-campista",
+      "numero": 48,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/dieguinho",
+      "clubeId": "corinthians",
+      "nome": "Dieguinho",
+      "posicao": "Meio-campista",
+      "numero": 61,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/yuri-alberto",
+      "clubeId": "corinthians",
+      "nome": "Yuri Alberto",
+      "posicao": "Atacante",
+      "numero": 9,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/memphis-depay",
+      "clubeId": "corinthians",
+      "nome": "Memphis Depay",
+      "posicao": "Atacante",
+      "numero": 10,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/vitinho",
+      "clubeId": "corinthians",
+      "nome": "Vitinho",
+      "posicao": "Atacante",
+      "numero": 11,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/pedro-raul",
+      "clubeId": "corinthians",
+      "nome": "Pedro Raul",
+      "posicao": "Atacante",
+      "numero": 18,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/kayke",
+      "clubeId": "corinthians",
+      "nome": "Kayke",
+      "posicao": "Atacante",
+      "numero": 31,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/kaio-cesar",
+      "clubeId": "corinthians",
+      "nome": "Kaio César",
+      "posicao": "Atacante",
+      "numero": 37,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/zakaria-labyad",
+      "clubeId": "corinthians",
+      "nome": "Zakaria Labyad",
+      "posicao": "Atacante",
+      "numero": 52,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/gui-negao",
+      "clubeId": "corinthians",
+      "nome": "Gui Negão",
+      "posicao": "Atacante",
+      "numero": 56,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    },
+    {
+      "id": "corinthians/jesse-lingard",
+      "clubeId": "corinthians",
+      "nome": "Jesse Lingard",
+      "posicao": "Atacante",
+      "numero": 77,
+      "dataNascimento": null,
+      "gols": null,
+      "participacoes": null
+    }
+  ]
+}

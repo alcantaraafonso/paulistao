@@ -2,7 +2,7 @@
   "titulo": "Paulistão 2027",
   "porta": 3027,
   "demonstracao": false,
-  "pastaFontes": "fontes/dados",
+  "pastaFontes": "../fontes/dados",
   "pastaBase": "dados",
   "clubesDestaque": ["corinthians", "palmeiras", "santos", "sao-paulo"],
   "projecao": { "minimoJogosPorClube": 4, "simulacoes": 2000 },

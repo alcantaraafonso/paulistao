@@ -77,55 +77,7 @@ Injeção de dependência manual, por parâmetro de construtor ou de função, m
 
 ## Estrutura Física
 
-O projeto tem hoje um protótipo em JavaScript, sem dependências nem etapa de build. A estrutura proposta, com as tecnologias descritas neste documento, ainda não foi criada: está planejada em `openspec/changes/criar-fundacao-portal/`.
-
-### Estrutura atual (protótipo)
-
-```
-.
-├── claude.md
-├── README.md
-├── package.json           # scripts: start, demo e test
-├── config/
-│   └── plataforma.json    # porta, pastas de dados, fontes e clubes em destaque
-├── docs/
-│   └── PRD.md
-├── fontes/                # documentos de origem (.md)
-│   └── dados/             # dados convertidos: <fonte>/<conjunto>.json
-│       ├── cbf/           # ranking
-│       ├── clubes/        # inclui escudos/
-│       ├── fpf/
-│       └── rsssf/
-├── dados/                 # base interna gerada na importação (fora do git)
-│   ├── base.json
-│   └── versoes/
-├── demo/                  # demonstração com dados fictícios
-│   ├── config.json
-│   ├── gerar.js
-│   └── fontes/            # gerada por gerar.js (fora do git)
-├── openspec/              # config.yaml, specs/ e changes/ (ainda sem specs)
-├── public/                # interface, em JavaScript puro
-│   ├── index.html
-│   ├── app.js             # rotas e inicialização
-│   ├── paginas.js
-│   ├── ui.js              # elementos reutilizáveis
-│   ├── grafico.js
-│   ├── estilo.css
-│   └── icone.svg
-├── src/
-│   ├── server/
-│   │   ├── servidor.js    # servidor HTTP
-│   │   ├── base.js        # importação e leitura da base interna
-│   │   └── validacao.js   # validação dos dados importados
-│   └── shared/            # usado pelo servidor e pela interface
-│       ├── dominio.js     # regras e cálculo da classificação
-│       └── projecao.js    # simulação de Monte Carlo
-└── test/
-```
-
-### Estrutura proposta
-
-Todo o código-fonte do portal fica em `src/`. Na raiz ficam apenas arquivos de configuração, a documentação, as fontes e o protótipo, que passa para `prototipo/`.
+Todo o código-fonte do portal fica em `src/`. Na raiz ficam apenas arquivos de configuração, a documentação, as fontes e o protótipo.
 
 ```
 .
@@ -143,17 +95,19 @@ Todo o código-fonte do portal fica em `src/`. Na raiz ficam apenas arquivos de 
 ├── data/                  # arquivo SQLite (fora do git)
 ├── dist/                  # build (fora do git)
 └── src/
+    ├── arquitetura.test.ts # limites entre as camadas
     ├── client/
     │   ├── index.html
-    │   ├── main.tsx
+    │   ├── main.tsx       # rotas da interface
     │   ├── public/        # arquivos estáticos (escudos)
     │   ├── pages/
-    │   ├── components/
+    │   ├── components/    # a criar com o primeiro componente reutilizável
     │   └── services/      # chamadas à API
     ├── server/
     │   ├── index.ts       # inicia o servidor
     │   ├── app.ts         # monta o Fastify e as dependências
     │   ├── dev.ts         # sobe Vite e Fastify juntos
+    │   ├── raiz.ts        # localiza a raiz do projeto
     │   ├── routes/
     │   ├── services/
     │   ├── repositories/
@@ -161,11 +115,12 @@ Todo o código-fonte do portal fica em `src/`. Na raiz ficam apenas arquivos de 
     │       ├── schema.ts
     │       ├── conexao.ts
     │       ├── migrate.ts
+    │       ├── executar.ts    # tratamento de erro dos comandos
     │       ├── migrations/
     │       └── seed/      # arquivos JSON e scripts de geração e carga
     └── shared/            # usado pelos dois lados
         ├── types/         # tipos e schemas Zod da API
-        └── classificacao/ # cálculo da classificação
+        └── classificacao/ # cálculo da classificação (a criar)
 ```
 
 - `client` e `server` podem importar de `shared`, nunca um do outro.
@@ -269,7 +224,7 @@ Botão global, conforme as seções 6.3 e 6.4 do PRD:
 
 Fonte: `fontes/regulamento_paulista_2027.md`, resumo do Regulamento Específico (REC) da FPF. Em caso de divergência, prevalece a publicação oficial mais recente da FPF; entre o REC e o Regulamento Geral (RGC), prevalece o REC.
 
-Pontuação, ordem dos desempates e zonas são **dados do regulamento importado**, não constantes no código. No protótipo, estão em `fontes/dados/fpf/regulamento.json`. Sem o regulamento, não calcular a classificação e informar o motivo.
+Pontuação, ordem dos desempates e zonas são **dados do regulamento importado**, não constantes no código. Eles vêm de `fontes/dados/fpf/regulamento.json` e ficam na tabela `regulamento`. Sem o regulamento, não calcular a classificação e informar o motivo.
 
 ### Primeira fase
 
@@ -351,7 +306,7 @@ Fonte: `fontes/ranking-da-fpf-e-clubes-paulistas-2027.md`.
 - Incorporar retificações posteriores da FPF e manter identificável a versão do regulamento usada pelo simulador.
 - Não supor regras a partir de edições anteriores. Se faltar alguma aqui, consultar o regulamento e, se ele não responder, perguntar.
 
-O cálculo da classificação existe **em um só lugar**, `src/shared/classificacao`, como função pura com testes unitários. O cliente a usa para atualizar a tela na hora; o servidor a usa para gravar.
+O cálculo da classificação deve existir **em um só lugar**, `src/shared/classificacao`, como função pura com testes unitários. O cliente a usa para atualizar a tela na hora; o servidor a usa para gravar.
 
 ---
 

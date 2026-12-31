@@ -1,0 +1,39 @@
+{
+  "origem": "Tabela de Jogos do Paulistão 2027, conforme fontes/tabela-do-paulistão-2027.md; estádios conforme sites dos clubes e o Terra",
+  "coletadoEm": "2026-12-30",
+  "dataReferencia": "2026-12-30",
+  "dados": [
+    {
+      "id": "arena-capivari",
+      "nome": "Arena Capivari"
+    },
+    {
+      "id": "brinco-de-ouro",
+      "nome": "Brinco de Ouro"
+    },
+    {
+      "id": "estadio-maiao",
+      "nome": "Estádio Maião"
+    },
+    {
+      "id": "estadio-santa-cruz-arena-nicnet",
+      "nome": "Estádio Santa Cruz (Arena Nicnet)"
+    },
+    {
+      "id": "italo-mario-limongi",
+      "nome": "Ítalo Mário Limongi"
+    },
+    {
+      "id": "morumbis",
+      "nome": "Morumbis"
+    },
+    {
+      "id": "neo-quimica-arena",
+      "nome": "Neo Química Arena"
+    },
+    {
+      "id": "nubank-parque",
+      "nome": "Nubank Parque"
+    }
+  ]
+}

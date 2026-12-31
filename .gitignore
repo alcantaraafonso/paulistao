@@ -1,4 +1,6 @@
 node_modules/
-/dados/
-demo/fontes/
-demo/dados/
+/data/
+/dist/
+/prototipo/dados/
+/prototipo/demo/fontes/
+/prototipo/demo/dados/

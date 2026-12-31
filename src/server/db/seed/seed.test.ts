@@ -1,0 +1,154 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { eq, isNotNull } from 'drizzle-orm';
+import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { migrarBanco, type Banco } from '../conexao.ts';
+import {
+  classificacaoPublicada, clube, conjuntoDados, estadio, jogador, jogo, rankingFpf, regulamento, simulacao, simulacaoClassificacao, simulacaoJogo,
+} from '../schema.ts';
+import { lerFontes, lerSeed, PASTA_SEED } from './arquivos.ts';
+import { avisosDeDadosAusentes } from './avisos.ts';
+import { carregarDados } from './carga.ts';
+import { converter, converterData } from './converter.ts';
+import { NOMES, type Conjuntos } from './esquemas.ts';
+import { validarConjuntos } from './validar.ts';
+
+const OFICIAIS = [conjuntoDados, regulamento, clube, estadio, jogador, jogo, classificacaoPublicada, rankingFpf];
+const SIMULADAS = [simulacao, simulacaoJogo, simulacaoClassificacao];
+const JOGO = 'r1-corinthians-novorizontino';
+
+let banco: Banco;
+let dados: Conjuntos;
+const retrato = (tabelas: typeof OFICIAIS | typeof SIMULADAS) => tabelas.map((t) => banco.select().from(t).all());
+const jogoDosArquivos = (id: string) => dados.jogos.dados.find((j) => j.id === id)!;
+
+function gravarSimulacao() {
+  const agora = '2027-01-08T12:00:00.000Z';
+  banco.insert(simulacao).values({ id: 's1', visitanteId: 'v1', rodada: 1, criadaEm: agora, atualizadaEm: agora }).run();
+  banco.insert(simulacaoJogo).values({ simulacaoId: 's1', jogoId: JOGO, golsMandante: 2, golsVisitante: 0 }).run();
+  banco.insert(simulacaoClassificacao)
+    .values({ simulacaoId: 's1', clubeId: 'corinthians', posicao: 1, posicaoFim: 1, pontos: 3, jogos: 1, vitorias: 1, empates: 0, derrotas: 0, golsPro: 2, golsContra: 0, saldoGols: 2 })
+    .run();
+}
+
+beforeEach(() => {
+  banco = migrarBanco(':memory:');
+  dados = validarConjuntos(lerSeed());
+});
+afterEach(() => { banco.$client.close(); });
+
+describe('geração', () => {
+  test('os arquivos versionados correspondem a fontes/dados', () => {
+    const gerados = validarConjuntos(converter(lerFontes()));
+    for (const nome of NOMES) expect(readFileSync(join(PASTA_SEED, `${nome}.json`), 'utf8')).toBe(`${JSON.stringify(gerados[nome], null, 2)}\n`);
+  });
+
+  test('separa o dia em São Paulo do horário em UTC', () => {
+    expect(converterData('2027-01-09T16:00:00-03:00')).toEqual({ data: '2027-01-09', inicioUtc: '2027-01-09T19:00:00.000Z' });
+    expect(converterData('2027-01-10T01:30:00Z').data).toBe('2027-01-09');
+    expect(converterData(null)).toEqual({ data: null, inicioUtc: null });
+    expect(jogoDosArquivos('r5-palmeiras-ferroviaria')).toMatchObject({ data: '2027-01-24', inicioUtc: null });
+  });
+});
+
+describe('validação', () => {
+  const comJogo = (mudanca: object) => ({ ...dados, jogos: { ...dados.jogos, dados: [{ ...dados.jogos.dados[0], ...mudanca }] } });
+
+  test('recusa jogo com clube inexistente, indicando arquivo e motivo', () => {
+    expect(() => validarConjuntos(comJogo({ mandanteId: 'nao-existe' }))).toThrow(/jogos\.json.*nao-existe/s);
+  });
+
+  test('recusa placar incompatível e critério de desempate desconhecido', () => {
+    expect(() => validarConjuntos(comJogo({ situacao: 'encerrada' }))).toThrow(/jogos\.json/);
+    const reg = { ...dados.regulamento, dados: { ...dados.regulamento.dados, criteriosDesempate: ['cara-ou-coroa'] } };
+    expect(() => validarConjuntos({ ...dados, regulamento: reg })).toThrow(/regulamento\.json/);
+  });
+});
+
+describe('carga', () => {
+  test('carrega as quantidades esperadas', () => {
+    carregarDados(banco, dados);
+    expect([clube, jogador, jogo, rankingFpf].map((t) => banco.select().from(t).all().length)).toEqual([16, 398, 64, 19]);
+    expect(banco.selectDistinct({ rodada: jogo.rodada }).from(jogo).all()).toHaveLength(8);
+    expect(banco.select().from(rankingFpf).where(isNotNull(rankingFpf.clubeId)).all()).toHaveLength(13);
+    expect(banco.select().from(rankingFpf).where(eq(rankingFpf.nome, 'Ponte Preta')).get()?.clubeId).toBeNull();
+  });
+
+  test('registra a procedência e o regulamento', () => {
+    carregarDados(banco, dados);
+    const ranking = banco.select().from(conjuntoDados).where(eq(conjuntoDados.nome, 'ranking-fpf')).get();
+    expect(ranking).toMatchObject({ dataReferencia: '2026-12-07', origem: expect.stringMatching(/^Ranking Nacional de Clubes \(RNC\) 2027 da CBF/) });
+    expect(banco.select().from(regulamento).get()).toMatchObject({
+      versao: 'Publicação 33619 da FPF',
+      pontos: { vitoria: 3, empate: 1, derrota: 0 },
+      criteriosDesempate: ['vitorias', 'saldoGols', 'golsPro', 'menosVermelhos', 'menosAmarelos', 'sorteio'],
+      zonas: [{ tipo: 'classificacao', de: 1, ate: 8 }, { tipo: 'rebaixamento', de: 15, ate: 16 }],
+    });
+  });
+
+  test('repetir não duplica nada e preserva as simulações', () => {
+    carregarDados(banco, dados);
+    gravarSimulacao();
+    const [oficiais, simuladas] = [retrato(OFICIAIS), retrato(SIMULADAS)];
+    carregarDados(banco, dados);
+    expect(retrato(OFICIAIS)).toEqual(oficiais);
+    expect(retrato(SIMULADAS)).toEqual(simuladas);
+  });
+
+  test('placar novo atualiza o mesmo jogo, mesmo com simulação, e jogador retirado some', () => {
+    carregarDados(banco, dados);
+    gravarSimulacao();
+    const simuladas = retrato(SIMULADAS);
+    Object.assign(jogoDosArquivos(JOGO), { situacao: 'encerrada', placar: { mandante: 1, visitante: 1 } });
+    const retirado = dados.jogadores.dados.shift()!;
+    carregarDados(banco, validarConjuntos(dados));
+    expect(banco.select().from(jogo).where(eq(jogo.id, JOGO)).get()).toMatchObject({ situacao: 'encerrada', golsMandante: 1, golsVisitante: 1 });
+    expect(banco.select().from(jogo).all()).toHaveLength(64);
+    expect(banco.select().from(jogador).where(eq(jogador.id, retirado.id)).get()).toBeUndefined();
+    expect(retrato(SIMULADAS)).toEqual(simuladas);
+  });
+
+  test('jogo retirado some, a não ser que esteja em uma simulação', () => {
+    carregarDados(banco, dados);
+    dados.jogos.dados = dados.jogos.dados.filter((j) => j.id !== JOGO);
+    gravarSimulacao();
+    const antes = retrato(OFICIAIS);
+    expect(() => carregarDados(banco, dados)).toThrow(JOGO);
+    expect(retrato(OFICIAIS)).toEqual(antes);
+    banco.delete(simulacao).run();
+    carregarDados(banco, dados);
+    expect(banco.select().from(jogo).all()).toHaveLength(63);
+  });
+
+  test('falha no meio da gravação desfaz tudo', () => {
+    carregarDados(banco, dados);
+    const antes = retrato(OFICIAIS);
+    dados.jogadores.dados.pop();
+    dados['ranking-fpf'].dados[0]!.clubeId = 'nao-existe';
+    expect(() => carregarDados(banco, dados)).toThrow();
+    expect(retrato(OFICIAIS)).toEqual(antes);
+  });
+});
+
+describe('avisos', () => {
+  test('lista o que falta nos dados atuais', () => {
+    expect(avisosDeDadosAusentes(dados)).toEqual([
+      'Clubes sem sigla: 16 de 16',
+      'Jogadores sem data de nascimento: 398 de 398',
+      'Jogadores sem gols: 398 de 398',
+      'Jogadores sem participações: 398 de 398',
+      'Jogos sem horário: 1 de 64',
+      'Jogos sem estádio: 49 de 64',
+      'Jogos sem resultado: 64 de 64',
+      'Jogos sem cartões: 64 de 64',
+      'Não há classificação publicada pela FPF',
+      'Clubes sem pontuação no ranking: Capivariano, Juventus, Noroeste',
+      'Clubes do ranking sem posições ou variação: Velo Clube, XV de Piracicaba, Santo André, Primavera',
+    ]);
+  });
+
+  test('o aviso some quando a informação chega', () => {
+    for (const c of dados.clubes.dados) c.sigla = 'ABC';
+    expect(avisosDeDadosAusentes(dados)).not.toContainEqual(expect.stringContaining('sigla'));
+  });
+});
