@@ -22,11 +22,20 @@ O portal DEVE (MUST) permitir consultar todas as áreas e usar o simulador sem l
 - **THEN** a página informa que é preciso entrar e oferece o link para `/entrar`
 
 ### Requirement: Acesso à conta
-Quando houver forma de entrada configurada, todas as páginas DEVEM (MUST) mostrar no cabeçalho "Entrar", sem sessão, ou "Minha conta", com sessão. Uma falha ao consultar a sessão não impede o uso do portal.
+Quando houver forma de entrada configurada, todas as páginas DEVEM (MUST) mostrar "Entrar" no cabeçalho, sem sessão. Com sessão, haja ou não forma configurada, mostram "Olá," e o começo do e-mail, em um botão que abre um menu com "Minha conta", "Minhas simulações" e "Sair". Uma falha ao consultar a sessão não impede o uso do portal.
 
 #### Scenario: Depois de entrar
-- **WHEN** o visitante conclui a entrada
-- **THEN** o cabeçalho passa a mostrar "Minha conta", sem que ele precise recarregar a página
+- **WHEN** o visitante de e-mail `maria.silva@exemplo.com` conclui a entrada
+- **THEN** o cabeçalho passa a mostrar "Olá, maria.silva", sem que ele precise recarregar a página
+
+#### Scenario: Abrir e fechar o menu
+- **WHEN** o visitante abre o menu e aciona Esc
+- **THEN** o menu fecha, e o foco volta ao botão
+- **AND** ele também fecha ao clicar fora, ao sair com o foco ou ao escolher um link
+
+#### Scenario: Tecnologias assistivas
+- **WHEN** um leitor de tela chega ao botão
+- **THEN** ele informa o nome completo e se o menu está aberto ou fechado
 
 #### Scenario: Falha na consulta
 - **WHEN** a consulta da sessão falha
@@ -34,7 +43,7 @@ Quando houver forma de entrada configurada, todas as páginas DEVEM (MUST) mostr
 
 #### Scenario: Tela pequena
 - **WHEN** o portal é aberto em uma tela de 360 px
-- **THEN** o acesso à conta e as sete áreas do menu continuam acessíveis, sem rolagem horizontal da página
+- **THEN** o acesso à conta e as sete áreas do menu continuam acessíveis, sem rolagem horizontal da página, mesmo com um e-mail longo
 
 #### Scenario: Já entrou
 - **WHEN** um visitante com sessão abre `/entrar`
@@ -285,3 +294,30 @@ O portal DEVE (MUST) ter uma página de privacidade, com link no rodapé e na p�
 #### Scenario: Registro do servidor
 - **WHEN** ocorre uma falha na entrada ou ao salvar uma simulação
 - **THEN** o registro do servidor traz o tipo da falha, sem o e-mail, o código, o nome da simulação nem segredos
+
+#### Scenario: Nome no cabeçalho
+- **WHEN** o visitante abre a página de privacidade
+- **THEN** ela informa que o começo do e-mail aparece no cabeçalho, só para quem entrou na conta
+
+### Requirement: Sair pelo cabeçalho
+O visitante DEVE (MUST) poder sair da conta pelo menu do cabeçalho, a partir de qualquer página. A escolha leva a "Minha conta", que encerra a sessão com as mesmas regras do botão dela e informa o resultado.
+
+#### Scenario: Saída concluída
+- **WHEN** o visitante escolhe "Sair" no menu, na página de Jogos
+- **THEN** ele vai para "Minha conta", que confirma a saída, e o cabeçalho volta a mostrar "Entrar"
+
+#### Scenario: Pedido executado uma vez
+- **WHEN** ele sai pelo menu, entra de novo e recarrega a página ou usa o botão Voltar do navegador
+- **THEN** a sessão nova continua
+
+#### Scenario: Abertura em andamento
+- **WHEN** ele escolhe abrir uma simulação e, antes da resposta, sai pelo menu
+- **THEN** a abertura é cancelada, e nenhuma simulação da conta fica aberta no simulador
+
+#### Scenario: Gravação que falha durante a saída
+- **WHEN** ele sai durante uma gravação, e ela falha
+- **THEN** a saída termina, e a página informa que a simulação não foi salva e que os placares continuam no simulador
+
+#### Scenario: Falha ao sair pelo menu
+- **WHEN** a saída falha
+- **THEN** "Minha conta" informa a falha, e a sessão continua como estava

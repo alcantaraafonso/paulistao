@@ -96,7 +96,7 @@ Com sessão, o simulador DEVE (MUST) permitir salvar os placares completos de to
 - **THEN** ele continua podendo salvar, listar, abrir e excluir as suas simulações
 
 ### Requirement: Minhas simulações
-O portal DEVE (MUST) ter a página `/simulacoes`, com acesso pelo simulador e por "Minha conta", que lista as simulações da conta, da alterada mais recentemente para a mais antiga, com nome, rodada, quantidade de placares e data da última alteração.
+O portal DEVE (MUST) ter a página `/simulacoes`, com acesso pelo menu da conta, no cabeçalho, e por "Minha conta", que lista as simulações da conta, da alterada mais recentemente para a mais antiga, com nome, rodada, quantidade de placares e data da última alteração.
 
 #### Scenario: Lista vazia
 - **WHEN** a conta não tem simulações
@@ -194,7 +194,7 @@ Nenhuma falha ao salvar DEVE (MUST) apagar os placares dos campos ou gravar só 
 
 #### Scenario: Limite de simulações
 - **WHEN** uma conta com 50 simulações tenta salvar mais uma
-- **THEN** nada é salvo, e a página informa o limite e orienta a excluir uma
+- **THEN** nada é salvo, e a página informa o limite e orienta a excluir uma, com um link para "Minhas simulações"
 - **AND** alterar as existentes continua possível
 
 ### Requirement: Saída da conta com simulação aberta
