@@ -125,13 +125,6 @@ Cada página DEVE (MUST) ter um título próprio na aba do navegador; em uma pá
 - **WHEN** o visitante abre `/classificacao/nao-existe`
 - **THEN** a página e o título da aba informam que ela não foi encontrada, e nenhuma área do menu aparece como atual
 
-### Requirement: Áreas em construção
-Uma área do menu que ainda não foi implementada DEVE (MUST) informar que está em construção e oferecer um link para o início, sem mostrar dados fictícios.
-
-#### Scenario: Simulador ainda não implementado
-- **WHEN** o visitante abre `/simulador` antes de a área existir
-- **THEN** a página mostra o título Simulador e informa que ela está em construção
-
 ### Requirement: Cor do cabeçalho
 O cabeçalho, em todas as páginas, e a apresentação do campeonato, na página inicial, DEVEM (MUST) usar um degradê em tons de azul, em harmonia com a imagem do campeonato. Os textos sobre ele DEVEM (MUST) ter, em qualquer ponto do degradê, contraste de pelo menos 4,5 para 1, e o indicador de foco, de pelo menos 3 para 1.
 
@@ -146,3 +139,10 @@ O cabeçalho, em todas as páginas, e a apresentação do campeonato, na página
 #### Scenario: Legibilidade
 - **WHEN** o menu, o título, a rodada e os números são exibidos
 - **THEN** cada texto tem contraste de pelo menos 4,5 para 1 com o tom mais claro do degradê
+
+### Requirement: Aviso de área em construção
+Uma área do menu que ainda não foi implementada DEVE (MUST) informar que está em construção e oferecer um link para o início, sem mostrar dados fictícios.
+
+#### Scenario: Análises ainda não implementada
+- **WHEN** o visitante abre `/analises` antes de a área existir
+- **THEN** a página mostra o título Análises, informa que ela está em construção e oferece o link para o início
