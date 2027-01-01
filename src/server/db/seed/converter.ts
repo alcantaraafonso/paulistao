@@ -14,6 +14,14 @@ export const FONTES = {
       pontos: z.object({ vitoria: inteiro, empate: inteiro, derrota: inteiro }),
       criteriosDesempate: z.array(z.string()),
       zonas: z.array(z.object({ nome: z.string(), tipo: z.string(), de: inteiro, ate: inteiro })),
+      mataMata: z.array(
+        z.object({
+          fase: z.string(),
+          jogosPorConfronto: inteiro.nullable(),
+          confrontos: z.array(z.object({ nome: z.string().nullable(), participantes: z.array(z.string()) })),
+          regras: z.array(z.string()),
+        }),
+      ),
     }),
   ),
   clubes: envelope(z.array(z.object({ id: z.string(), nome: z.string(), sigla: z.string().optional() }))),

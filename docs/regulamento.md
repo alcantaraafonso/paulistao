@@ -64,7 +64,7 @@ Fora do simulador na primeira versão.
 
 ### Regulamento como dado
 
-Pontuação, ordem dos desempates e zonas são **dados do regulamento importado**, não constantes no código. Eles vêm de `fontes/dados/fpf/regulamento.json` e ficam na tabela `regulamento`. Sem o regulamento, não calcular a classificação e informar o motivo.
+Pontuação, ordem dos desempates, zonas e confrontos e regras do mata-mata são **dados do regulamento importado**, não constantes no código. Eles vêm de `fontes/dados/fpf/regulamento.json` e ficam na tabela `regulamento`. As regras do mata-mata são só texto para exibição. Quando a FPF confirmar o formato da final, atualizar `jogosPorConfronto` e `regras` nesse arquivo e repetir a geração e a carga. Sem o regulamento, não calcular a classificação e informar o motivo.
 
 ### Classificação oficial e calculada
 

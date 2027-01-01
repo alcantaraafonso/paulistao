@@ -35,6 +35,92 @@
         "de": 15,
         "ate": 16
       }
+    ],
+    "mataMata": [
+      {
+        "fase": "Quartas de Final",
+        "jogosPorConfronto": 1,
+        "confrontos": [
+          {
+            "nome": "Grupo A",
+            "participantes": [
+              "1º colocado",
+              "8º colocado"
+            ]
+          },
+          {
+            "nome": "Grupo B",
+            "participantes": [
+              "2º colocado",
+              "7º colocado"
+            ]
+          },
+          {
+            "nome": "Grupo C",
+            "participantes": [
+              "3º colocado",
+              "6º colocado"
+            ]
+          },
+          {
+            "nome": "Grupo D",
+            "participantes": [
+              "4º colocado",
+              "5º colocado"
+            ]
+          }
+        ],
+        "regras": [
+          "Jogo único.",
+          "Mando do clube mais bem colocado na Primeira Fase.",
+          "Empate decidido nos pênaltis."
+        ]
+      },
+      {
+        "fase": "Semifinal",
+        "jogosPorConfronto": 1,
+        "confrontos": [
+          {
+            "nome": "Grupo E",
+            "participantes": [
+              "Melhor campanha",
+              "4ª melhor campanha"
+            ]
+          },
+          {
+            "nome": "Grupo F",
+            "participantes": [
+              "2ª melhor campanha",
+              "3ª melhor campanha"
+            ]
+          }
+        ],
+        "regras": [
+          "Jogo único.",
+          "Mando do clube de melhor campanha.",
+          "A campanha soma os pontos de todas as fases anteriores, com os critérios de desempate da Primeira Fase, se necessário.",
+          "Empate decidido nos pênaltis."
+        ]
+      },
+      {
+        "fase": "Fase Final",
+        "jogosPorConfronto": null,
+        "confrontos": [
+          {
+            "nome": null,
+            "participantes": [
+              "Vencedor da semifinal entre a melhor e a 4ª melhor campanha",
+              "Vencedor da semifinal entre a 2ª e a 3ª melhor campanha"
+            ]
+          }
+        ],
+        "regras": [
+          "Formato a confirmar pela FPF: jogo único ou ida e volta.",
+          "O clube de melhor campanha é o mandante do jogo único ou da volta.",
+          "Em jogo único, empate decidido nos pênaltis.",
+          "Em ida e volta, é campeão quem somar mais pontos nos dois jogos; com pontos iguais, pênaltis ao fim da volta."
+        ]
+      }
     ]
   }
 }

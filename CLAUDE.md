@@ -177,6 +177,7 @@ Variáveis de ambiente: `PORT` (padrão `3000`) e `DATABASE_PATH` (padrão `./da
 - Placar, situação, fase, rodada e estádio, quando conhecidos
 - Filtros por fase, rodada, clube e data, guardados no endereço da página
 - Acesso direto aos próximos jogos
+- Confrontos do mata-mata previstos no regulamento, enquanto não estiverem na tabela
 - Origem dos dados e aviso sobre o que falta
 
 ### Classificação (`/classificacao`)

@@ -1,0 +1,1035 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "cb98fcfc-e37a-4ddb-96f7-5210dc4e091e",
+  "prevId": "23caaea4-30aa-4a39-b39f-593824afd1b5",
+  "tables": {
+    "classificacao_publicada": {
+      "name": "classificacao_publicada",
+      "columns": {
+        "rodada": {
+          "name": "rodada",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "clube_id": {
+          "name": "clube_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "posicao": {
+          "name": "posicao",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "pontos": {
+          "name": "pontos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "jogos": {
+          "name": "jogos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "vitorias": {
+          "name": "vitorias",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "empates": {
+          "name": "empates",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "derrotas": {
+          "name": "derrotas",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "gols_pro": {
+          "name": "gols_pro",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "gols_contra": {
+          "name": "gols_contra",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "saldo_gols": {
+          "name": "saldo_gols",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "classificacao_publicada_clube_id_clube_id_fk": {
+          "name": "classificacao_publicada_clube_id_clube_id_fk",
+          "tableFrom": "classificacao_publicada",
+          "tableTo": "clube",
+          "columnsFrom": [
+            "clube_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "classificacao_publicada_rodada_clube_id_pk": {
+          "columns": [
+            "rodada",
+            "clube_id"
+          ],
+          "name": "classificacao_publicada_rodada_clube_id_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "clube": {
+      "name": "clube",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "sigla": {
+          "name": "sigla",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "nome_oficial": {
+          "name": "nome_oficial",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "cidade": {
+          "name": "cidade",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "site": {
+          "name": "site",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "fundacao": {
+          "name": "fundacao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "escudo": {
+          "name": "escudo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "clube_nome_unique": {
+          "name": "clube_nome_unique",
+          "columns": [
+            "nome"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "comissao": {
+      "name": "comissao",
+      "columns": {
+        "clube_id": {
+          "name": "clube_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "ordem": {
+          "name": "ordem",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "funcao": {
+          "name": "funcao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "comissao_clube_id_clube_id_fk": {
+          "name": "comissao_clube_id_clube_id_fk",
+          "tableFrom": "comissao",
+          "tableTo": "clube",
+          "columnsFrom": [
+            "clube_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "comissao_clube_id_ordem_pk": {
+          "columns": [
+            "clube_id",
+            "ordem"
+          ],
+          "name": "comissao_clube_id_ordem_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "conjunto_dados": {
+      "name": "conjunto_dados",
+      "columns": {
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "origem": {
+          "name": "origem",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "coletado_em": {
+          "name": "coletado_em",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "data_referencia": {
+          "name": "data_referencia",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "estadio": {
+      "name": "estadio",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "estadio_nome_unique": {
+          "name": "estadio_nome_unique",
+          "columns": [
+            "nome"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "jogador": {
+      "name": "jogador",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "clube_id": {
+          "name": "clube_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "posicao": {
+          "name": "posicao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "numero": {
+          "name": "numero",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "data_nascimento": {
+          "name": "data_nascimento",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "gols": {
+          "name": "gols",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "participacoes": {
+          "name": "participacoes",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "jogador_clube": {
+          "name": "jogador_clube",
+          "columns": [
+            "clube_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "jogador_clube_id_clube_id_fk": {
+          "name": "jogador_clube_id_clube_id_fk",
+          "tableFrom": "jogador",
+          "tableTo": "clube",
+          "columnsFrom": [
+            "clube_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "jogador_numeros": {
+          "name": "jogador_numeros",
+          "value": "coalesce(\"jogador\".\"numero\", 1) >= 1 AND coalesce(\"jogador\".\"gols\", 0) >= 0 AND coalesce(\"jogador\".\"participacoes\", 0) >= 0"
+        }
+      }
+    },
+    "jogo": {
+      "name": "jogo",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "fase": {
+          "name": "fase",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "rodada": {
+          "name": "rodada",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "data": {
+          "name": "data",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "inicio_utc": {
+          "name": "inicio_utc",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "mandante_id": {
+          "name": "mandante_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "visitante_id": {
+          "name": "visitante_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "estadio_id": {
+          "name": "estadio_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "situacao": {
+          "name": "situacao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "remarcada": {
+          "name": "remarcada",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
+        "gols_mandante": {
+          "name": "gols_mandante",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "gols_visitante": {
+          "name": "gols_visitante",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "amarelos_mandante": {
+          "name": "amarelos_mandante",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "vermelhos_mandante": {
+          "name": "vermelhos_mandante",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "amarelos_visitante": {
+          "name": "amarelos_visitante",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "vermelhos_visitante": {
+          "name": "vermelhos_visitante",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "jogo_rodada": {
+          "name": "jogo_rodada",
+          "columns": [
+            "fase",
+            "rodada"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "jogo_mandante_id_clube_id_fk": {
+          "name": "jogo_mandante_id_clube_id_fk",
+          "tableFrom": "jogo",
+          "tableTo": "clube",
+          "columnsFrom": [
+            "mandante_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "jogo_visitante_id_clube_id_fk": {
+          "name": "jogo_visitante_id_clube_id_fk",
+          "tableFrom": "jogo",
+          "tableTo": "clube",
+          "columnsFrom": [
+            "visitante_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "jogo_estadio_id_estadio_id_fk": {
+          "name": "jogo_estadio_id_estadio_id_fk",
+          "tableFrom": "jogo",
+          "tableTo": "estadio",
+          "columnsFrom": [
+            "estadio_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "jogo_clubes": {
+          "name": "jogo_clubes",
+          "value": "\"jogo\".\"mandante_id\" <> \"jogo\".\"visitante_id\""
+        },
+        "jogo_rodada_valida": {
+          "name": "jogo_rodada_valida",
+          "value": "\"jogo\".\"rodada\" >= 1"
+        },
+        "jogo_placar": {
+          "name": "jogo_placar",
+          "value": "(\"jogo\".\"situacao\" IN ('encerrada', 'em_andamento') AND \"jogo\".\"gols_mandante\" IS NOT NULL AND \"jogo\".\"gols_visitante\" IS NOT NULL AND \"jogo\".\"gols_mandante\" >= 0 AND \"jogo\".\"gols_visitante\" >= 0)\n        OR (\"jogo\".\"situacao\" IN ('agendada', 'adiada') AND \"jogo\".\"gols_mandante\" IS NULL AND \"jogo\".\"gols_visitante\" IS NULL)"
+        },
+        "jogo_cartoes": {
+          "name": "jogo_cartoes",
+          "value": "(\"jogo\".\"amarelos_mandante\" IS NULL AND \"jogo\".\"vermelhos_mandante\" IS NULL AND \"jogo\".\"amarelos_visitante\" IS NULL AND \"jogo\".\"vermelhos_visitante\" IS NULL)\n        OR (\"jogo\".\"amarelos_mandante\" IS NOT NULL AND \"jogo\".\"vermelhos_mandante\" IS NOT NULL AND \"jogo\".\"amarelos_visitante\" IS NOT NULL AND \"jogo\".\"vermelhos_visitante\" IS NOT NULL\n          AND min(\"jogo\".\"amarelos_mandante\", \"jogo\".\"vermelhos_mandante\", \"jogo\".\"amarelos_visitante\", \"jogo\".\"vermelhos_visitante\") >= 0)"
+        },
+        "jogo_inicio": {
+          "name": "jogo_inicio",
+          "value": "\"jogo\".\"inicio_utc\" IS NULL OR \"jogo\".\"data\" IS NOT NULL"
+        }
+      }
+    },
+    "ranking_fpf": {
+      "name": "ranking_fpf",
+      "columns": {
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "clube_id": {
+          "name": "clube_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "posicao_sp": {
+          "name": "posicao_sp",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "posicao_br": {
+          "name": "posicao_br",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "pontos": {
+          "name": "pontos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "variacao": {
+          "name": "variacao",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "ranking_fpf_clube_id_unique": {
+          "name": "ranking_fpf_clube_id_unique",
+          "columns": [
+            "clube_id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "ranking_fpf_clube_id_clube_id_fk": {
+          "name": "ranking_fpf_clube_id_clube_id_fk",
+          "tableFrom": "ranking_fpf",
+          "tableTo": "clube",
+          "columnsFrom": [
+            "clube_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "regulamento": {
+      "name": "regulamento",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "versao": {
+          "name": "versao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "fase_classificacao": {
+          "name": "fase_classificacao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "fases": {
+          "name": "fases",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "pontos": {
+          "name": "pontos",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "criterios_desempate": {
+          "name": "criterios_desempate",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "zonas": {
+          "name": "zonas",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "mata_mata": {
+          "name": "mata_mata",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'[]'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "simulacao": {
+      "name": "simulacao",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "visitante_id": {
+          "name": "visitante_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "rodada": {
+          "name": "rodada",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "criada_em": {
+          "name": "criada_em",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "atualizada_em": {
+          "name": "atualizada_em",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "simulacao_visitante": {
+          "name": "simulacao_visitante",
+          "columns": [
+            "visitante_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "simulacao_visitante_informado": {
+          "name": "simulacao_visitante_informado",
+          "value": "\"simulacao\".\"visitante_id\" <> ''"
+        }
+      }
+    },
+    "simulacao_classificacao": {
+      "name": "simulacao_classificacao",
+      "columns": {
+        "simulacao_id": {
+          "name": "simulacao_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "clube_id": {
+          "name": "clube_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "posicao": {
+          "name": "posicao",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "posicao_fim": {
+          "name": "posicao_fim",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "pontos": {
+          "name": "pontos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "jogos": {
+          "name": "jogos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "vitorias": {
+          "name": "vitorias",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "empates": {
+          "name": "empates",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "derrotas": {
+          "name": "derrotas",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "gols_pro": {
+          "name": "gols_pro",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "gols_contra": {
+          "name": "gols_contra",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "saldo_gols": {
+          "name": "saldo_gols",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "simulacao_classificacao_simulacao_id_simulacao_id_fk": {
+          "name": "simulacao_classificacao_simulacao_id_simulacao_id_fk",
+          "tableFrom": "simulacao_classificacao",
+          "tableTo": "simulacao",
+          "columnsFrom": [
+            "simulacao_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "simulacao_classificacao_clube_id_clube_id_fk": {
+          "name": "simulacao_classificacao_clube_id_clube_id_fk",
+          "tableFrom": "simulacao_classificacao",
+          "tableTo": "clube",
+          "columnsFrom": [
+            "clube_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "simulacao_classificacao_simulacao_id_clube_id_pk": {
+          "columns": [
+            "simulacao_id",
+            "clube_id"
+          ],
+          "name": "simulacao_classificacao_simulacao_id_clube_id_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "simulacao_classificacao_faixa": {
+          "name": "simulacao_classificacao_faixa",
+          "value": "\"simulacao_classificacao\".\"posicao\" >= 1 AND \"simulacao_classificacao\".\"posicao_fim\" >= \"simulacao_classificacao\".\"posicao\""
+        }
+      }
+    },
+    "simulacao_jogo": {
+      "name": "simulacao_jogo",
+      "columns": {
+        "simulacao_id": {
+          "name": "simulacao_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "jogo_id": {
+          "name": "jogo_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "gols_mandante": {
+          "name": "gols_mandante",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "gols_visitante": {
+          "name": "gols_visitante",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "simulacao_jogo_simulacao_id_simulacao_id_fk": {
+          "name": "simulacao_jogo_simulacao_id_simulacao_id_fk",
+          "tableFrom": "simulacao_jogo",
+          "tableTo": "simulacao",
+          "columnsFrom": [
+            "simulacao_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "simulacao_jogo_jogo_id_jogo_id_fk": {
+          "name": "simulacao_jogo_jogo_id_jogo_id_fk",
+          "tableFrom": "simulacao_jogo",
+          "tableTo": "jogo",
+          "columnsFrom": [
+            "jogo_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "simulacao_jogo_simulacao_id_jogo_id_pk": {
+          "columns": [
+            "simulacao_id",
+            "jogo_id"
+          ],
+          "name": "simulacao_jogo_simulacao_id_jogo_id_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "simulacao_jogo_gols": {
+          "name": "simulacao_jogo_gols",
+          "value": "\"simulacao_jogo\".\"gols_mandante\" >= 0 AND \"simulacao_jogo\".\"gols_visitante\" >= 0"
+        }
+      }
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}

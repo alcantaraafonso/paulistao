@@ -141,13 +141,15 @@ test('falha ao montar a classificação responde 500 sem detalhes', async () => 
 test('jogos com banco vazio', async () => {
   const r = await app.inject('/api/jogos');
   expect(r.statusCode).toBe(200);
-  expect(jogosSchema.strict().parse(r.json())).toEqual({ fases: [], jogos: [], proximos: [], jogosSemResultado: 0, fonte: null });
+  expect(jogosSchema.strict().parse(r.json())).toEqual({ fases: [], jogos: [], proximos: [], jogosSemResultado: 0, fonte: null, mataMata: { fases: [], fonte: null } });
 });
 
 test('jogos com os dados oficiais, antes da estreia', async () => {
   carregarDados(banco, validarConjuntos(lerSeed()));
   const r = await app.inject('/api/jogos');
-  const { fases, jogos, proximos, jogosSemResultado, fonte } = jogosSchema.strict().parse(r.json());
+  const { fases, jogos, proximos, jogosSemResultado, fonte, mataMata } = jogosSchema.strict().parse(r.json());
+  expect(mataMata.fases.map((f) => [f.fase, f.confrontos.length, f.jogosPorConfronto])).toEqual([['Quartas de Final', 4, 1], ['Semifinal', 2, 1], ['Fase Final', 1, null]]);
+  expect(mataMata.fonte?.origem).toMatch(/^Regulamento Específico/);
   expect(fases).toEqual(['Primeira Fase']);
   expect(jogos).toHaveLength(64);
   expect(jogos[0]).toMatchObject({ data: '2027-01-09', mandante: { nome: 'Corinthians' }, visitante: { nome: 'Novorizontino' }, estadio: 'Neo Química Arena' });

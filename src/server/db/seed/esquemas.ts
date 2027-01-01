@@ -9,6 +9,13 @@ const contagem = z.number().int().nonnegative();
 const envelope = <T extends z.ZodType>(dados: T) =>
   z.strictObject({ origem: texto.nullable(), coletadoEm: dia.nullable(), dataReferencia: dia.nullable(), dados });
 
+const faseMataMata = z.strictObject({
+  fase: texto,
+  jogosPorConfronto: positivo.nullable(),
+  confrontos: z.array(z.strictObject({ nome: texto.nullable(), participantes: z.tuple([texto, texto]) })).min(1),
+  regras: z.array(texto).min(1),
+});
+
 const regulamento = z.strictObject({
   id: texto,
   versao: texto,
@@ -17,6 +24,7 @@ const regulamento = z.strictObject({
   pontos: z.strictObject({ vitoria: positivo, empate: contagem, derrota: contagem }),
   criteriosDesempate: z.array(z.enum(CRITERIOS)).min(1),
   zonas: z.array(z.strictObject({ nome: texto, tipo: z.enum(['classificacao', 'rebaixamento', 'outra']), de: positivo, ate: positivo })),
+  mataMata: z.array(faseMataMata),
 });
 
 const clube = z.strictObject({

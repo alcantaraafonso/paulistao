@@ -12,7 +12,7 @@ export interface InicioService {
 }
 
 interface Dependencias {
-  jogos: JogosRepository;
+  jogos: Pick<JogosRepository, 'listar' | 'listarFases' | 'contarClubes'>;
   ranking: Pick<RankingRepository, 'buscarPontuacao'>;
   procedencia: ProcedenciaRepository;
   clubesDestaque: readonly string[];

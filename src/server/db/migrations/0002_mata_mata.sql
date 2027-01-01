@@ -1,0 +1,1 @@
+ALTER TABLE `regulamento` ADD `mata_mata` text DEFAULT '[]' NOT NULL;

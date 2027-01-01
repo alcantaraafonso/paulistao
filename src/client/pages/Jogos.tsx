@@ -4,11 +4,14 @@ import { AvisoDesatualizado } from '../components/AvisoDesatualizado.tsx';
 import { EstadoConsulta } from '../components/EstadoConsulta.tsx';
 import { FiltrosJogos } from '../components/FiltrosJogos.tsx';
 import { ListaJogos } from '../components/ListaJogos.tsx';
+import { MataMata } from '../components/MataMata.tsx';
 import { Origem } from '../components/Origem.tsx';
 import { useConsulta } from '../consulta.ts';
 import { agruparPorDia, escreverFiltros, filtrar, grupoDosProximos, lerFiltros, listarOpcoes, type GrupoDeJogos } from '../filtros-jogos.ts';
 import { formatarDiaDaSemana } from '../formatacao.ts';
 import { buscarJogos } from '../services/jogos.ts';
+
+const ID_MATA_MATA = 'mata-mata';
 
 export function Jogos() {
   const { consulta, tentarNovamente } = useConsulta(buscarJogos);
@@ -21,7 +24,7 @@ export function Jogos() {
   );
 }
 
-function Conteudo({ dados: { fases, jogos, proximos, jogosSemResultado, fonte } }: { dados: DadosJogos }) {
+function Conteudo({ dados: { fases, jogos, proximos, jogosSemResultado, fonte, mataMata } }: { dados: DadosJogos }) {
   const [parametros, setParametros] = useSearchParams();
   if (!jogos.length) return <p className="alert alert-warning">A tabela de jogos ainda não foi carregada.</p>;
 
@@ -45,8 +48,13 @@ function Conteudo({ dados: { fases, jogos, proximos, jogosSemResultado, fonte } 
           {encontrados.length === 1 ? '1 jogo' : `${encontrados.length} jogos`}
         </p>
         {destino && (
-          <button type="button" className="btn btn-primary" onClick={() => irPara(destino)}>
+          <button type="button" className="btn btn-primary" onClick={() => irPara(idDoGrupo(destino))}>
             Ir para os próximos jogos
+          </button>
+        )}
+        {mataMata.fases.length > 0 && (
+          <button type="button" className="btn btn-outline-dark" onClick={() => irPara(ID_MATA_MATA)}>
+            Ver mata-mata
           </button>
         )}
       </div>
@@ -59,6 +67,7 @@ function Conteudo({ dados: { fases, jogos, proximos, jogosSemResultado, fonte } 
           <ListaJogos jogos={grupo.jogos} mostrarFase />
         </section>
       ))}
+      {mataMata.fases.length > 0 && <MataMata id={ID_MATA_MATA} mataMata={mataMata} />}
       {semEstadio > 0 && (
         <p className="small text-body-secondary mb-1">
           {semEstadio} dos {jogos.length} jogos {semEstadio === 1 ? 'está' : 'estão'} sem estádio informado na fonte.
@@ -71,8 +80,9 @@ function Conteudo({ dados: { fases, jogos, proximos, jogosSemResultado, fonte } 
 
 const idDoGrupo = ({ dia }: GrupoDeJogos) => `dia-${dia ?? 'a-definir'}`;
 
-function irPara(grupo: GrupoDeJogos) {
-  const titulo = document.getElementById(idDoGrupo(grupo));
+/** Leva a um título da página e move o foco para ele. */
+function irPara(id: string) {
+  const titulo = document.getElementById(id);
   titulo?.focus({ preventScroll: true });
   titulo?.scrollIntoView();
 }

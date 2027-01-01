@@ -1,6 +1,7 @@
 import { count, eq } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/sqlite-core';
 import type { Jogo } from '../../shared/types/comum.ts';
+import type { FaseMataMata } from '../../shared/types/jogos.ts';
 import type { Banco } from '../db/conexao.ts';
 import { clube, estadio, jogo, regulamento } from '../db/schema.ts';
 
@@ -11,6 +12,8 @@ export interface JogosRepository {
   contarClubes(): number;
   /** Fases do campeonato, na ordem do regulamento. */
   listarFases(): string[];
+  /** Confrontos e regras do mata-mata, na ordem do regulamento. */
+  listarMataMata(): FaseMataMata[];
 }
 
 const mandante = alias(clube, 'mandante');
@@ -42,5 +45,6 @@ export function criarJogosRepository(banco: Banco): JogosRepository {
         .all(),
     contarClubes: () => banco.select({ n: count() }).from(clube).get()?.n ?? 0,
     listarFases: () => banco.select({ fases: regulamento.fases }).from(regulamento).get()?.fases ?? [],
+    listarMataMata: () => banco.select({ mataMata: regulamento.mataMata }).from(regulamento).get()?.mataMata ?? [],
   };
 }

@@ -55,7 +55,8 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid #257de0; outline-offset
 .vazio { border-left: 4px solid var(--bs-border-color); padding: .5rem 1rem; color: var(--bs-secondary-color); }
 .chamada { border-top: 5px solid var(--vermelho); }
 
-.dia { font-size: 1.3rem; scroll-margin-top: .5rem; }
+.dia { font-size: 1.3rem; }
+.dia, .ancora { scroll-margin-top: .5rem; }
 .dia::first-letter { text-transform: uppercase; }
 
 .confronto { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .75rem; }

@@ -2,6 +2,7 @@ import { sql } from 'drizzle-orm';
 import { check, index, integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import type { CriterioDesempate } from '../../shared/classificacao/criterios.ts';
 import type { Pontos, Zona } from '../../shared/types/classificacao.ts';
+import type { FaseMataMata } from '../../shared/types/jogos.ts';
 
 /** Procedência de cada conjunto de dados carregado. */
 export const conjuntoDados = sqliteTable('conjunto_dados', {
@@ -19,6 +20,7 @@ export const regulamento = sqliteTable('regulamento', {
   pontos: text({ mode: 'json' }).$type<Pontos>().notNull(),
   criteriosDesempate: text('criterios_desempate', { mode: 'json' }).$type<CriterioDesempate[]>().notNull(),
   zonas: text({ mode: 'json' }).$type<Zona[]>().notNull(),
+  mataMata: text('mata_mata', { mode: 'json' }).$type<FaseMataMata[]>().notNull().default([]),
 });
 
 export const clube = sqliteTable('clube', {

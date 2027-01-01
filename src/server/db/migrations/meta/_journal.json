@@ -15,6 +15,13 @@
       "when": 1798761316484,
       "tag": "0001_comissao",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798762044877,
+      "tag": "0002_mata_mata",
+      "breakpoints": true
     }
   ]
 }

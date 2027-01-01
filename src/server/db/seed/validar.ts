@@ -17,7 +17,7 @@ export function validarConjuntos(brutos: Record<keyof Conjuntos, unknown>): Conj
 
   const clubes = new Set(validos.clubes.dados.map((c) => c.id));
   const estadios = new Set(validos.estadios.dados.map((e) => e.id));
-  const { fases, faseClassificacao } = validos.regulamento.dados;
+  const { fases, faseClassificacao, mataMata } = validos.regulamento.dados;
 
   const unicos = (conjunto: keyof Conjuntos, chaves: string[]) => {
     const repetida = chaves.find((c, i) => chaves.indexOf(c) !== i);
@@ -28,6 +28,9 @@ export function validarConjuntos(brutos: Record<keyof Conjuntos, unknown>): Conj
   };
 
   if (!fases.includes(faseClassificacao)) recusar('regulamento', 'a fase de classificação não consta nas fases');
+  const esperadas = fases.filter((f) => f !== faseClassificacao).join(', ');
+  const informadas = mataMata.map((m) => m.fase).join(', ');
+  if (informadas !== esperadas) recusar('regulamento', `o mata-mata traz as fases "${informadas}", e não "${esperadas}"`);
   unicos('regulamento', validos.regulamento.dados.criteriosDesempate);
   unicos('clubes', validos.clubes.dados.map((c) => c.id));
   unicos('estadios', validos.estadios.dados.map((e) => e.id));

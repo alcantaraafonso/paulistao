@@ -78,6 +78,20 @@ describe('validação', () => {
     expect(() => validarConjuntos({ ...dados, regulamento: reg })).toThrow(/regulamento\.json/);
   });
 
+  test('o mata-mata traz as fases posteriores à primeira, em ordem, com confrontos completos', () => {
+    const [quartas, semifinal, final] = dados.regulamento.dados.mataMata;
+    const com = (mataMata: unknown) => () => validarConjuntos({ ...dados, regulamento: { ...dados.regulamento, dados: { ...dados.regulamento.dados, mataMata } } });
+    expect(com([quartas, semifinal, final])).not.toThrow();
+    const primeira = { ...quartas, fase: 'Primeira Fase' };
+    for (const fases of [[], [quartas, semifinal], [quartas, quartas, semifinal, final], [semifinal, quartas, final], [primeira, semifinal, final]]) {
+      expect(com(fases)).toThrow(/regulamento\.json: o mata-mata traz as fases/);
+    }
+    expect(com([{ ...quartas, fase: 'Oitavas' }, semifinal, final])).toThrow(/Oitavas/);
+    for (const ruim of [{ confrontos: [] }, { confrontos: [{ nome: 'Grupo A', participantes: ['1º colocado'] }] }, { jogosPorConfronto: 0 }]) {
+      expect(com([{ ...quartas, ...ruim }, semifinal, final])).toThrow(/regulamento\.json/);
+    }
+  });
+
   test('a classificação publicada traz todos os clubes, em rodada e posições existentes', () => {
     const publicar = (rodada: number, mudar = (l: object[]) => l) => {
       const linhas = dados.clubes.dados.map((c, i) => ({
@@ -111,6 +125,7 @@ describe('carga', () => {
       pontos: { vitoria: 3, empate: 1, derrota: 0 },
       criteriosDesempate: ['vitorias', 'saldoGols', 'golsPro', 'menosVermelhos', 'menosAmarelos', 'sorteio'],
       zonas: [{ tipo: 'classificacao', de: 1, ate: 8 }, { tipo: 'rebaixamento', de: 15, ate: 16 }],
+      mataMata: [{ fase: 'Quartas de Final', jogosPorConfronto: 1 }, { fase: 'Semifinal', jogosPorConfronto: 1 }, { fase: 'Fase Final', jogosPorConfronto: null }],
     });
   });
 
