@@ -143,6 +143,30 @@ export const rankingFpf = sqliteTable('ranking_fpf', {
   variacao: integer(),
 });
 
+/** Conta do visitante. Não há senha: a entrada é pelo Google ou por um código enviado ao e-mail. */
+export const usuario = sqliteTable('usuario', {
+  id: text().primaryKey(),
+  /** Em minúsculas e sem espaços nas pontas. */
+  email: text().notNull().unique(),
+  /** Identificador permanente da conta Google; nulo para quem só usou o código. */
+  googleId: text('google_id').unique(),
+  criadoEm: text('criado_em').notNull(),
+});
+
+export const sessao = sqliteTable(
+  'sessao',
+  {
+    /** SHA-256 do valor guardado no cookie. */
+    tokenHash: text('token_hash').primaryKey(),
+    usuarioId: text('usuario_id').notNull().references(() => usuario.id, { onDelete: 'cascade' }),
+    criadaEm: text('criada_em').notNull(),
+    expiraEm: text('expira_em').notNull(),
+    /** O e-mail atual da conta Google pertence a outra conta do portal. */
+    emailGoogleEmUso: integer('email_google_em_uso', { mode: 'boolean' }).notNull().default(false),
+  },
+  (t) => [index('sessao_usuario').on(t.usuarioId)],
+);
+
 export const simulacao = sqliteTable(
   'simulacao',
   {

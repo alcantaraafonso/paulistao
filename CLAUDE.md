@@ -11,6 +11,7 @@ Portal informativo do Campeonato Paulista 2027 (Paulistão): consulta de jogos, 
 | Runtime | Node.js LTS (24 ou superior) |
 | Linguagem | TypeScript em modo `strict`, no cliente e no servidor |
 | Backend | Fastify, `@fastify/static`, `@fastify/cookie` |
+| Envio de e-mail | `nodemailer`, por SMTP, só para o código de entrada |
 | Banco | SQLite com `better-sqlite3` e Drizzle ORM (migrations com `drizzle-kit`) |
 | Frontend | React, Vite e React Router |
 | UI | Bootstrap 5 |
@@ -70,6 +71,7 @@ app.setNotFoundHandler((req, reply) => {
 - **routes**: HTTP e validação da entrada com Zod. Sem regra de negócio.
 - **services**: regras de negócio. Não conhecem Fastify nem Drizzle.
 - **repositories**: único lugar que acessa o banco.
+- **integracoes**: único lugar que acessa serviços externos (Google e SMTP), usados só na entrada. Os serviços recebem interfaces, e os testes, implementações falsas.
 
 Injeção de dependência manual, por parâmetro de construtor ou de função, montada em `app.ts`. Não usar framework de DI.
 
@@ -84,6 +86,7 @@ Todo o código-fonte do portal fica em `src/`. Na raiz ficam apenas arquivos de 
 ├── CLAUDE.md
 ├── README.md
 ├── package.json
+├── .env.example           # variáveis de ambiente, sem valores
 ├── tsconfig.json
 ├── vite.config.ts
 ├── vitest.config.ts
@@ -109,6 +112,7 @@ Todo o código-fonte do portal fica em `src/`. Na raiz ficam apenas arquivos de 
     │   ├── textos.ts      # textos usados por mais de uma página
     │   ├── titulo.ts      # título da aba definido pela página
     │   ├── consulta.ts    # consulta à API, com carregamento e erro
+    │   ├── conta.tsx      # conta do visitante, para todas as páginas
     │   ├── estilo.css     # identidade visual, além do Bootstrap
     │   ├── public/        # arquivos estáticos (escudos)
     │   ├── pages/
@@ -119,10 +123,12 @@ Todo o código-fonte do portal fica em `src/`. Na raiz ficam apenas arquivos de 
     │   ├── app.ts         # monta o Fastify e as dependências
     │   ├── dev.ts         # sobe Vite e Fastify juntos
     │   ├── raiz.ts        # localiza a raiz do projeto
+    │   ├── configuracao.ts # variáveis de ambiente
     │   ├── clubes-destaque.ts # clubes em destaque na página inicial
     │   ├── routes/
     │   ├── services/
     │   ├── repositories/
+    │   ├── integracoes/   # serviços externos: Google e SMTP
     │   └── db/
     │       ├── schema.ts
     │       ├── conexao.ts
@@ -131,6 +137,7 @@ Todo o código-fonte do portal fica em `src/`. Na raiz ficam apenas arquivos de 
     │       ├── migrations/
     │       └── seed/      # arquivos JSON e scripts de geração e carga
     └── shared/            # usado pelos dois lados
+        ├── retorno.ts     # página a que o visitante volta depois de entrar
         ├── types/         # tipos e schemas Zod da API
         └── classificacao/ # critérios de desempate e cálculo da classificação
 ```
@@ -161,7 +168,9 @@ Criar e manter estes scripts no `package.json` do portal. O protótipo tem os se
 
 Antes de concluir uma tarefa, executar `npm run typecheck` e `npm test`.
 
-Variáveis de ambiente: `PORT` (padrão `3000`) e `DATABASE_PATH` (padrão `./data/portalpaulistao2027.db`).
+Variáveis de ambiente: `PORT` (padrão `3000`) e `DATABASE_PATH` (padrão `./data/portalpaulistao2027.db`). As do login estão no `README.md`. Uma variável vazia equivale a ausente.
+
+Os segredos ficam no arquivo `.env`, fora do git. O repositório é público: nunca colocar valores reais em `.env.example`, em testes ou na documentação.
 
 ---
 
@@ -226,12 +235,18 @@ Botão global, conforme as seções 6.3 e 6.4 do PRD:
 - Classificação até a rodada escolhida, atualizada na tela a cada placar informado e identificada como simulada
 - Salvar, listar, reabrir e excluir simulações
 
+### Conta (`/entrar`, `/conta` e `/privacidade`)
+
+- Entrada com o Google ou com um código enviado por e-mail, sem senha; só aparecem as formas configuradas
+- Consultar o portal e simular continuam sem login, que só é pedido para salvar simulações
+- Saída e exclusão da conta, e página com os dados guardados
+
 ### Fora do escopo da primeira versão
 
 - Simulação do mata-mata
 - Área administrativa
-- Autenticação, autorização e gestão de usuários
-- Integração com APIs externas
+- Senhas, perfis, permissões e gestão de usuários
+- Integração com APIs externas para os dados do campeonato
 - Atualização automática dos resultados
 
 ---
@@ -244,6 +259,7 @@ Valem para qualquer tarefa. Os detalhes estão nos documentos citados no fim des
 - Pontuação, critérios de desempate e zonas vêm do regulamento importado, nunca de constantes no código.
 - O cálculo da classificação existe em um só lugar: `src/shared/classificacao`.
 - Resultados simulados nunca alteram os dados oficiais.
+- Guardar do visitante só o e-mail, o identificador do Google e as datas da conta e das sessões. Nunca registrar e-mail, código ou segredo no log.
 - Alterar o schema somente por migration.
 
 ---

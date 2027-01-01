@@ -4,3 +4,4 @@ node_modules/
 /prototipo/dados/
 /prototipo/demo/fontes/
 /prototipo/demo/dados/
+.env

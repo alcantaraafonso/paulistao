@@ -68,6 +68,8 @@ A navegação principal será composta por sete áreas:
 6. **Clubes:** informações individuais e desempenho das equipes.
 7. **Ranking FPF:** posição e pontuação dos clubes paulistas no ranking.
 
+Fora do menu, o cabeçalho dará acesso à conta do visitante, quando o login estiver configurado, e o rodapé, à página de privacidade.
+
 ## 5. Descrição de cada página
 
 ### 5.1. Início
@@ -314,6 +316,23 @@ Também deverá apresentar:
 - Posições, pontos ou variações não informados pela fonte deverão ser identificados como não disponíveis, e não como zero.
 - O ranking não deverá interferir na classificação, nos critérios de desempate ou no simulador.
 
+### 5.8. Conta do visitante
+
+A conta permitirá guardar simulações e consultá-las em outros aparelhos. Consultar o portal e simular continuarão sem exigir login.
+
+**Funcionalidades:**
+
+1. Entrar com a conta do Google ou com um código de uso único enviado por e-mail, sem senha.
+2. Criar a conta automaticamente no primeiro acesso.
+3. Sair da conta e excluí-la.
+
+**Regras de negócio:**
+
+- Somente as formas de entrada configuradas deverão ser oferecidas. Sem nenhuma, o portal deverá funcionar sem login.
+- O mesmo e-mail deverá levar à mesma conta pelas duas formas, desde que o Google garanta a posse do endereço.
+- Contas não deverão ser unidas automaticamente.
+- O login deverá ser pedido somente para salvar simulações.
+
 ## 6. Fonte de Dados
 
 A plataforma deverá utilizar fontes públicas, preferencialmente gratuitas e oficiais, para obter as informações necessárias ao acompanhamento do campeonato.
@@ -402,12 +421,18 @@ Nessas situações:
 
 A utilização de APIs pagas não deverá ser uma dependência obrigatória para o funcionamento do MVP.
 
+### 6.6. Privacidade
+
+- O portal deverá guardar do visitante somente o necessário para identificar a conta: o e-mail, o identificador do Google, quando usado, e as datas da conta e das sessões.
+- O visitante deverá poder excluir a própria conta a qualquer momento.
+- Uma página deverá informar quais dados são guardados, para quê, por quanto tempo, com quem são compartilhados e como excluí-los.
+
 ## 7. Fora do Escopo
 
 As seguintes funcionalidades não farão parte do MVP:
 
 - Bolão e apostas entre usuários.
-- Cadastro e autenticação de usuários.
+- Senhas, perfis, permissões e gestão de usuários.
 - Comentários, fóruns e interação social.
 - Notícias e conteúdo editorial.
 - Notificações push.

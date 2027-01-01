@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
 import { areaDe, AREAS } from '../areas.ts';
 import type { DefinirTitulo } from '../titulo.ts';
+import { AcessoConta } from './AcessoConta.tsx';
 
 /** Cabeçalho, menu e rodapé comuns a todas as páginas. */
 export function Moldura() {
@@ -33,9 +34,14 @@ export function Moldura() {
       </a>
       <header className="topo">
         <div className="container">
-          <Link to="/" className="marca">
-            Paulistão <span>2027</span>
-          </Link>
+          <div className="d-flex align-items-center justify-content-between gap-3">
+            <Link to="/" className="marca">
+              Paulistão <span>2027</span>
+            </Link>
+            <div className="acesso">
+              <AcessoConta />
+            </div>
+          </div>
           <nav ref={menu} className="menu" aria-label="Principal">
             {AREAS.map(({ caminho, nome }) => (
               <Link key={caminho} to={caminho} aria-current={caminho === area?.caminho ? 'page' : undefined}>
@@ -49,7 +55,7 @@ export function Moldura() {
         <Outlet context={definirTitulo satisfies DefinirTitulo} />
       </main>
       <footer className="container border-top py-3 small text-body-secondary">
-        Portal informativo. Cada bloco indica a origem e a data dos dados.
+        Portal informativo. Cada bloco indica a origem e a data dos dados. <Link to="/privacidade">Privacidade</Link>
       </footer>
     </>
   );

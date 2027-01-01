@@ -46,3 +46,10 @@ export function formatarInicio(data: string | null, inicioUtc: string | null, fu
   }
   return data ? `${formatarDia(data)}, horário a definir` : 'Data a definir';
 }
+
+/** Tempo de espera em segundos ou, a partir de 1 minuto, em minutos inteiros, arredondados para cima. */
+export function formatarEspera(segundos: number): string {
+  if (segundos < 60) return segundos === 1 ? '1 segundo' : `${segundos} segundos`;
+  const minutos = Math.ceil(segundos / 60);
+  return minutos === 1 ? '1 minuto' : `${minutos} minutos`;
+}

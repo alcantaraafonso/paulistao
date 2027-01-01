@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { descreverNumero, descreverPosicao, descreverVariacao, formatarFaixa, formatarInicio } from './formatacao.ts';
+import { descreverNumero, descreverPosicao, descreverVariacao, formatarFaixa, formatarInicio, formatarEspera } from './formatacao.ts';
 
 const INICIO = '2027-01-09T19:00:00.000Z';
 
@@ -40,4 +40,8 @@ test('variação no ranking', () => {
 test('número informado, inclusive zero, ou ausente', () => {
   expect(descreverNumero(0)).toEqual({ visivel: '0', lido: '0' });
   expect(descreverNumero(null)).toEqual({ visivel: 'n/d', lido: 'não disponível' });
+});
+
+test('espera em segundos ou em minutos arredondados para cima', () => {
+  expect([1, 45, 60, 61, 3300, 3600].map(formatarEspera)).toEqual(['1 segundo', '45 segundos', '1 minuto', '2 minutos', '55 minutos', '60 minutos']);
 });
