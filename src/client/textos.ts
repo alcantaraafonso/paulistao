@@ -15,5 +15,7 @@ export const SITUACOES: Record<Jogo['situacao'], string> = {
   adiada: 'Adiado',
 };
 
+export const LOGIN_INDISPONIVEL = 'O login não está disponível. Você pode consultar o portal e usar o simulador sem entrar.';
+
 /** Ocupa o lugar do aviso de empate pendente enquanto ninguém jogou. */
 export const semResultados = (clubes: number) => `Ainda não há resultados: os ${clubes} clubes estão zerados e empatados, em ordem alfabética.`;

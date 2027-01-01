@@ -1,6 +1,6 @@
 # Portal Paulistão 2027
 
-Portal informativo do Campeonato Paulista 2027. Nesta etapa existem o servidor, o banco com os dados oficiais, a página inicial, com os próximos jogos e os principais clubes do Ranking FPF, a tabela de jogos, com filtros, a classificação da primeira fase, com consulta por rodada, o Ranking FPF completo os clubes, com elenco e comissão técnica, o simulador da primeira fase e a entrada opcional, com o Google ou com um código por e-mail. As demais áreas do menu estão em construção. O escopo e as regras estão em [CLAUDE.md](CLAUDE.md) e em [docs/PRD.md](docs/PRD.md).
+Portal informativo do Campeonato Paulista 2027. Nesta etapa existem o servidor, o banco com os dados oficiais, a página inicial, com os próximos jogos e os principais clubes do Ranking FPF, a tabela de jogos, com filtros, a classificação da primeira fase, com consulta por rodada, o Ranking FPF completo, os clubes, com elenco e comissão técnica, o simulador da primeira fase e a entrada opcional, com o Google ou com um código por e-mail, para salvar simulações. As demais áreas do menu estão em construção. O escopo e as regras estão em [CLAUDE.md](CLAUDE.md) e em [docs/PRD.md](docs/PRD.md).
 
 ## Como executar
 
@@ -40,6 +40,14 @@ npm start
 2. Execute `npm run db:seed:gerar` e `npm run db:seed`.
 
 A carga pode ser repetida: ela não duplica registros nem apaga simulações. Se um arquivo for inválido, nada é gravado.
+
+Se um jogo usado em simulações salvas sair dos arquivos, a carga termina com erro e cita o jogo. Confira primeiro se a falta dele não é um engano. Se a retirada estiver certa, execute:
+
+```sh
+npm run db:seed -- --retirar-simulados
+```
+
+Só os placares desses jogos saem das simulações, e o comando informa quantos foram. As pessoas que os salvaram não são avisadas.
 
 ## Variáveis de ambiente
 

@@ -8,18 +8,17 @@ Como o portal armazena, carrega e formata os dados. As tabelas estão definidas 
 
 O SQLite armazena os dados oficiais do Paulistão e também:
 
-- Simulações realizadas
-- Resultados simulados dos jogos
-- Classificações geradas a partir das simulações
 - Contas dos visitantes e suas sessões
+- Simulações salvas por cada conta, com os placares simulados
 
 Regras:
 
 - As simulações permanecem disponíveis após reiniciar a aplicação.
 - Resultados simulados nunca alteram os dados oficiais: ficam em tabelas próprias.
-- O cliente envia somente os placares. O servidor recalcula a classificação e grava tudo em uma única transação.
-- Cada visitante verá somente as próprias simulações. A tabela `simulacao` ainda prevê um identificador anônimo do navegador: a mudança que criar o salvamento vai trocá-lo pela conta.
-- Ao excluir uma conta, o banco exclui também as suas sessões.
+- O cliente envia somente o nome, a rodada escolhida e os placares completos. O servidor grava tudo em uma única transação.
+- A classificação simulada não é gravada: ela é recalculada a partir dos placares e dos resultados oficiais mais recentes.
+- Cada conta vê somente as próprias simulações.
+- Ao excluir uma conta, o banco exclui também as suas sessões e simulações.
 - Ativar `foreign_keys` e `journal_mode = WAL` ao abrir a conexão.
 - Alterar o schema somente por migration.
 
@@ -27,10 +26,19 @@ Regras:
 
 ## Contas
 
-- `usuario`: identificador interno (UUID), e-mail em minúsculas, identificador do Google, quando usado, e data de criação. Nenhum outro dado do visitante é guardado.
+- `usuario`: identificador interno (UUID), e-mail em minúsculas, identificador do Google, quando usado, e data de criação.
 - `sessao`: SHA-256 do valor do cookie, conta, início, vencimento e o aviso de que o e-mail atual do Google pertence a outra conta. Vale por 30 dias. As vencidas são apagadas ao iniciar o portal e a cada minuto.
 - Os códigos de entrada, os e-mails não confirmados e os limites de envio ficam só na memória do servidor, por pouco mais de 1 hora, no máximo. Reiniciar o portal invalida os códigos pendentes.
 - A carga dos dados oficiais não altera contas nem sessões.
+- Além das simulações, nenhum outro dado do visitante é guardado.
+
+---
+
+## Simulações
+
+- `simulacao`: identificador interno (UUID), conta, nome de 1 a 60 caracteres, rodada escolhida e datas de criação e da última alteração. Cada conta pode ter até 50.
+- `simulacao_jogo`: placar de um jogo da primeira fase na simulação, com gols de 0 a 99. O placar de um jogo que já terminou continua guardado, mas o resultado oficial prevalece na conta.
+- Os placares não salvos ficam só na aba do navegador, em `sessionStorage`, e não chegam ao servidor.
 
 ---
 
@@ -39,6 +47,7 @@ Regras:
 Carregados por seed a partir de arquivos JSON em `src/server/db/seed/`: regulamento, clubes, estádios, jogadores, comissão técnica, jogos, classificação publicada pela FPF e Ranking FPF. Os cartões de cada jogo, quando houver, entram junto com o jogo.
 
 - O seed pode ser executado várias vezes sem duplicar dados nem apagar simulações.
+- Um jogo usado em simulações não sai do banco: se ele faltar nos arquivos, a carga termina com erro e não altera nada. A opção `--retirar-simulados` retira das simulações só os placares desses jogos e informa quantos saíram.
 - **Não inventar dados.** Se faltar elenco, placar ou pontuação, deixar o campo nulo e avisar.
 - Registrar nos arquivos a fonte e a data de referência de cada conjunto de dados.
 - Guardar datas em UTC (ISO 8601) e exibir no fuso do navegador. Se só o dia do jogo for conhecido, deixar o horário nulo.

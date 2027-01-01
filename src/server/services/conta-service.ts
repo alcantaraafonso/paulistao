@@ -15,6 +15,8 @@ export type EntradaGoogle = { tipo: 'entrou'; token: string } | { tipo: 'sem-gar
 
 export interface ContaService {
   consultar(token: string | undefined): Conta['usuario'];
+  /** Identificador interno da conta da sessão; nulo se ela não vale. */
+  identificar(token: string | undefined): string | null;
   /** Inicia uma sessão na conta do e-mail, criando-a se preciso. O endereço já deve estar confirmado. */
   entrarPorEmail(email: string, tokenAnterior?: string): string;
   entrarPorGoogle(identidade: Identidade, tokenAnterior?: string): EntradaGoogle;
@@ -69,6 +71,8 @@ export function criarContaService({ contas, agora }: Dependencias): ContaService
       const sessao = buscarSessao(token);
       return sessao ? { email: sessao.usuario.email, emailGoogleEmUso: sessao.emailGoogleEmUso } : null;
     },
+
+    identificar: (token) => buscarSessao(token)?.usuarioId ?? null,
 
     entrarPorEmail: (email, tokenAnterior) =>
       contas.emTransacao(() => iniciarSessao(contas.buscarPorEmail(email)?.id ?? criarUsuario(email, null), tokenAnterior)),

@@ -5,6 +5,7 @@ import { BotaoGoogle } from '../components/BotaoGoogle.tsx';
 import { EntradaPorEmail } from '../components/EntradaPorEmail.tsx';
 import { EstadoConsulta } from '../components/EstadoConsulta.tsx';
 import { useConta } from '../conta.tsx';
+import { LOGIN_INDISPONIVEL } from '../textos.ts';
 import { useTitulo } from '../titulo.ts';
 
 export function Entrar() {
@@ -25,7 +26,7 @@ function Conteudo({ conta: { usuario, formas, codigoPendente } }: { conta: Conta
   const erro = parametros.get('erro');
   // É também por aqui que termina a entrada com o código.
   if (usuario) return <Navigate to={voltar} replace />;
-  if (!formas.google && !formas.email) return <p className="alert alert-warning">O login não está disponível. Você pode consultar o portal e usar o simulador sem entrar.</p>;
+  if (!formas.google && !formas.email) return <p className="alert alert-warning">{LOGIN_INDISPONIVEL}</p>;
   return (
     <div className="entrada">
       <p>A entrada é opcional: consultar o portal e simular não exigem conta.</p>
@@ -34,7 +35,7 @@ function Conteudo({ conta: { usuario, formas, codigoPendente } }: { conta: Conta
       {formas.google && formas.email && <p className="ou">ou com um código por e-mail</p>}
       {formas.email && <EntradaPorEmail pendente={codigoPendente} />}
       <p className="small text-body-secondary mt-4 mb-0">
-        A conta guarda o seu e-mail{formas.google && ' e, se você usar o Google, o identificador da sua conta Google'}. Ela é criada no primeiro acesso.{' '}
+        A conta guarda o seu e-mail{formas.google && ', o identificador da sua conta Google, se você a usar,'} e as simulações que você salvar. Ela é criada no primeiro acesso.{' '}
         <Link to="/privacidade">Ver a página de privacidade</Link>
       </p>
     </div>

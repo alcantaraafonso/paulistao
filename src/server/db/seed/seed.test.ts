@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { eq, isNotNull } from 'drizzle-orm';
+import type { SQLiteTable } from 'drizzle-orm/sqlite-core';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { migrarBanco, type Banco } from '../conexao.ts';
 import {
-  classificacaoPublicada, clube, comissao, conjuntoDados, estadio, jogador, jogo, rankingFpf, regulamento, simulacao, simulacaoClassificacao, simulacaoJogo,
+  classificacaoPublicada, clube, comissao, conjuntoDados, estadio, jogador, jogo, rankingFpf, regulamento, simulacao, simulacaoJogo, usuario,
 } from '../schema.ts';
 import { lerFontes, lerSeed, PASTA_SEED } from './arquivos.ts';
 import { avisosDeDadosAusentes } from './avisos.ts';
@@ -14,21 +15,23 @@ import { NOMES, type Conjuntos } from './esquemas.ts';
 import { validarConjuntos } from './validar.ts';
 
 const OFICIAIS = [conjuntoDados, regulamento, clube, estadio, jogador, comissao, jogo, classificacaoPublicada, rankingFpf];
-const SIMULADAS = [simulacao, simulacaoJogo, simulacaoClassificacao];
+const SIMULADAS = [usuario, simulacao, simulacaoJogo];
 const JOGO = 'r1-corinthians-novorizontino';
 
 let banco: Banco;
 let dados: Conjuntos;
-const retrato = (tabelas: typeof OFICIAIS | typeof SIMULADAS) => tabelas.map((t) => banco.select().from(t).all());
+const retrato = (tabelas: SQLiteTable[]) => tabelas.map((t) => banco.select().from(t).all());
 const jogoDosArquivos = (id: string) => dados.jogos.dados.find((j) => j.id === id)!;
 
-function gravarSimulacao() {
+const OUTRO_JOGO = 'r1-ferroviaria-portuguesa';
+/** Duas simulações com o placar de `JOGO`; a segunda só tem ele. */
+function gravarSimulacoes() {
   const agora = '2027-01-08T12:00:00.000Z';
-  banco.insert(simulacao).values({ id: 's1', visitanteId: 'v1', rodada: 1, criadaEm: agora, atualizadaEm: agora }).run();
-  banco.insert(simulacaoJogo).values({ simulacaoId: 's1', jogoId: JOGO, golsMandante: 2, golsVisitante: 0 }).run();
-  banco.insert(simulacaoClassificacao)
-    .values({ simulacaoId: 's1', clubeId: 'corinthians', posicao: 1, posicaoFim: 1, pontos: 3, jogos: 1, vitorias: 1, empates: 0, derrotas: 0, golsPro: 2, golsContra: 0, saldoGols: 2 })
-    .run();
+  const comum = { usuarioId: 'u1', rodada: 1, criadaEm: agora, atualizadaEm: agora };
+  banco.insert(usuario).values({ id: 'u1', email: 'a@b.com', criadoEm: agora }).run();
+  banco.insert(simulacao).values([{ ...comum, id: 's1', nome: 'Uma' }, { ...comum, id: 's2', nome: 'Outra' }]).run();
+  const gols = { golsMandante: 2, golsVisitante: 0 };
+  banco.insert(simulacaoJogo).values([{ ...gols, simulacaoId: 's1', jogoId: JOGO }, { ...gols, simulacaoId: 's1', jogoId: OUTRO_JOGO }, { ...gols, simulacaoId: 's2', jogoId: JOGO }]).run();
 }
 
 beforeEach(() => {
@@ -131,7 +134,7 @@ describe('carga', () => {
 
   test('repetir não duplica nada e preserva as simulações', () => {
     carregarDados(banco, dados);
-    gravarSimulacao();
+    gravarSimulacoes();
     const [oficiais, simuladas] = [retrato(OFICIAIS), retrato(SIMULADAS)];
     carregarDados(banco, dados);
     expect(retrato(OFICIAIS)).toEqual(oficiais);
@@ -140,7 +143,7 @@ describe('carga', () => {
 
   test('placar novo atualiza o mesmo jogo, mesmo com simulação, e quem saiu do clube some', () => {
     carregarDados(banco, dados);
-    gravarSimulacao();
+    gravarSimulacoes();
     const simuladas = retrato(SIMULADAS);
     Object.assign(jogoDosArquivos(JOGO), { situacao: 'encerrada', placar: { mandante: 1, visitante: 1 } });
     const retirado = dados.jogadores.dados.shift()!;
@@ -156,13 +159,34 @@ describe('carga', () => {
   test('jogo retirado some, a não ser que esteja em uma simulação', () => {
     carregarDados(banco, dados);
     dados.jogos.dados = dados.jogos.dados.filter((j) => j.id !== JOGO);
-    gravarSimulacao();
-    const antes = retrato(OFICIAIS);
-    expect(() => carregarDados(banco, dados)).toThrow(JOGO);
-    expect(retrato(OFICIAIS)).toEqual(antes);
+    gravarSimulacoes();
+    const antes = [retrato(OFICIAIS), retrato(SIMULADAS)];
+    expect(() => carregarDados(banco, dados)).toThrow(new RegExp(`${JOGO}\\. .*--retirar-simulados`));
+    expect([retrato(OFICIAIS), retrato(SIMULADAS)]).toEqual(antes);
     banco.delete(simulacao).run();
-    carregarDados(banco, dados);
+    expect(carregarDados(banco, dados)).toEqual([]);
     expect(banco.select().from(jogo).all()).toHaveLength(63);
+  });
+
+  test('a opção explícita retira só os placares do jogo que saiu', () => {
+    carregarDados(banco, dados);
+    gravarSimulacoes();
+    const simulacoes = retrato([usuario, simulacao]);
+    dados.jogos.dados = dados.jogos.dados.filter((j) => j.id !== JOGO);
+    expect(carregarDados(banco, dados, { retirarSimulados: true })).toEqual([{ jogoId: JOGO, placares: 2 }]);
+    expect(banco.select().from(jogo).all()).toHaveLength(63);
+    expect(retrato([usuario, simulacao])).toEqual(simulacoes);
+    expect(banco.select().from(simulacaoJogo).all()).toEqual([{ simulacaoId: 's1', jogoId: OUTRO_JOGO, golsMandante: 2, golsVisitante: 0 }]);
+  });
+
+  test('uma carga que falha não retira placares, mesmo com a opção', () => {
+    carregarDados(banco, dados);
+    gravarSimulacoes();
+    const antes = [retrato(OFICIAIS), retrato(SIMULADAS)];
+    dados.jogos.dados = dados.jogos.dados.filter((j) => j.id !== JOGO);
+    dados['ranking-fpf'].dados[0]!.clubeId = 'nao-existe';
+    expect(() => carregarDados(banco, dados, { retirarSimulados: true })).toThrow();
+    expect([retrato(OFICIAIS), retrato(SIMULADAS)]).toEqual(antes);
   });
 
   test('falha no meio da gravação desfaz tudo', () => {

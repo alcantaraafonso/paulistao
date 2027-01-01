@@ -167,18 +167,19 @@ export const sessao = sqliteTable(
   (t) => [index('sessao_usuario').on(t.usuarioId)],
 );
 
+/** Simulação salva por um visitante. A classificação não é gravada: ela é recalculada com os resultados oficiais mais recentes. */
 export const simulacao = sqliteTable(
   'simulacao',
   {
     id: text().primaryKey(),
-    /** Identificador anônimo do navegador. */
-    visitanteId: text('visitante_id').notNull(),
+    usuarioId: text('usuario_id').notNull().references(() => usuario.id, { onDelete: 'cascade' }),
+    nome: text().notNull(),
+    /** Rodada escolhida ao salvar, em que a simulação reabre. */
     rodada: integer().notNull(),
-    nome: text(),
     criadaEm: text('criada_em').notNull(),
     atualizadaEm: text('atualizada_em').notNull(),
   },
-  (t) => [index('simulacao_visitante').on(t.visitanteId), check('simulacao_visitante_informado', sql`${t.visitanteId} <> ''`)],
+  (t) => [index('simulacao_usuario').on(t.usuarioId), check('simulacao_valida', sql`${t.nome} <> '' AND ${t.rodada} >= 1`)],
 );
 
 export const simulacaoJogo = sqliteTable(
@@ -191,22 +192,7 @@ export const simulacaoJogo = sqliteTable(
   },
   (t) => [
     primaryKey({ columns: [t.simulacaoId, t.jogoId] }),
-    check('simulacao_jogo_gols', sql`${t.golsMandante} >= 0 AND ${t.golsVisitante} >= 0`),
-  ],
-);
-
-export const simulacaoClassificacao = sqliteTable(
-  'simulacao_classificacao',
-  {
-    simulacaoId: text('simulacao_id').notNull().references(() => simulacao.id, { onDelete: 'cascade' }),
-    clubeId: text('clube_id').notNull().references(() => clube.id),
-    /** Faixa de posições: início e fim só diferem quando há empate pendente. */
-    posicao: integer().notNull(),
-    posicaoFim: integer('posicao_fim').notNull(),
-    ...estatisticas(),
-  },
-  (t) => [
-    primaryKey({ columns: [t.simulacaoId, t.clubeId] }),
-    check('simulacao_classificacao_faixa', sql`${t.posicao} >= 1 AND ${t.posicaoFim} >= ${t.posicao}`),
+    index('simulacao_jogo_jogo').on(t.jogoId),
+    check('simulacao_jogo_gols', sql`${t.golsMandante} BETWEEN 0 AND 99 AND ${t.golsVisitante} BETWEEN 0 AND 99`),
   ],
 );

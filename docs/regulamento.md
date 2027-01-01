@@ -73,7 +73,7 @@ Pontuação, ordem dos desempates, zonas e confrontos e regras do mata-mata são
 - A classificação de uma rodada anterior usa os resultados oficiais conhecidos até aquela rodada, com as decisões oficiais posteriores.
 - Mostrar sempre a origem e a data de referência.
 
-O cálculo da classificação deve existir **em um só lugar**, `src/shared/classificacao`, como função pura com testes unitários. O cliente a usa para atualizar a tela na hora; o servidor a usa para gravar.
+O cálculo da classificação deve existir **em um só lugar**, `src/shared/classificacao`, como função pura com testes unitários. O cliente a usa para atualizar a simulação na hora; o servidor, para a classificação oficial. A simulada não é gravada.
 
 ### Simulador
 

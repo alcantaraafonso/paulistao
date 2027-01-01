@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { Link } from 'react-router';
 import { classificar } from '../../shared/classificacao/classificar.ts';
@@ -10,27 +10,48 @@ import { ListaJogos } from '../components/ListaJogos.tsx';
 import { Origem } from '../components/Origem.tsx';
 import { PassadorDeRodadas } from '../components/PassadorDeRodadas.tsx';
 import { PlacaresSimulados } from '../components/PlacaresSimulados.tsx';
+import { SalvarSimulacao } from '../components/SalvarSimulacao.tsx';
 import { TabelaClassificacao } from '../components/TabelaClassificacao.tsx';
 import { useConsulta } from '../consulta.ts';
+import { rascunho, useRascunho } from '../rascunho.ts';
 import { irPara } from '../rolagem.ts';
 import { buscarSimulador } from '../services/simulador.ts';
-import { considerada, contarFora, limparRodada, resultadosAte, rodadasSimulaveis, simulaveis, type Placares } from '../simulacao.ts';
+import {
+  considerada, contarFora, contarIncompletos, contarSubstituidos, dosJogos, limparRodada, paraSalvar, resultadosAte, rodadasPreenchidas, rodadasSimulaveis, rodadaVigente, simulaveis,
+} from '../simulacao.ts';
 import { MOTIVOS, semResultados } from '../textos.ts';
 
 const ID_RODADA = 'rodada';
 
 export function Simulador() {
   const { consulta, tentarNovamente } = useConsulta(buscarSimulador);
+  const atualizou = useRef(false);
+  const atualizarJogos = () => {
+    atualizou.current = true;
+    rascunho.esquecerResultado();
+    tentarNovamente();
+  };
+  useEffect(() => {
+    // O botão de atualizar some com a consulta: o foco vai para a rodada.
+    if (!atualizou.current || consulta.fase !== 'pronta') return;
+    atualizou.current = false;
+    irPara(ID_RODADA);
+  }, [consulta]);
   return (
     <>
       <h1>Simulador</h1>
       <EstadoConsulta consulta={consulta} carregando="Carregando o simulador…" erro="Não foi possível carregar o simulador." tentarNovamente={tentarNovamente} />
-      {consulta.fase === 'pronta' && <Conteudo dados={consulta.dados} />}
+      {consulta.fase === 'pronta' && <Conteudo dados={consulta.dados} atualizarJogos={atualizarJogos} />}
     </>
   );
 }
 
-function Conteudo({ dados }: { dados: DadosSimulador }) {
+interface Props {
+  dados: DadosSimulador;
+  atualizarJogos: () => void;
+}
+
+function Conteudo({ dados, atualizarJogos }: Props) {
   const { motivo, regulamento } = dados;
   if (motivo === 'sem-rodada') {
     return (
@@ -40,17 +61,20 @@ function Conteudo({ dados }: { dados: DadosSimulador }) {
     );
   }
   if (motivo) return <p className="alert alert-warning">{MOTIVOS[motivo]}</p>;
-  return regulamento && dados.rodadaAbertura !== null && <Simulacao dados={dados} regulamento={regulamento} abertura={dados.rodadaAbertura} />;
+  return regulamento && dados.rodadaAbertura !== null && <Simulacao dados={dados} regulamento={regulamento} abertura={dados.rodadaAbertura} atualizarJogos={atualizarJogos} />;
 }
 
-function Simulacao({ dados, regulamento, abertura }: { dados: DadosSimulador; regulamento: Regulamento; abertura: number }) {
-  const [placares, setPlacares] = useState<Placares>({});
-  const [escolhida, setEscolhida] = useState(abertura);
+function Simulacao({ dados, regulamento, abertura, atualizarJogos }: Props & { regulamento: Regulamento; abertura: number }) {
+  const { conteudo, guardado } = useRascunho();
   const { rodadaDisputada, totalRodadas, clubes, jogos, fontes } = dados;
 
+  const placares = dosJogos(conteudo.placares, jogos);
   const rodadas = rodadasSimulaveis(jogos, placares);
+  const escolhida = rodadaVigente(conteudo.rodada, rodadas, abertura);
+  const preenchidas = rodadasPreenchidas(jogos, placares);
+  const substituidos = contarSubstituidos(jogos, placares);
   const posicao = rodadas.findIndex((r) => r.rodada === escolhida);
-  const { completos = 0, total = 0, comecada = false } = rodadas[posicao] ?? {};
+  const { completos = 0, total = 0 } = rodadas[posicao] ?? {};
   const seguinte = rodadas[posicao + 1]?.rodada;
   const daRodada = jogos.filter((j) => j.rodada === escolhida);
   const encerrados = daRodada.filter((j) => j.situacao === 'encerrada');
@@ -64,39 +88,58 @@ function Simulacao({ dados, regulamento, abertura }: { dados: DadosSimulador; re
 
   const limparTodas = () => {
     if (!window.confirm('Apagar os placares de todas as rodadas?')) return;
-    setPlacares({});
+    rascunho.mudarPlacares({});
+    irPara(ID_RODADA);
+  };
+  const comecarNova = () => {
+    // O título precisa mostrar a rodada de abertura antes de receber o foco.
+    flushSync(rascunho.novo);
     irPara(ID_RODADA);
   };
   const irParaRodada = (rodada: number) => {
     // O título e os jogos da nova rodada precisam estar na tela antes de o foco se mover.
-    flushSync(() => setEscolhida(rodada));
+    flushSync(() => rascunho.mudarRodada(rodada));
     irPara(ID_RODADA);
   };
   return (
     <>
       <p>
         Informe os placares das rodadas e veja como fica a classificação. A conta soma os resultados oficiais aos seus placares até a rodada escolhida, e
-        nada aqui altera os dados oficiais. Os placares não são salvos: eles se perdem ao sair desta página ou recarregá-la.
+        nada aqui altera os dados oficiais.{guardado && ' Os placares ficam nesta aba do navegador e se perdem quando ela é fechada.'}
       </p>
+      {!guardado && (
+        <p className="alert alert-warning">
+          O navegador não permite guardar os placares nesta aba. Eles se perdem ao recarregar a página ou ao sair do portal para entrar com o Google.
+        </p>
+      )}
+      <SalvarSimulacao
+        dados={{ rodada: escolhida, placares: paraSalvar(placares) }} incompletos={contarIncompletos(jogos, placares)}
+        aoComecarNova={comecarNova} aoAtualizarJogos={atualizarJogos}
+      />
       <Avisos dados={dados} />
+      {substituidos > 0 && (
+        <p className="alert alert-info">
+          {substituidos === 1 ? '1 placar da simulação deu lugar ao resultado oficial do jogo.' : `${substituidos} placares da simulação deram lugar aos resultados oficiais dos jogos.`}
+        </p>
+      )}
       <div className="row g-4 mt-0 mb-4">
         <section className="col-xl-5">
           <h2 id={ID_RODADA} className="ancora" tabIndex={-1}>Rodada {escolhida}</h2>
-          <PassadorDeRodadas rodadas={rodadas} escolhida={escolhida} aoEscolher={setEscolhida} />
+          <PassadorDeRodadas rodadas={rodadas} escolhida={escolhida} aoEscolher={rascunho.mudarRodada} />
           <p role="status">
             Rodada {escolhida} de {totalRodadas}: {completos} de {total} {total === 1 ? 'placar completo' : 'placares completos'}
           </p>
-          <PlacaresSimulados jogos={simulaveis(daRodada)} placares={placares} aoMudar={setPlacares} />
+          <PlacaresSimulados jogos={simulaveis(daRodada)} placares={placares} aoMudar={rascunho.mudarPlacares} />
           <div className="d-flex flex-wrap gap-2 mt-3">
             {seguinte !== undefined && (
               <button type="button" className="btn btn-primary" onClick={() => irParaRodada(seguinte)}>
                 Ir para a rodada {seguinte}
               </button>
             )}
-            <button type="button" className="btn btn-outline-dark" disabled={!comecada} onClick={() => setPlacares(limparRodada(placares, jogos, escolhida))}>
+            <button type="button" className="btn btn-outline-dark" disabled={!preenchidas.has(escolhida)} onClick={() => rascunho.mudarPlacares(limparRodada(placares, jogos, escolhida))}>
               Limpar esta rodada
             </button>
-            {rodadas.filter((r) => r.comecada).length > 1 && (
+            {[...preenchidas].some((r) => r !== escolhida) && (
               <button type="button" className="btn btn-outline-dark" onClick={limparTodas}>
                 Limpar todas as rodadas
               </button>

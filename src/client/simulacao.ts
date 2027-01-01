@@ -1,5 +1,6 @@
 import type { Resultado } from '../shared/types/classificacao.ts';
 import type { Jogo } from '../shared/types/comum.ts';
+import type { PlacarSalvo } from '../shared/types/simulacoes.ts';
 import type { Simulador } from '../shared/types/simulador.ts';
 
 /** Texto dos dois campos de um jogo; vazio enquanto não preenchido. */
@@ -17,7 +18,7 @@ export const placarDe = (placares: Placares, jogoId: string): Placar => placares
 export const aceitaGols = (texto: string) => /^\d{0,2}$/.test(texto);
 
 const completo = ({ mandante, visitante }: Placar) => mandante !== '' && visitante !== '';
-const comecado = ({ mandante, visitante }: Placar) => mandante !== '' || visitante !== '';
+export const comecado = ({ mandante, visitante }: Placar) => mandante !== '' || visitante !== '';
 export const incompleto = (placar: Placar) => comecado(placar) && !completo(placar);
 
 /** Só os placares com os dois campos preenchidos viram resultado. O simulador não recebe cartões. */
@@ -36,8 +37,6 @@ export interface RodadaSimulavel {
   rodada: number;
   completos: number;
   total: number;
-  /** Há algum campo preenchido, mesmo que o placar esteja incompleto. */
-  comecada: boolean;
 }
 
 /** As rodadas com ao menos um jogo sem resultado, em ordem, com o preenchimento de cada uma. */
@@ -45,8 +44,7 @@ export function rodadasSimulaveis(jogos: readonly Jogo[], placares: Placares): R
   return [...Map.groupBy(simulaveis(jogos), (j) => j.rodada)]
     .sort(([a], [b]) => a - b)
     .map(([rodada, daRodada]) => {
-      const digitados = daRodada.map((j) => placarDe(placares, j.id));
-      return { rodada, completos: digitados.filter(completo).length, total: daRodada.length, comecada: digitados.some(comecado) };
+      return { rodada, completos: daRodada.filter((j) => completo(placarDe(placares, j.id))).length, total: daRodada.length };
     });
 }
 
@@ -73,3 +71,31 @@ export function limparRodada(placares: Placares, jogos: readonly Jogo[], rodada:
   const daRodada = new Set(jogos.filter((j) => j.rodada === rodada).map((j) => j.id));
   return Object.fromEntries(Object.entries(placares).filter(([id]) => !daRodada.has(id)));
 }
+
+/** Rodadas com algum campo preenchido, inclusive de jogos já encerrados, cujos placares também podem ser apagados. */
+export const rodadasPreenchidas = (jogos: readonly Jogo[], placares: Placares) =>
+  new Set(jogos.filter((j) => comecado(placarDe(placares, j.id))).map((j) => j.rodada));
+
+/** A escolhida, enquanto tiver jogos a simular. Depois disso, a de abertura. */
+export const rodadaVigente = (escolhida: number | null, rodadas: readonly RodadaSimulavel[], abertura: number) =>
+  rodadas.find((r) => r.rodada === escolhida)?.rodada ?? abertura;
+
+/** Descarta os placares de jogos que saíram da tabela. */
+export function dosJogos(placares: Placares, jogos: readonly Jogo[]): Placares {
+  const ids = new Set(jogos.map((j) => j.id));
+  return Object.fromEntries(Object.entries(placares).filter(([id]) => ids.has(id)));
+}
+
+/** Os de jogos já encerrados ficam de fora: não têm campo na tela para completar. */
+export const contarIncompletos = (jogos: readonly Jogo[], placares: Placares) => simulaveis(jogos).filter((j) => incompleto(placarDe(placares, j.id))).length;
+
+/** Placares completos que deram lugar ao resultado oficial. */
+export const contarSubstituidos = (jogos: readonly Jogo[], placares: Placares) =>
+  jogos.filter((j) => j.situacao === 'encerrada' && completo(placarDe(placares, j.id))).length;
+
+/** Placares completos, inclusive os de jogos já encerrados: salvar de novo não apaga o palpite. */
+export const paraSalvar = (placares: Placares): PlacarSalvo[] =>
+  Object.entries(placares).filter(([, placar]) => completo(placar)).map(([jogoId, { mandante, visitante }]) => ({ jogoId, golsMandante: Number(mandante), golsVisitante: Number(visitante) }));
+
+export const paraCampos = (placares: readonly PlacarSalvo[]): Placares =>
+  Object.fromEntries(placares.map(({ jogoId, golsMandante, golsVisitante }) => [jogoId, { mandante: `${golsMandante}`, visitante: `${golsVisitante}` }]));

@@ -10,13 +10,16 @@ import { criarContasRepository } from './repositories/contas-repository.ts';
 import { criarJogosRepository } from './repositories/jogos-repository.ts';
 import { criarProcedenciaRepository } from './repositories/procedencia-repository.ts';
 import { criarRankingRepository } from './repositories/ranking-repository.ts';
+import { criarSimulacoesRepository } from './repositories/simulacoes-repository.ts';
 import { criarStatusRepository } from './repositories/status-repository.ts';
+import { areaDaConta } from './routes/area-da-conta.ts';
 import { classificacaoRoutes } from './routes/classificacao-routes.ts';
 import { clubesRoutes } from './routes/clubes-routes.ts';
 import { contaRoutes } from './routes/conta-routes.ts';
 import { inicioRoutes } from './routes/inicio-routes.ts';
 import { jogosRoutes } from './routes/jogos-routes.ts';
 import { rankingRoutes } from './routes/ranking-routes.ts';
+import { simulacoesRoutes } from './routes/simulacoes-routes.ts';
 import { simuladorRoutes } from './routes/simulador-routes.ts';
 import { statusRoutes } from './routes/status-routes.ts';
 import { criarClassificacaoService } from './services/classificacao-service.ts';
@@ -26,6 +29,7 @@ import { criarContaService } from './services/conta-service.ts';
 import { criarInicioService } from './services/inicio-service.ts';
 import { criarJogosService } from './services/jogos-service.ts';
 import { criarRankingService } from './services/ranking-service.ts';
+import { criarSimulacoesService } from './services/simulacoes-service.ts';
 import { criarSimuladorService } from './services/simulador-service.ts';
 import { criarStatusService } from './services/status-service.ts';
 
@@ -73,6 +77,7 @@ export function criarApp({ banco, clientDir, logger = false, agora = () => new D
   });
 
   const contaService = criarContaService({ contas: criarContasRepository(banco), agora });
+  const simulacoesService = criarSimulacoesService({ simulacoes: criarSimulacoesRepository(banco), registros: classificacao, jogos, agora });
   const codigosService = login.enviarCodigo && criarCodigosService({ enviar: login.enviarCodigo, agora });
 
   const limpar = () => {
@@ -102,7 +107,10 @@ export function criarApp({ banco, clientDir, logger = false, agora = () => new D
   app.register(simuladorRoutes(simuladorService), { prefix: '/api' });
   app.register(clubesRoutes(clubesService), { prefix: '/api' });
   app.register(rankingRoutes(rankingService), { prefix: '/api' });
-  app.register(contaRoutes({ conta: contaService, codigos: codigosService, google: login.google, contato: login.contato, portal: login.portal, agora }), { prefix: '/api' });
+  app.register(areaDaConta(login.portal, [
+    contaRoutes({ conta: contaService, codigos: codigosService, google: login.google, contato: login.contato, portal: login.portal, agora }),
+    simulacoesRoutes({ conta: contaService, simulacoes: simulacoesService }),
+  ]), { prefix: '/api' });
   if (clientDir) app.register(fastifyStatic, { root: clientDir });
 
   app.setNotFoundHandler((req, reply) => {

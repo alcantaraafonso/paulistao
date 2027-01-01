@@ -189,6 +189,8 @@ O MVP deverá contemplar a simulação de todas as rodadas da primeira fase com 
 3. Recalcular automaticamente a classificação após cada alteração.
 4. Apresentar a classificação projetada ao término da rodada escolhida.
 5. Diferenciar visualmente a classificação oficial da classificação simulada.
+6. Destacar os placares incompletos.
+7. Salvar a simulação na conta do visitante, com um nome, e depois reabrir, alterar, salvar como nova ou excluir.
 
 **Regras de negócio:**
 
@@ -200,6 +202,8 @@ O MVP deverá contemplar a simulação de todas as rodadas da primeira fase com 
 - Os critérios de pontuação, classificação e desempate deverão seguir o regulamento oficial do Campeonato Paulista de 2027.
 - A classificação projetada deverá considerar os resultados oficiais e os placares informados até a rodada escolhida, sem descartar rodadas já disputadas.
 - Trocar de rodada não poderá apagar os placares informados.
+- Os placares não salvos deverão continuar na mesma aba do navegador até ela ser fechada, inclusive durante a entrada na conta.
+- Ao reabrir uma simulação salva, o resultado oficial deverá prevalecer sobre o placar simulado, com aviso.
 - O simulador não contemplará o mata-mata no MVP.
 
 ### 5.5. Análises
@@ -325,13 +329,16 @@ A conta permitirá guardar simulações e consultá-las em outros aparelhos. Con
 1. Entrar com a conta do Google ou com um código de uso único enviado por e-mail, sem senha.
 2. Criar a conta automaticamente no primeiro acesso.
 3. Sair da conta e excluí-la.
+4. Listar, abrir e excluir as simulações salvas.
 
 **Regras de negócio:**
 
 - Somente as formas de entrada configuradas deverão ser oferecidas. Sem nenhuma, o portal deverá funcionar sem login.
 - O mesmo e-mail deverá levar à mesma conta pelas duas formas, desde que o Google garanta a posse do endereço.
 - Contas não deverão ser unidas automaticamente.
-- O login deverá ser pedido somente para salvar simulações.
+- O login deverá ser pedido somente para salvar simulações e consultar as salvas.
+- Cada conta deverá ver somente as próprias simulações, com o limite de 50.
+- Excluir a conta deverá apagar também as simulações dela.
 
 ## 6. Fonte de Dados
 
@@ -423,7 +430,8 @@ A utilização de APIs pagas não deverá ser uma dependência obrigatória para
 
 ### 6.6. Privacidade
 
-- O portal deverá guardar do visitante somente o necessário para identificar a conta: o e-mail, o identificador do Google, quando usado, e as datas da conta e das sessões.
+- O portal deverá guardar do visitante somente o necessário para identificar a conta: o e-mail, o identificador do Google, quando usado, e as datas da conta e das sessões, além das simulações que ele salvar.
+- Os placares não salvos não deverão ser enviados ao servidor.
 - O visitante deverá poder excluir a própria conta a qualquer momento.
 - Uma página deverá informar quais dados são guardados, para quê, por quanto tempo, com quem são compartilhados e como excluí-los.
 

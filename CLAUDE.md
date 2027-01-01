@@ -108,6 +108,7 @@ Todo o código-fonte do portal fica em `src/`. Na raiz ficam apenas arquivos de 
     │   ├── filtros-jogos.ts # filtros e agrupamento da página de jogos
     │   ├── elenco.ts      # jogadores por setor e comissão por função
     │   ├── simulacao.ts   # placares digitados no simulador
+    │   ├── rascunho.ts    # o que está no simulador, guardado na aba
     │   ├── rolagem.ts     # leva a um título da página, com o foco
     │   ├── textos.ts      # textos usados por mais de uma página
     │   ├── titulo.ts      # título da aba definido pela página
@@ -233,7 +234,8 @@ Botão global, conforme as seções 6.3 e 6.4 do PRD:
 
 - Simulação dos resultados de todas as rodadas da primeira fase com jogos sem resultado, inclusive adiados, com um passador entre elas
 - Classificação até a rodada escolhida, atualizada na tela a cada placar informado e identificada como simulada
-- Salvar, listar, reabrir e excluir simulações
+- Placares não salvos guardados só na aba do navegador, e borda vermelha nos incompletos
+- Salvar na conta, listar (`/simulacoes`), reabrir, alterar e excluir simulações. O resultado oficial prevalece ao reabrir
 
 ### Conta (`/entrar`, `/conta` e `/privacidade`)
 
@@ -259,7 +261,7 @@ Valem para qualquer tarefa. Os detalhes estão nos documentos citados no fim des
 - Pontuação, critérios de desempate e zonas vêm do regulamento importado, nunca de constantes no código.
 - O cálculo da classificação existe em um só lugar: `src/shared/classificacao`.
 - Resultados simulados nunca alteram os dados oficiais.
-- Guardar do visitante só o e-mail, o identificador do Google e as datas da conta e das sessões. Nunca registrar e-mail, código ou segredo no log.
+- Guardar do visitante só o e-mail, o identificador do Google, as datas da conta e das sessões e as simulações que ele salvar. Ao mudar isso, mudar também a página de privacidade. Nunca registrar e-mail, código, nome de simulação ou segredo no log.
 - Alterar o schema somente por migration.
 
 ---

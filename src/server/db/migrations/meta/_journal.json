@@ -29,6 +29,20 @@
       "when": 1798818032150,
       "tag": "0003_conta",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798837316698,
+      "tag": "0004_retirar_simulacoes",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1798837317109,
+      "tag": "0005_simulacoes_da_conta",
+      "breakpoints": true
     }
   ]
 }

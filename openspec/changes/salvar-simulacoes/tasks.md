@@ -1,0 +1,27 @@
+# Tasks
+
+## 1. Base
+
+- [x] 1.1 Mudar o schema em duas etapas e gerar as duas migrations da decisão 5; verificar que `npm run db:generate` não acha mudanças depois e, com testes: conta obrigatória e existente, nome obrigatório, gols de 0 a 99, exclusão da conta em cascata até os placares, e as migrations aplicadas sobre um banco com a versão anterior, mantendo iguais os dados oficiais, as contas e as sessões
+- [x] 1.2 Retirar de `carga.ts` a conferência da tabela removida e criar a opção `--retirar-simulados` da decisão 6, descrita no `README.md`; verificar com testes: simulações preservadas, jogo em uso impede a carga e é citado com a opção, com ela só os placares desse jogo saem e são contados, a simulação sem placares permanece, e uma carga inválida com a opção não muda nada
+- [x] 1.3 Atualizar `docs/estrutura-dados.md` e a frase sobre o cálculo em `docs/regulamento.md`; verificar que nenhum documento fora de `openspec/` ainda prevê identificador anônimo ou classificação simulada gravada
+
+## 2. Servidor
+
+- [x] 2.1 Extrair `routes/area-da-conta.ts` de `conta-routes.ts` e criar `contaService.identificar`; verificar que os testes da conta continuam passando sem mudança e que as rotas públicas seguem sem `no-store` e sem conferência de origem
+- [x] 2.2 Criar `shared/types/simulacoes.ts`, `simulacoes-repository.ts` e `simulacoes-service.ts`; verificar com testes: criar, substituir, listar em ordem, abrir e excluir, simulação de outra conta em cada operação, jogo inexistente, repetido ou de outra fase, rodada inexistente, jogo encerrado aceito, limite de 50 e gravação que falha no meio sem deixar nada
+- [x] 2.3 Criar `simulacoes-routes.ts` e montar em `app.ts`; verificar com testes cada resposta da decisão 7, sessão vencida, origem ausente e de outro site, e o registro de uma falha do banco sem o nome da simulação
+
+## 3. Interface
+
+- [x] 3.1 Criar `client/rascunho.ts` e ampliar `client/simulacao.ts`; verificar com testes: gravação e leitura, conteúdo ilegível, armazenamento recusado, jogo que não existe mais, rodada fora do passador, lista de jogos vazia sem tocar no rascunho, nome digitado, ligação desfeita sem perder placares e marcada como não salva, cada linha da tabela de `alterado`, mudança de placar ou nome durante a gravação, segunda gravação ignorada, prazo vencido, ações que esperam a gravação terminar bem e com falha, resultado guardado até a próxima ação, placares incompletos fora do envio, conversão nos dois sentidos, contagem dos substituídos pelo oficial e limpeza deles
+- [x] 3.2 Usar o rascunho em `pages/Simulador.tsx` e ajustar os textos; verificar no navegador: recarga, inclusive só com a rodada trocada, ida a outra página e volta, aba nova vazia, armazenamento bloqueado com a abertura de uma simulação salva, limpeza de uma e de todas as rodadas com placares substituídos, e a borda vermelha do placar incompleto em `PlacaresSimulados.tsx`: ausente entre os dois campos do jogo, presente ao ir ao próximo jogo, trocar de rodada e recarregar, e retirada ao completar ou esvaziar
+- [x] 3.3 Criar `SalvarSimulacao.tsx` e `client/services/simulacoes.ts`; verificar no navegador cada linha da tabela da decisão 9, login pelas duas formas e pelo cabeçalho com os placares mantidos, salvar, salvar alterações, salvar como nova, renomear, nova simulação com a confirmação aceita e recusada, nome inválido, nenhum placar completo, incompletos informados, acionamento repetido, digitação durante a gravação, saída da página durante a gravação e volta, com sucesso e com falha, "Nova simulação" durante a gravação, gravação sem resposta por 10 segundos, sessão com o login desativado, 400 com "Atualizar os jogos", 401 com e sem forma de entrada, 404, 409 e falha; conferir também o uso só pelo teclado, o foco mantido no botão ou no destino da decisão 9 quando ele some, e as regiões que anunciam o resultado e os erros
+- [x] 3.4 Criar `pages/Simulacoes.tsx`; verificar no navegador cada estado e cada falha da decisão 11, abrir com e sem alterações não salvas, com só placares incompletos e durante uma gravação que dá certo e que falha, "Abrir" seguido de outro "Abrir" e de saída da página antes da resposta, excluir com a confirmação aceita e recusada, excluir a que está aberta e depois abrir outra, resultado oficial no lugar do placar e fase encerrada; conferir também o nome acessível dos botões, o foco depois de excluir e um nome de 60 caracteres sem espaços em 360 px
+- [x] 3.5 Atualizar `MinhaConta.tsx` e `Privacidade.tsx`; verificar no navegador: link para a lista, texto da confirmação de exclusão, sair e excluir mantendo os placares sem a ligação, e as duas ações durante uma gravação
+- [x] 3.6 Atualizar `docs/PRD.md`, `CLAUDE.md` (escopo, estrutura de pastas e a regra sobre o que é guardado do visitante) e `README.md`; verificar que os textos conferem com a página de privacidade
+
+## 4. Verificação integrada
+
+- [x] 4.1 Executar `npm run typecheck`, `npm test` e `npm run build`
+- [x] 4.2 Conferir o build em 360 px e 1240 px, com bancos temporários no início, no meio e no fim da primeira fase: percurso completo de simular, entrar, salvar, sair, entrar em outro navegador e reabrir, sem rolagem horizontal nem erros no console, com os dados oficiais idênticos antes e depois, as demais áreas iguais às da `main` e o portal sem login configurado funcionando como hoje, salvo os placares mantidos na aba e a borda vermelha do placar incompleto

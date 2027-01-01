@@ -1,9 +1,10 @@
-import { expect, test } from 'vitest';
+import { describe, expect, test } from 'vitest';
 import { classificar, zonaDe } from '../shared/classificacao/classificar.ts';
 import type { Regulamento } from '../shared/types/classificacao.ts';
 import type { Jogo } from '../shared/types/comum.ts';
 import {
-  aceitaGols, considerada, contarFora, incompleto, limparRodada, placarDe, resultadosAte, resultadosSimulados, rodadasSimulaveis, type Placares,
+  aceitaGols, considerada, contarFora, contarIncompletos, contarSubstituidos, dosJogos, incompleto, limparRodada, paraCampos, paraSalvar, placarDe, resultadosAte, resultadosSimulados,
+  rodadaVigente, rodadasPreenchidas, rodadasSimulaveis, type Placares,
 } from './simulacao.ts';
 
 const clubes = Array.from({ length: 16 }, (_, i) => ({ id: `c${i}`, nome: `Clube ${String(i).padStart(2, '0')}`, sigla: null, escudo: null }));
@@ -70,8 +71,8 @@ const meio = comSituacoes((j) => (j.id === 'r1j0' ? 'adiada' : j.rodada <= 3 || 
 
 test('o passador tem só as rodadas com jogo sem resultado, com o preenchimento de cada uma', () => {
   expect(rodadasSimulaveis(meio.jogos, { r1j0: placar, r4j0: placar, r4j1: { mandante: '1', visitante: '' }, r5j0: { mandante: '', visitante: '1' } })).toEqual([
-    { rodada: 1, completos: 1, total: 1, comecada: true }, { rodada: 4, completos: 1, total: 8, comecada: true }, { rodada: 5, completos: 0, total: 8, comecada: true },
-    { rodada: 6, completos: 0, total: 8, comecada: false }, { rodada: 7, completos: 0, total: 8, comecada: false }, { rodada: 8, completos: 0, total: 7, comecada: false },
+    { rodada: 1, completos: 1, total: 1 }, { rodada: 4, completos: 1, total: 8 }, { rodada: 5, completos: 0, total: 8 },
+    { rodada: 6, completos: 0, total: 8 }, { rodada: 7, completos: 0, total: 8 }, { rodada: 8, completos: 0, total: 7 },
   ]);
 });
 
@@ -109,4 +110,35 @@ test('limpar uma rodada preserva as outras', () => {
 test('8 rodadas completas: 8 jogos por clube', () => {
   const { oficiais, simulados } = resultadosAte(estreia, preencher(1, 2, 3, 4, 5, 6, 7, 8), 8);
   expect(classificar(clubes, [...oficiais, ...simulados], regulamento).map((l) => l.jogos)).toEqual(Array(16).fill(8));
+});
+
+describe('simulações salvas', () => {
+  const [encerrado, agendado, outro] = [{ ...jogos[0]!, situacao: 'encerrada' as const, golsMandante: 0, golsVisitante: 0 }, jogos[1]!, { ...jogos[2]!, rodada: 2 }];
+  const tabela = [encerrado, agendado, outro];
+  const placares: Placares = { j0: { mandante: '2', visitante: '1' }, j1: { mandante: '05', visitante: '0' }, j2: { mandante: '3', visitante: '' } };
+
+  test('só os placares completos são enviados, inclusive o do jogo encerrado', () => {
+    expect(paraSalvar(placares)).toEqual([{ jogoId: 'j0', golsMandante: 2, golsVisitante: 1 }, { jogoId: 'j1', golsMandante: 5, golsVisitante: 0 }]);
+    expect(paraSalvar({})).toEqual([]);
+  });
+  test('o que foi salvo volta aos campos', () => {
+    expect(paraCampos([{ jogoId: 'j0', golsMandante: 0, golsVisitante: 99 }])).toEqual({ j0: { mandante: '0', visitante: '99' } });
+    expect(paraSalvar(paraCampos(paraSalvar(placares)))).toEqual(paraSalvar(placares));
+  });
+  test('o resultado oficial substitui o placar, que pode ser limpo', () => {
+    expect(contarSubstituidos(tabela, placares)).toBe(1);
+    expect(rodadasPreenchidas(tabela, { j0: placares.j0! })).toEqual(new Set([1]));
+    expect(contarSubstituidos(tabela, limparRodada(placares, tabela, 1))).toBe(0);
+  });
+  test('incompletos contam só nos jogos com campo na tela', () => {
+    expect(contarIncompletos(tabela, { ...placares, j0: { mandante: '1', visitante: '' } })).toBe(1);
+    expect(contarSubstituidos(tabela, { j0: { mandante: '1', visitante: '' } })).toBe(0);
+  });
+  test('a rodada guardada vale enquanto tiver jogos a simular', () => {
+    const rodadas = rodadasSimulaveis([agendado, outro], {});
+    expect([2, 9, null].map((r) => rodadaVigente(r, rodadas, 1))).toEqual([2, 1, 1]);
+  });
+  test('placares de jogos que saíram da tabela são descartados', () => {
+    expect(Object.keys(dosJogos(placares, [agendado, outro]))).toEqual(['j1', 'j2']);
+  });
 });

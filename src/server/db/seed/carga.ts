@@ -1,8 +1,8 @@
-import { getTableColumns, notInArray, sql, type SQL } from 'drizzle-orm';
+import { count, getTableColumns, notInArray, sql, type SQL } from 'drizzle-orm';
 import type { SQLiteTable } from 'drizzle-orm/sqlite-core';
 import { ErroOperacional, type Banco } from '../conexao.ts';
 import {
-  classificacaoPublicada, clube, comissao, conjuntoDados, estadio, jogador, jogo, rankingFpf, regulamento, simulacaoClassificacao, simulacaoJogo,
+  classificacaoPublicada, clube, comissao, conjuntoDados, estadio, jogador, jogo, rankingFpf, regulamento, simulacaoJogo,
 } from '../schema.ts';
 import { NOMES, type Conjuntos } from './esquemas.ts';
 
@@ -10,8 +10,18 @@ import { NOMES, type Conjuntos } from './esquemas.ts';
 const valoresNovos = (tabela: SQLiteTable): Record<string, SQL> =>
   Object.fromEntries(Object.entries(getTableColumns(tabela)).map(([campo, coluna]) => [campo, sql`excluded.${sql.identifier(coluna.name)}`]));
 
-/** Grava os dados oficiais em uma única transação. As simulações nunca são alteradas. */
-export function carregarDados(banco: Banco, c: Conjuntos): void {
+export const RETIRAR_SIMULADOS = '--retirar-simulados';
+
+interface PlacaresRetirados {
+  jogoId: string;
+  placares: number;
+}
+
+/**
+ * Grava os dados oficiais em uma única transação. Um jogo usado em simulações que saiu dos arquivos impede a carga,
+ * salvo com `retirarSimulados`: só os placares dele saem das simulações, e a função devolve quantos foram.
+ */
+export function carregarDados(banco: Banco, c: Conjuntos, { retirarSimulados = false } = {}): PlacaresRetirados[] {
   const clubes = c.clubes.dados;
   const estadios = c.estadios.dados;
   const jogos = c.jogos.dados.map(({ placar, cartoes, ...j }) => ({
@@ -26,11 +36,16 @@ export function carregarDados(banco: Banco, c: Conjuntos): void {
   const idsClubes = clubes.map((x) => x.id);
   const idsJogos = jogos.map((x) => x.id);
 
-  banco.transaction((tx) => {
-    const jogosEmUso = tx.selectDistinct({ id: simulacaoJogo.jogoId }).from(simulacaoJogo).where(notInArray(simulacaoJogo.jogoId, idsJogos)).all();
-    const clubesEmUso = tx.selectDistinct({ id: simulacaoClassificacao.clubeId }).from(simulacaoClassificacao).where(notInArray(simulacaoClassificacao.clubeId, idsClubes)).all();
-    const emUso = [...jogosEmUso, ...clubesEmUso].map((x) => x.id);
-    if (emUso.length) throw new ErroOperacional(`Saíram dos arquivos, mas são usados em simulações salvas: ${emUso.join(', ')}. Nada foi alterado.`);
+  return banco.transaction((tx) => {
+    const retiradosDosArquivos = notInArray(simulacaoJogo.jogoId, idsJogos);
+    const emUso = tx.select({ jogoId: simulacaoJogo.jogoId, placares: count() }).from(simulacaoJogo).where(retiradosDosArquivos).groupBy(simulacaoJogo.jogoId).all();
+    if (emUso.length && !retirarSimulados) {
+      throw new ErroOperacional(
+        `Saíram dos arquivos, mas são usados em simulações salvas: ${emUso.map((x) => x.jogoId).join(', ')}. Nada foi alterado. ` +
+          `Para carregar mesmo assim e retirar das simulações só os placares desses jogos, execute "npm run db:seed -- ${RETIRAR_SIMULADOS}".`,
+      );
+    }
+    if (emUso.length) tx.delete(simulacaoJogo).where(retiradosDosArquivos).run();
 
     // Nada aponta para estas tabelas e suas chaves vêm dos arquivos: podem ser regravadas por inteiro.
     for (const tabela of [conjuntoDados, regulamento, jogador, comissao, classificacaoPublicada, rankingFpf]) tx.delete(tabela).run();
@@ -52,5 +67,6 @@ export function carregarDados(banco: Banco, c: Conjuntos): void {
     if (c.comissao.dados.length) tx.insert(comissao).values(c.comissao.dados).run();
     if (c['classificacao-publicada'].dados.length) tx.insert(classificacaoPublicada).values(c['classificacao-publicada'].dados).run();
     if (c['ranking-fpf'].dados.length) tx.insert(rankingFpf).values(c['ranking-fpf'].dados).run();
+    return emUso;
   });
 }

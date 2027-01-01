@@ -17,6 +17,7 @@ import { MinhaConta } from './pages/MinhaConta.tsx';
 import { NaoEncontrada } from './pages/NaoEncontrada.tsx';
 import { Privacidade } from './pages/Privacidade.tsx';
 import { Ranking } from './pages/Ranking.tsx';
+import { Simulacoes } from './pages/Simulacoes.tsx';
 import { Simulador } from './pages/Simulador.tsx';
 
 const PRONTAS = ['/', '/jogos', '/classificacao', '/simulador', '/clubes', '/ranking'];
@@ -32,6 +33,7 @@ createRoot(document.getElementById('root')!).render(
             <Route path="/jogos" element={<Jogos />} />
             <Route path="/classificacao" element={<Classificacao />} />
             <Route path="/simulador" element={<Simulador />} />
+            <Route path="/simulacoes" element={<Simulacoes />} />
             <Route path="/clubes" element={<Clubes />} />
             <Route path="/clubes/:id" element={<Clube />} />
             <Route path="/ranking" element={<Ranking />} />

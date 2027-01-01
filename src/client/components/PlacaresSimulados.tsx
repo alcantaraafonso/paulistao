@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Jogo } from '../../shared/types/comum.ts';
 import { formatarInicio } from '../formatacao.ts';
 import { aceitaGols, incompleto, placarDe, type Placar, type Placares } from '../simulacao.ts';
@@ -26,20 +27,31 @@ export function PlacaresSimulados({ jogos, placares, aoMudar }: Props) {
 function CamposDoJogo({ jogo: { id, data, inicioUtc, situacao, mandante, visitante }, placar, aoMudar }: { jogo: Jogo; placar: Placar; aoMudar: (placar: Placar) => void }) {
   const idDoAviso = `aviso-${id}`;
   const faltaUm = incompleto(placar);
-  const campo = (lado: keyof Placar, nome: string) => (
-    <input
-      type="text"
-      inputMode="numeric"
-      autoComplete="off"
-      className="form-control d-inline-block gols"
-      aria-label={`Gols: ${nome}`}
-      aria-describedby={faltaUm ? idDoAviso : undefined}
-      value={placar[lado]}
-      onChange={(e) => { if (aceitaGols(e.target.value)) aoMudar({ ...placar, [lado]: e.target.value }); }}
-    />
-  );
+  // Com o foco no jogo, a pessoa ainda pode estar indo de um campo ao outro.
+  const [emFoco, setEmFoco] = useState(false);
+  const campo = (lado: keyof Placar, nome: string) => {
+    const pendente = faltaUm && !emFoco && placar[lado] === '';
+    return (
+      <input
+        type="text"
+        inputMode="numeric"
+        autoComplete="off"
+        className={`form-control d-inline-block gols${pendente ? ' is-invalid' : ''}`}
+        aria-label={`Gols: ${nome}`}
+        aria-invalid={pendente}
+        aria-describedby={faltaUm ? idDoAviso : undefined}
+        value={placar[lado]}
+        onChange={(e) => { if (aceitaGols(e.target.value)) aoMudar({ ...placar, [lado]: e.target.value }); }}
+      />
+    );
+  };
   return (
-    <div role="group" aria-label={`${mandante.nome} x ${visitante.nome}`}>
+    <div
+      role="group"
+      aria-label={`${mandante.nome} x ${visitante.nome}`}
+      onFocus={() => setEmFoco(true)}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setEmFoco(false); }}
+    >
       <div className="d-flex flex-wrap column-gap-3 small text-body-secondary">
         <span>{formatarInicio(data, inicioUtc)}</span>
         <strong className="text-body">{SITUACOES[situacao]}</strong>
