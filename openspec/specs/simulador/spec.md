@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Define como o visitante simula os placares da próxima rodada da primeira fase e vê o efeito na classificação, sem alterar os dados oficiais.
+Define como o visitante simula os placares das rodadas da primeira fase ainda sem resultado e vê o efeito na classificação, sem alterar os dados oficiais.
 
 ## Requirements
 

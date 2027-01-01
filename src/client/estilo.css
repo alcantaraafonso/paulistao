@@ -74,6 +74,10 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid #257de0; outline-offset
 .gols { width: 3rem; min-height: 2.75rem; padding: .25rem; border-color: var(--bs-secondary-color); text-align: center; font: 700 1.5rem/1 var(--fonte-titulo); }
 .gols:focus-visible { outline: 3px solid #257de0; outline-offset: 1px; }
 .placares .confronto { gap: .5rem; }
+.passador { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .5rem; max-width: 30rem; }
+.passador > * { min-width: 2.75rem; min-height: 2.75rem; }
+.passador .form-select { background-color: #fff; border-color: var(--bs-secondary-color); }
+.passador .btn[aria-disabled='true'] { opacity: .5; cursor: not-allowed; }
 @media (max-width: 575.98px) {
   .placares .list-group-item { padding-inline: .5rem; }
   .placares .time { font-size: .875rem; }

@@ -1,7 +1,7 @@
 import type { RodadaClassificacao } from '../../shared/types/classificacao.ts';
 import type { Simulador } from '../../shared/types/simulador.ts';
 import type { ClassificacaoRepository } from '../repositories/classificacao-repository.ts';
-import type { JogosRepository } from '../repositories/jogos-repository.ts';
+import type { JogoRegistrado, JogosRepository } from '../repositories/jogos-repository.ts';
 import { resultadoOficial, type ClassificacaoService } from './classificacao-service.ts';
 import { diaEmSaoPaulo, encerrado, pendente, porInicio, primeiraRodadaPendente, semResultado } from './jogos.ts';
 
@@ -16,39 +16,54 @@ interface Dependencias {
   agora: () => Date;
 }
 
-/** Reúne o que o navegador precisa para simular a próxima rodada. Não grava nada. */
+/** Reúne o que o navegador precisa para simular a primeira fase. Não grava nada. */
 export function criarSimuladorService({ classificacao, registros, jogos, agora }: Dependencias): SimuladorService {
   return {
     consultar() {
-      const { motivo, regulamento, clubes, rodadaInicial, rodadas, fontes } = classificacao.consultar();
+      const { motivo, regulamento, clubes, rodadas, fontes } = classificacao.consultar();
       const comum = { regulamento, clubes, fontes: { jogos: fontes.jogos, regulamento: fontes.regulamento } };
       const fase = registros.buscarRegulamento()?.faseClassificacao;
-      const daFase = jogos.listar().filter((j) => j.fase === fase).sort(porInicio);
-      const rodada = primeiraRodadaPendente(daFase);
-      if (fase === undefined || motivo || rodada === null) {
+      const daFase = jogos.listar().filter((j) => j.fase === fase).sort((a, b) => a.rodada - b.rodada || porInicio(a, b));
+      const rodadaAbertura = escolherAbertura(daFase);
+      if (fase === undefined || motivo || rodadaAbertura === null) {
         return {
-          ...comum, motivo: motivo ?? 'sem-rodada', rodada: null, ateRodada: null, jogos: [], fora: [], resultados: [],
-          outrosSemResultado: 0, encerradosDepois: 0, jogosSemResultado: 0, publicada: null,
+          ...comum, motivo: motivo ?? 'sem-rodada', rodadaAbertura: null, rodadaDisputada: null, totalRodadas: 0, jogos: [], resultados: [],
+          jogosSemResultado: 0, publicada: null,
         };
       }
-      // Com só jogos remarcados a realizar, a rodada simulada pode ser antiga: as já disputadas continuam contando.
-      const ateRodada = Math.max(rodada, rodadaInicial ?? rodada);
-      const daRodada = daFase.filter((j) => j.rodada === rodada).map(({ remarcada: _, ...jogo }) => jogo);
       return {
         ...comum,
         motivo: null,
-        rodada,
-        ateRodada,
-        jogos: daRodada.filter(pendente),
-        fora: daRodada.filter((j) => !pendente(j)),
-        resultados: registros.listarJogos(fase).filter((j) => j.rodada <= ateRodada).flatMap(resultadoOficial),
-        outrosSemResultado: daFase.filter((j) => j.rodada <= ateRodada && j.rodada !== rodada && !encerrado(j)).length,
-        encerradosDepois: daFase.filter((j) => j.rodada > ateRodada && encerrado(j)).length,
+        rodadaAbertura,
+        rodadaDisputada: ultimaDisputada(daFase),
+        totalRodadas: Math.max(...daFase.map((j) => j.rodada)),
+        jogos: daFase.map(({ remarcada: _, ...jogo }) => jogo),
+        resultados: registros.listarJogos(fase).flatMap((j) => resultadoOficial(j).map((r) => ({ ...r, rodada: j.rodada }))),
         jogosSemResultado: semResultado(daFase, diaEmSaoPaulo(agora())).length,
         publicada: avisoDaPublicada(rodadas),
       };
     },
   };
+}
+
+/** A próxima rodada ou, se só restarem jogos adiados, a menor rodada entre eles; nula com tudo encerrado. */
+function escolherAbertura(jogos: JogoRegistrado[]): number | null {
+  const adiados = jogos.filter((j) => j.situacao === 'adiada').map((j) => j.rodada);
+  return primeiraRodadaPendente(jogos) ?? (adiados.length ? Math.min(...adiados) : null);
+}
+
+/**
+ * A última rodada com resultado antes da primeira que ainda será disputada. Um jogo antecipado não leva a conta
+ * para uma rodada distante, e uma rodada inteira adiada não apaga as seguintes.
+ */
+function ultimaDisputada(jogos: JogoRegistrado[]): number | null {
+  let ultima: number | null = null;
+  for (const rodada of [...new Set(jogos.map((j) => j.rodada))].sort((a, b) => a - b)) {
+    const daRodada = jogos.filter((j) => j.rodada === rodada);
+    if (daRodada.some(encerrado)) ultima = rodada;
+    else if (daRodada.some((j) => pendente(j) && !j.remarcada)) break;
+  }
+  return ultima;
 }
 
 function avisoDaPublicada(rodadas: RodadaClassificacao[]): Simulador['publicada'] {

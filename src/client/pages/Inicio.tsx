@@ -155,7 +155,7 @@ function ChamadaSimulador() {
   return (
     <section className="card card-body chamada">
       <h2>E se o seu time vencer?</h2>
-      <p>No simulador, você informa os placares da próxima rodada e vê como fica a classificação.</p>
+      <p>No simulador, você informa os placares das próximas rodadas e vê como fica a classificação.</p>
       <Link to="/simulador" className="btn btn-primary align-self-start">
         Abrir o simulador
       </Link>

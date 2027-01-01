@@ -9,21 +9,17 @@ const { regulamento, clubes, motivo, fontes } = classificacaoSchema.shape;
 export const simuladorSchema = z.object({
   /** Por que não há o que simular. */
   motivo: z.enum([...motivo.unwrap().options, 'sem-rodada']).nullable(),
-  rodada: rodada.nullable(),
-  /** Última rodada cujos resultados contam. Passa da simulada quando só restam jogos remarcados. */
-  ateRodada: rodada.nullable(),
+  /** Rodada em que o simulador abre. */
+  rodadaAbertura: rodada.nullable(),
+  /** Última rodada disputada; nula antes dela. Um jogo antecipado isolado não torna a sua rodada disputada. */
+  rodadaDisputada: rodada.nullable(),
+  totalRodadas: contagem,
   regulamento,
   clubes,
-  /** Jogos da rodada a simular, por data, horário e mandante. */
+  /** Todos os jogos da primeira fase, por rodada, data, horário e mandante. */
   jogos: z.array(jogoSchema),
-  /** Jogos da rodada já encerrados ou adiados. */
-  fora: z.array(jogoSchema),
-  /** Resultados oficiais da primeira fase até `ateRodada`. */
-  resultados: z.array(resultadoSchema),
-  /** Jogos não encerrados até `ateRodada`, sem contar os da rodada simulada. */
-  outrosSemResultado: contagem,
-  /** Jogos já encerrados depois de `ateRodada`. */
-  encerradosDepois: contagem,
+  /** Todos os resultados oficiais da primeira fase. */
+  resultados: z.array(resultadoSchema.extend({ rodada })),
   /** Jogos da primeira fase com data passada e sem resultado. */
   jogosSemResultado: contagem,
   /** Aviso sobre a tabela publicada mais recente; nulo se ela não existe ou coincide com o cálculo. */

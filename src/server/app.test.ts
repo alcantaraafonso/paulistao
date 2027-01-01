@@ -174,18 +174,18 @@ test('simulador com banco vazio informa o motivo', async () => {
   const r = await app.inject('/api/simulador');
   expect(r.statusCode).toBe(200);
   expect(simuladorSchema.strict().parse(r.json())).toEqual({
-    motivo: 'sem-regulamento', rodada: null, ateRodada: null, regulamento: null, clubes: [], jogos: [], fora: [], resultados: [],
-    outrosSemResultado: 0, encerradosDepois: 0, jogosSemResultado: 0, publicada: null, fontes: { jogos: null, regulamento: null },
+    motivo: 'sem-regulamento', rodadaAbertura: null, rodadaDisputada: null, totalRodadas: 0, regulamento: null, clubes: [], jogos: [], resultados: [],
+    jogosSemResultado: 0, publicada: null, fontes: { jogos: null, regulamento: null },
   });
 });
 
-test('simulador com os dados oficiais traz a rodada 1', async () => {
+test('simulador com os dados oficiais traz as 8 rodadas', async () => {
   carregarDados(banco, validarConjuntos(lerSeed()));
   const r = await app.inject('/api/simulador');
   const s = simuladorSchema.strict().parse(r.json());
-  expect(s).toMatchObject({ motivo: null, rodada: 1, ateRodada: 1, fora: [], resultados: [], jogosSemResultado: 0, publicada: null });
-  expect(s.jogos).toHaveLength(8);
-  expect(s.jogos[0]).toMatchObject({ mandante: { nome: 'Corinthians' }, visitante: { nome: 'Novorizontino' } });
+  expect(s).toMatchObject({ motivo: null, rodadaAbertura: 1, rodadaDisputada: null, totalRodadas: 8, resultados: [], jogosSemResultado: 0, publicada: null });
+  expect([1, 2, 3, 4, 5, 6, 7, 8].map((n) => s.jogos.filter((j) => j.rodada === n).length)).toEqual(Array(8).fill(8));
+  expect(s.jogos[0]).toMatchObject({ rodada: 1, mandante: { nome: 'Corinthians' }, visitante: { nome: 'Novorizontino' } });
   expect(s.clubes).toHaveLength(16);
   expect(s.fontes.regulamento?.origem).toMatch(/^Regulamento Específico/);
   expect(r.body).not.toContain('fontes/');

@@ -9,6 +9,7 @@ import { Origem } from '../components/Origem.tsx';
 import { useConsulta } from '../consulta.ts';
 import { agruparPorDia, escreverFiltros, filtrar, grupoDosProximos, lerFiltros, listarOpcoes, type GrupoDeJogos } from '../filtros-jogos.ts';
 import { formatarDiaDaSemana } from '../formatacao.ts';
+import { irPara } from '../rolagem.ts';
 import { buscarJogos } from '../services/jogos.ts';
 
 const ID_MATA_MATA = 'mata-mata';
@@ -79,10 +80,3 @@ function Conteudo({ dados: { fases, jogos, proximos, jogosSemResultado, fonte, m
 }
 
 const idDoGrupo = ({ dia }: GrupoDeJogos) => `dia-${dia ?? 'a-definir'}`;
-
-/** Leva a um título da página e move o foco para ele. */
-function irPara(id: string) {
-  const titulo = document.getElementById(id);
-  titulo?.focus({ preventScroll: true });
-  titulo?.scrollIntoView();
-}

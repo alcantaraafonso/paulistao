@@ -33,57 +33,68 @@ function montar(jogos: JogoRegistrado[], { publicadas = [] as LinhaPublicada[], 
 }
 const consultar = (...args: Parameters<typeof montar>) => montar(...args).simulador.consultar();
 
-describe('rodada simulada', () => {
-  test('jogos agendados e em andamento são simuláveis; encerrados e adiados ficam fora', () => {
+/** Rodadas de dois jogos, A x B e C x D, com a situação de cada um. */
+const rodadas = (...pares: [JogoRegistrado, JogoRegistrado][]) => pares.flat();
+const encerrada = (n: number): [JogoRegistrado, JogoRegistrado] => [encerrado(n), encerrado(n, { ...cd, id: `r${n}cd` })];
+const agendada = (n: number): [JogoRegistrado, JogoRegistrado] => [jogo(n), jogo(n, { ...cd, id: `r${n}cd` })];
+const adiada = (n: number): [JogoRegistrado, JogoRegistrado] => [jogo(n, { situacao: 'adiada' }), jogo(n, { ...cd, id: `r${n}cd`, situacao: 'adiada' })];
+
+describe('jogos e rodada de abertura', () => {
+  test('entrega todos os jogos da fase, por rodada, data e mandante, em qualquer situação', () => {
     const r = consultar([
-      jogo(1, { id: 'agendado', data: '2027-01-21' }), jogo(1, { id: 'aoVivo', situacao: 'em_andamento', golsMandante: 2, golsVisitante: 0 }),
-      encerrado(1, { id: 'fim' }), jogo(1, { id: 'adiado', situacao: 'adiada', data: null }), jogo(2),
+      jogo(2), jogo(1, { id: 'agendado', data: '2027-01-21' }), jogo(1, { id: 'aoVivo', situacao: 'em_andamento', golsMandante: 2, golsVisitante: 0 }),
+      encerrado(1, { id: 'fim', data: '2027-01-19' }), jogo(1, { id: 'adiado', situacao: 'adiada', data: null }), jogo(3, { data: '2027-01-01' }),
     ]);
-    expect(r).toMatchObject({ motivo: null, rodada: 1, ateRodada: 1, outrosSemResultado: 0, encerradosDepois: 0 });
-    expect(r.jogos.map((j) => j.id)).toEqual(['aoVivo', 'agendado']);
-    expect(r.fora.map((j) => j.id)).toEqual(['fim', 'adiado']);
-    expect(r.resultados).toEqual([{ mandanteId: 'A', visitanteId: 'B', golsMandante: 1, golsVisitante: 0, cartoes }]);
+    expect(r).toMatchObject({ motivo: null, rodadaAbertura: 1, rodadaDisputada: 1, totalRodadas: 3 });
+    expect(r.jogos.map((j) => j.id)).toEqual(['fim', 'aoVivo', 'agendado', 'adiado', 'r2', 'r3']);
     expect(r.jogos[0]).not.toHaveProperty('remarcada');
   });
 
-  test('rodada só com jogos adiados é pulada, e eles contam como sem resultado', () => {
-    expect(consultar([encerrado(1), jogo(1, { situacao: 'adiada' }), jogo(2)])).toMatchObject({ rodada: 2, ateRodada: 2, outrosSemResultado: 1 });
+  test('o placar parcial de um jogo em andamento não é resultado', () => {
+    const r = consultar([jogo(1, { situacao: 'em_andamento', golsMandante: 2, golsVisitante: 0 }), encerrado(1, { ...cd, id: 'fim' })]);
+    expect(r.resultados).toEqual([{ rodada: 1, mandanteId: 'C', visitanteId: 'D', golsMandante: 1, golsVisitante: 0, cartoes }]);
   });
 
-  test('jogo remarcado não traz a rodada antiga de volta', () => {
-    const r = consultar([jogo(1, { remarcada: true }), encerrado(1), encerrado(2), jogo(3)]);
-    expect(r).toMatchObject({ rodada: 3, ateRodada: 3, outrosSemResultado: 1 });
-    expect(r.jogos.map((j) => j.id)).toEqual(['r3']);
+  test('rodada só com jogos adiados não é a de abertura, salvo se só restarem eles', () => {
+    expect(consultar(rodadas(adiada(1), agendada(2))).rodadaAbertura).toBe(2);
+    expect(consultar([...encerrada(1), jogo(6, { situacao: 'adiada' }), jogo(3, { situacao: 'adiada' })]).rodadaAbertura).toBe(3);
+  });
+
+  test('jogo remarcado não traz a rodada antiga de volta, salvo se só restarem eles', () => {
+    expect(consultar([jogo(1, { remarcada: true }), encerrado(1), encerrado(2), jogo(3)]).rodadaAbertura).toBe(3);
+    expect(consultar([encerrado(1), jogo(5, { remarcada: true }), jogo(2, { remarcada: true })]).rodadaAbertura).toBe(2);
   });
 
   test('jogos de outra fase não entram em nenhuma conta', () => {
     const quartas = { fase: 'Quartas de Final', data: '2027-01-01' };
-    expect(consultar([encerrado(1), jogo(1, quartas)])).toMatchObject({ motivo: 'sem-rodada', rodada: null, jogos: [] });
-    expect(consultar([jogo(1, { data: '2027-01-19' }), jogo(1, quartas), encerrado(2, quartas)])).toMatchObject({ rodada: 1, jogosSemResultado: 1, encerradosDepois: 0, resultados: [] });
+    expect(consultar([encerrado(1), jogo(1, quartas)])).toMatchObject({ motivo: 'sem-rodada', jogos: [] });
+    const r = consultar([jogo(1, { data: '2027-01-19' }), jogo(1, quartas), encerrado(9, quartas)]);
+    expect(r).toMatchObject({ rodadaAbertura: 1, rodadaDisputada: null, totalRodadas: 1, jogosSemResultado: 1, resultados: [] });
+    expect(r.jogos).toHaveLength(1);
   });
 });
 
-describe('resultados considerados', () => {
-  test('só restam remarcados: conta tudo o que já foi disputado, como a página de Classificação', () => {
-    const jogos = [1, 2, 3, 4, 5, 6, 7, 8].flatMap((n) => [encerrado(n), n === 2 || n === 5 ? jogo(n, { ...cd, id: `remarcado${n}`, remarcada: true }) : encerrado(n, cd)]);
-    const { simulador, classificacao } = montar(jogos);
-    const r = simulador.consultar();
-    expect(r).toMatchObject({ rodada: 2, ateRodada: 8, outrosSemResultado: 1, encerradosDepois: 0 });
-    expect(r.ateRodada).toBe(classificacao.consultar().rodadaInicial);
-    expect(r.jogos.map((j) => j.id)).toEqual(['remarcado2']);
-    expect(r.resultados).toHaveLength(14);
+describe('última rodada disputada', () => {
+  const remarcado = (n: number) => jogo(n, { ...cd, id: `remarcado${n}`, remarcada: true });
+  const [sete, oito] = [7, 8].map((n) => encerrada(n)) as [ReturnType<typeof encerrada>, ReturnType<typeof encerrada>];
+
+  test.each<[string, JogoRegistrado[], number | null]>([
+    ['antes da estreia', rodadas(agendada(1), agendada(2)), null],
+    ['rodadas 1 a 3 disputadas', rodadas(encerrada(1), encerrada(2), encerrada(3), agendada(4)), 3],
+    ['com um antecipado da 8', [...rodadas(encerrada(1), encerrada(2), encerrada(3), agendada(4)), jogo(8), encerrado(8, cd)], 3],
+    ['rodada 2 inteira adiada', rodadas(encerrada(1), adiada(2), encerrada(3), encerrada(4), encerrada(5), agendada(6)), 5],
+    ['só restam os adiados da 2', rodadas(encerrada(1), adiada(2), encerrada(3), sete, oito), 8],
+    ['antecipado como único resultado', [...rodadas(agendada(1), agendada(2)), encerrado(8)], null],
+    ['rodada em parte disputada', [encerrado(1), jogo(1, cd), jogo(2)], 1],
+    ['rodada inteira remarcada', [encerrado(1), remarcado(2), encerrado(3), jogo(4)], 3],
+    ['só restam remarcados', [encerrado(1), encerrado(2), remarcado(2), encerrado(5), remarcado(5), ...oito], 8],
+  ])('%s', (_, jogos, esperada) => {
+    expect(consultar(jogos).rodadaDisputada).toBe(esperada);
   });
 
-  test('jogo antecipado fica fora e é contado à parte', () => {
-    const r = consultar([encerrado(1), encerrado(2), encerrado(3), jogo(4), jogo(8), encerrado(8, cd)]);
-    expect(r).toMatchObject({ rodada: 4, ateRodada: 4, outrosSemResultado: 0, encerradosDepois: 1 });
-    expect(r.resultados).toHaveLength(3);
-  });
-
-  test('antecipado que é o único resultado conta, porque a Classificação abre nele', () => {
-    const r = consultar([jogo(1), jogo(2), encerrado(8)]);
-    expect(r).toMatchObject({ rodada: 1, ateRodada: 8, outrosSemResultado: 1, encerradosDepois: 0 });
-    expect(r.resultados).toHaveLength(1);
+  test('os resultados vêm todos, com a rodada de cada um', () => {
+    const r = consultar([...rodadas(encerrada(1), agendada(2)), jogo(8), encerrado(8, { ...cd, id: 'antecipado' })]);
+    expect(r.resultados.map((x) => x.rodada)).toEqual([1, 1, 8]);
   });
 });
 
@@ -118,11 +129,11 @@ describe('tabela publicada', () => {
 });
 
 test('sem dados suficientes, informa o motivo e não traz jogos', () => {
-  const vazio = { rodada: null, ateRodada: null, jogos: [], fora: [], resultados: [], outrosSemResultado: 0, encerradosDepois: 0, jogosSemResultado: 0, publicada: null };
+  const vazio = { rodadaAbertura: null, rodadaDisputada: null, totalRodadas: 0, jogos: [], resultados: [], jogosSemResultado: 0, publicada: null };
   expect(consultar([jogo(1)], { semRegulamento: true })).toMatchObject({ ...vazio, motivo: 'sem-regulamento' });
   expect(consultar([], { semClubes: true })).toMatchObject({ ...vazio, motivo: 'sem-clubes' });
   expect(consultar([])).toMatchObject({ ...vazio, motivo: 'sem-jogos' });
-  expect(consultar([encerrado(1), jogo(2, { situacao: 'adiada' })])).toMatchObject({ ...vazio, motivo: 'sem-rodada' });
+  expect(consultar([encerrado(1), encerrado(2)])).toMatchObject({ ...vazio, motivo: 'sem-rodada' });
 });
 
 test('a origem não cita caminhos de arquivos', () => {

@@ -1,6 +1,6 @@
 # Portal Paulistão 2027
 
-Portal informativo do Campeonato Paulista 2027 (Paulistão): consulta de jogos, classificação, clubes, análises e Ranking FPF, com simulação dos resultados da próxima rodada.
+Portal informativo do Campeonato Paulista 2027 (Paulistão): consulta de jogos, classificação, clubes, análises e Ranking FPF, com simulação dos resultados das rodadas da primeira fase.
 
 ---
 
@@ -105,6 +105,7 @@ Todo o código-fonte do portal fica em `src/`. Na raiz ficam apenas arquivos de 
     │   ├── filtros-jogos.ts # filtros e agrupamento da página de jogos
     │   ├── elenco.ts      # jogadores por setor e comissão por função
     │   ├── simulacao.ts   # placares digitados no simulador
+    │   ├── rolagem.ts     # leva a um título da página, com o foco
     │   ├── textos.ts      # textos usados por mais de uma página
     │   ├── titulo.ts      # título da aba definido pela página
     │   ├── consulta.ts    # consulta à API, com carregamento e erro
@@ -221,14 +222,13 @@ Botão global, conforme as seções 6.3 e 6.4 do PRD:
 
 ### Simulador (`/simulador`)
 
-- Simulação dos resultados da próxima rodada da primeira fase, uma rodada por vez
-- Classificação atualizada na tela a cada placar informado, identificada como simulada
+- Simulação dos resultados de todas as rodadas da primeira fase com jogos sem resultado, inclusive adiados, com um passador entre elas
+- Classificação até a rodada escolhida, atualizada na tela a cada placar informado e identificada como simulada
 - Salvar, listar, reabrir e excluir simulações
 
 ### Fora do escopo da primeira versão
 
 - Simulação do mata-mata
-- Simulação de várias rodadas consecutivas
 - Área administrativa
 - Autenticação, autorização e gestão de usuários
 - Integração com APIs externas

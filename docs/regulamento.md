@@ -77,10 +77,11 @@ O cálculo da classificação deve existir **em um só lugar**, `src/shared/clas
 
 ### Simulador
 
-- A próxima rodada é a primeira com jogos a realizar. Jogos adiados não contam, e jogos remarcados não fazem uma rodada antiga voltar a ser a próxima.
-- Os resultados oficiais contam até a rodada simulada ou até a rodada em que a página de Classificação abre, a que for maior. Assim, um jogo antecipado isolado fica fora, e nada do que já foi disputado se perde quando só restam jogos remarcados.
+- Simula todas as rodadas da primeira fase com jogos sem resultado, inclusive os adiados. Esse alcance é uma decisão do portal: a seção 20.2 do arquivo de `fontes/` orienta simular só a próxima rodada e, **apenas nesse ponto**, não é seguida, por ser uma orientação para o desenvolvimento, e não uma regra da FPF. O restante da seção continua valendo.
+- Abre na próxima rodada, a primeira com jogos a realizar. Jogos adiados não contam para essa escolha, e jogos remarcados não fazem uma rodada antiga voltar a ser a próxima. Se só restarem jogos remarcados ou, sem eles, só adiados, abre na menor rodada entre eles.
+- Os resultados oficiais e os placares informados contam até a rodada escolhida ou até a última disputada, a que for maior. Um jogo antecipado isolado não torna a sua rodada disputada, e uma rodada inteira adiada não apaga as seguintes.
+- A classificação atual, usada na comparação, não muda com a rodada escolhida: vai até a rodada de abertura ou a última disputada, a que for maior.
 - Resultados oficiais já registrados são preservados e não podem ser editados. Isso vale também ao reabrir uma simulação salva: o resultado oficial prevalece sobre o placar simulado.
-- Jogos adiados ficam fora da simulação.
 - Jogos sem os dois placares preenchidos não entram na conta.
 - Usa a mesma pontuação e os mesmos desempates da classificação oficial.
 - Parte do cálculo pelos resultados. Se ele divergir da tabela publicada pela FPF, avisar.

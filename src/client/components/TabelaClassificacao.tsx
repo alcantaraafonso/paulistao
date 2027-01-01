@@ -26,13 +26,13 @@ interface Props {
   zonas: Zona[];
   /** Falso quando o empate já está explicado fora da tabela. */
   avisarEmpates?: boolean;
-  /** Linhas antes da simulação. Com elas, a tabela ganha a coluna com a posição anterior. */
-  anteriores?: LinhaClassificacao[];
+  /** Classificação sem a simulação. Com ela, a tabela ganha a coluna com a posição atual. */
+  atual?: LinhaClassificacao[];
 }
 
-export function TabelaClassificacao({ titulo, linhas, clubes, zonas, avisarEmpates = true, anteriores }: Props) {
+export function TabelaClassificacao({ titulo, linhas, clubes, zonas, avisarEmpates = true, atual }: Props) {
   const porId = new Map(clubes.map((c) => [c.id, c]));
-  const posicaoAnterior = new Map(anteriores?.map((l) => [l.clubeId, formatarFaixa(l.posicao, l.posicaoFim)]));
+  const posicaoAtual = new Map(atual?.map((l) => [l.clubeId, formatarFaixa(l.posicao, l.posicaoFim)]));
   return (
     <>
       <div className="rolagem" tabIndex={0} role="region" aria-label={titulo}>
@@ -43,7 +43,7 @@ export function TabelaClassificacao({ titulo, linhas, clubes, zonas, avisarEmpat
               <Cabecalho sigla="Pos." nome="Posição" />
               <th scope="col">Clube</th>
               {COLUNAS.map(({ sigla, nome }) => <Cabecalho key={sigla} sigla={sigla} nome={nome} />)}
-              {anteriores && <Cabecalho sigla="Ant." nome="Posição antes da simulação" />}
+              {atual && <Cabecalho sigla="Atual" nome="Posição atual, sem a simulação" />}
             </tr>
           </thead>
           <tbody>
@@ -65,7 +65,7 @@ export function TabelaClassificacao({ titulo, linhas, clubes, zonas, avisarEmpat
                     )}
                   </th>
                   {COLUNAS.map(({ sigla, valor }) => <td key={sigla}>{valor(linha)}</td>)}
-                  {anteriores && <td className="text-nowrap">{posicaoAnterior.get(linha.clubeId)}</td>}
+                  {atual && <td className="text-nowrap">{posicaoAtual.get(linha.clubeId)}</td>}
                 </tr>
               );
             })}

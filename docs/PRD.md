@@ -24,7 +24,7 @@ A plataforma deverá permitir que os torcedores:
 - Consultem informações e estatísticas dos clubes e jogadores.
 - Explorem históricos e confrontos entre equipes.
 - Consultem o ranking dos clubes paulistas.
-- Simulem resultados da próxima rodada e visualizem seus impactos na classificação.
+- Simulem resultados das rodadas restantes da primeira fase e visualizem seus impactos na classificação.
 - Consultem análises e projeções fundamentadas em dados públicos disponíveis.
 
 As informações deverão ser apresentadas de maneira organizada, clara e acessível, atendendo tanto quem deseja uma consulta rápida quanto quem procura análises mais aprofundadas.
@@ -63,7 +63,7 @@ A navegação principal será composta por sete áreas:
 1. **Início:** visão geral do campeonato e principais destaques.
 2. **Jogos:** partidas, resultados e informações dos confrontos.
 3. **Classificação:** tabela oficial e evolução rodada a rodada.
-4. **Simulador:** ferramenta para simulação dos resultados da próxima rodada.
+4. **Simulador:** ferramenta para simulação dos resultados das rodadas restantes da primeira fase.
 5. **Análises:** estatísticas, históricos e previsões.
 6. **Clubes:** informações individuais e desempenho das equipes.
 7. **Ranking FPF:** posição e pontuação dos clubes paulistas no ranking.
@@ -176,16 +176,16 @@ A classificação histórica deverá refletir os resultados oficiais registrados
 
 ### 5.4. Simulador
 
-O simulador permitirá que o usuário projete os resultados da próxima rodada e visualize como esses resultados afetariam a classificação do campeonato.
+O simulador permitirá que o usuário projete os resultados das rodadas restantes da primeira fase e visualize como esses resultados afetariam a classificação do campeonato.
 
-O MVP deverá contemplar a simulação de uma única rodada por vez.
+O MVP deverá contemplar a simulação de todas as rodadas da primeira fase com jogos sem resultado, com navegação entre elas.
 
 **Funcionalidades:**
 
-1. Carregar automaticamente os jogos programados para a próxima rodada.
-2. Permitir que o usuário informe ou altere o placar de cada partida.
+1. Abrir na próxima rodada e permitir avançar, voltar ou escolher outra rodada com jogos sem resultado.
+2. Permitir que o usuário informe ou altere o placar de cada partida ainda sem resultado, inclusive as adiadas.
 3. Recalcular automaticamente a classificação após cada alteração.
-4. Apresentar a classificação projetada ao término da rodada simulada.
+4. Apresentar a classificação projetada ao término da rodada escolhida.
 5. Diferenciar visualmente a classificação oficial da classificação simulada.
 
 **Regras de negócio:**
@@ -196,7 +196,9 @@ O MVP deverá contemplar a simulação de uma única rodada por vez.
 - A classificação deverá ser recalculada sempre que um placar for alterado.
 - A simulação não poderá modificar os resultados ou a classificação oficial.
 - Os critérios de pontuação, classificação e desempate deverão seguir o regulamento oficial do Campeonato Paulista de 2027.
-- O simulador deverá considerar apenas a próxima rodada disponível, não permitindo simulações consecutivas de várias rodadas no MVP.
+- A classificação projetada deverá considerar os resultados oficiais e os placares informados até a rodada escolhida, sem descartar rodadas já disputadas.
+- Trocar de rodada não poderá apagar os placares informados.
+- O simulador não contemplará o mata-mata no MVP.
 
 ### 5.5. Análises
 
@@ -411,11 +413,11 @@ As seguintes funcionalidades não farão parte do MVP:
 - Notificações push.
 - Aplicativos nativos para Android e iOS.
 - Atualização automática em tempo real.
-- Simulação de múltiplas rodadas consecutivas.
+- Simulação do mata-mata.
 - Dependência obrigatória de APIs pagas.
 - Monetização e publicidade.
 
-O simulador de resultados de uma única rodada estará incluído no MVP, conforme descrito na seção 5.4.
+O simulador de resultados das rodadas da primeira fase estará incluído no MVP, conforme descrito na seção 5.4.
 
 ## 8. Evoluções Futuras
 
@@ -437,7 +439,7 @@ Expandir a base histórica para contemplar temporadas anteriores e permitir aná
 
 Evoluir o simulador para permitir:
 
-- Simulação de várias rodadas consecutivas.
+- Simulação do mata-mata.
 - Projeção de diferentes cenários.
 - Análise de probabilidades de classificação.
 - Avaliação de cenários de resultados para cada clube.
