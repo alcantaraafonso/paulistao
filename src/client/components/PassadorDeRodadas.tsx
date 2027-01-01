@@ -1,11 +1,14 @@
 interface Props {
   rodadas: { rodada: number; completos: number; total: number }[];
   escolhida: number;
+  /** Pelas setas. */
+  aoAvancar: (rodada: number) => void;
+  /** Pela lista. Não deve mover o foco: alguns navegadores trocam a opção a cada tecla de seta. */
   aoEscolher: (rodada: number) => void;
 }
 
 /** Avança, volta ou vai direto a uma rodada. Com uma só, não há o que escolher, e nada aparece. */
-export function PassadorDeRodadas({ rodadas, escolhida, aoEscolher }: Props) {
+export function PassadorDeRodadas({ rodadas, escolhida, aoAvancar, aoEscolher }: Props) {
   if (rodadas.length < 2) return null;
   const posicao = rodadas.findIndex((r) => r.rodada === escolhida);
   const botao = (nome: string, seta: string, destino: number | undefined) => (
@@ -16,13 +19,13 @@ export function PassadorDeRodadas({ rodadas, escolhida, aoEscolher }: Props) {
       aria-label={nome}
       title={nome}
       aria-disabled={destino === undefined}
-      onClick={() => { if (destino !== undefined) aoEscolher(destino); }}
+      onClick={() => { if (destino !== undefined) aoAvancar(destino); }}
     >
       <span aria-hidden="true">{seta}</span>
     </button>
   );
   return (
-    <div className="passador mb-3" role="group" aria-label="Escolher a rodada">
+    <div className="passador mt-3" role="group" aria-label="Escolher a rodada">
       {botao('Rodada anterior', '‹', rodadas[posicao - 1]?.rodada)}
       <select className="form-select" aria-label="Rodada" value={escolhida} onChange={(e) => aoEscolher(Number(e.target.value))}>
         {rodadas.map(({ rodada, completos, total }) => (

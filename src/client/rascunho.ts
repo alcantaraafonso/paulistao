@@ -18,14 +18,15 @@ const rascunhoSchema = z.object({
 });
 
 type ConteudoDoRascunho = z.infer<typeof rascunhoSchema> & { placares: Placares };
-/** `incompletos`: placares que ficaram de fora por terem só um dos lados. */
-export type ResultadoDaGravacao = { tipo: 'salva'; nome: string; incompletos: number } | Recusa;
+export type FalhaAoSalvar = Recusa['tipo'];
 
 export interface EstadoDoRascunho {
   conteudo: ConteudoDoRascunho;
   gravando: boolean;
-  /** Da última gravação, para quem saiu da página antes da resposta. */
-  resultado: ResultadoDaGravacao | null;
+  /** Última gravação que deu certo, até o aviso sumir. `incompletos`: placares que ficaram de fora por terem só um dos lados. */
+  salva: { nome: string; incompletos: number } | null;
+  /** Da última gravação, até a próxima ação, inclusive para quem saiu da página antes da resposta. */
+  falha: FalhaAoSalvar | null;
   /** Falso quando o navegador não deixa guardar: o rascunho só dura até recarregar a página. */
   guardado: boolean;
 }
@@ -52,7 +53,7 @@ function ler(armazem: Dependencias['armazem']): ConteudoDoRascunho {
 export function criarRascunho({ armazem, salvar }: Dependencias) {
   const ouvintes = new Set<() => void>();
   let gravacao: Promise<void> | null = null;
-  let estado: EstadoDoRascunho = { conteudo: ler(armazem), gravando: false, resultado: null, guardado: true };
+  let estado: EstadoDoRascunho = { conteudo: ler(armazem), gravando: false, salva: null, falha: null, guardado: true };
 
   function guardar(conteudo: ConteudoDoRascunho): boolean {
     try {
@@ -72,21 +73,18 @@ export function criarRascunho({ armazem, salvar }: Dependencias) {
   }
   estado.guardado = guardar(estado.conteudo);
 
-  /** A confirmação de que salvou deixa de valer na primeira mudança; uma falha continua à vista. */
-  const semConfirmacao = () => (estado.resultado?.tipo === 'salva' ? null : estado.resultado);
-
-  async function gravar(dados: DadosSimulacao, incompletos: number, comoNova: boolean) {
+  async function gravar(dados: DadosSimulacao, incompletos: number) {
     const enviado = estado.conteudo;
-    const r = await salvar(comoNova ? null : (enviado.simulacao?.id ?? null), dados);
+    const r = await salvar(enviado.simulacao?.id ?? null, dados);
     const { conteudo } = estado;
     if (r.tipo === 'salva') {
       const mesmoNome = conteudo.nome === enviado.nome;
       const alterado = incompletos > 0 || !mesmoNome || conteudo.placares !== enviado.placares;
       const { id, nome } = r.simulacao;
-      return mudar({ gravando: false, resultado: { tipo: 'salva', nome, incompletos }, conteudo: { simulacao: { id, nome }, nome: mesmoNome ? null : conteudo.nome, alterado } });
+      return mudar({ gravando: false, salva: { nome, incompletos }, conteudo: { simulacao: { id, nome }, nome: mesmoNome ? null : conteudo.nome, alterado } });
     }
     mudar({
-      gravando: false, resultado: r,
+      gravando: false, falha: r.tipo,
       // Excluída em outro lugar: o que está na tela pode ser a única cópia.
       ...(r.tipo === 'nao-encontrada' && { conteudo: { simulacao: null, nome: conteudo.nome ?? dados.nome, alterado: preenchido(conteudo.placares) } }),
     });
@@ -100,29 +98,30 @@ export function criarRascunho({ armazem, salvar }: Dependencias) {
     },
 
     mudarPlacares: (placares: Placares) =>
-      mudar({ resultado: semConfirmacao(), conteudo: { placares, alterado: estado.conteudo.simulacao !== null || preenchido(placares) } }),
+      mudar({ conteudo: { placares, alterado: estado.conteudo.simulacao !== null || preenchido(placares) } }),
     mudarRodada: (rodada: number) => mudar({ conteudo: { rodada } }),
-    mudarNome: (nome: string) => mudar({ resultado: semConfirmacao(), conteudo: { nome, alterado: estado.conteudo.alterado || estado.conteudo.simulacao !== null } }),
+    mudarNome: (nome: string) => mudar({ conteudo: { nome, alterado: estado.conteudo.alterado || estado.conteudo.simulacao !== null } }),
 
     abrir: ({ id, nome, rodada, placares }: Simulacao) =>
-      mudar({ resultado: null, conteudo: { placares: paraCampos(placares), rodada, nome: null, simulacao: { id, nome }, alterado: false } }),
-    novo: () => mudar({ resultado: null, conteudo: NOVO }),
+      mudar({ falha: null, conteudo: { placares: paraCampos(placares), rodada, nome: null, simulacao: { id, nome }, alterado: false } }),
+    novo: () => mudar({ falha: null, conteudo: NOVO }),
     /** Mantém os placares, sem o nome, como uma simulação não salva. Com `id`, só se for essa a aberta. */
     desligar(id?: string) {
       const { simulacao, placares } = estado.conteudo;
-      if (id === undefined || id === simulacao?.id) mudar({ resultado: null, conteudo: { simulacao: null, nome: null, alterado: preenchido(placares) } });
+      if (id === undefined || id === simulacao?.id) mudar({ salva: null, falha: null, conteudo: { simulacao: null, nome: null, alterado: preenchido(placares) } });
     },
 
-    /** Um segundo pedido durante a gravação é ignorado. */
-    salvar(dados: DadosSimulacao, { incompletos, comoNova }: { incompletos: number; comoNova: boolean }): Promise<void> {
+    /** Cria ou, com uma simulação aberta, substitui. Um segundo pedido durante a gravação é ignorado. */
+    salvar(dados: DadosSimulacao, incompletos: number): Promise<void> {
       if (gravacao) return gravacao;
-      mudar({ gravando: true, resultado: null });
-      gravacao = gravar(dados, incompletos, comoNova).finally(() => { gravacao = null; });
+      mudar({ gravando: true, salva: null, falha: null });
+      gravacao = gravar(dados, incompletos).finally(() => { gravacao = null; });
       return gravacao;
     },
     /** Quem troca a simulação espera a gravação em andamento, que tem prazo. */
     aguardarGravacao: (): Promise<void> => gravacao ?? Promise.resolve(),
-    esquecerResultado: () => mudar({ resultado: null }),
+    esquecerFalha: () => mudar({ falha: null }),
+    fecharConfirmacao: () => mudar({ salva: null }),
   };
 }
 
@@ -142,8 +141,7 @@ export async function podeTrocar(pergunta: string, desistiu: () => boolean): Pro
   const { gravando } = rascunho.ler();
   await rascunho.aguardarGravacao();
   if (desistiu()) return false;
-  const { conteudo, resultado } = rascunho.ler();
+  const { conteudo, falha } = rascunho.ler();
   if (!conteudo.alterado) return true;
-  const falhou = gravando && resultado?.tipo !== 'salva';
-  return window.confirm(`${falhou ? 'Não foi possível salvar: os placares do simulador não foram salvos.' : 'Há alterações não salvas no simulador.'} ${pergunta}`);
+  return window.confirm(`${gravando && falha ? 'Não foi possível salvar: os placares do simulador não foram salvos.' : 'Há alterações não salvas no simulador.'} ${pergunta}`);
 }

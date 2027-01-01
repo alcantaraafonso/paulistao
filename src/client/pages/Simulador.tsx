@@ -28,7 +28,7 @@ export function Simulador() {
   const atualizou = useRef(false);
   const atualizarJogos = () => {
     atualizou.current = true;
-    rascunho.esquecerResultado();
+    rascunho.esquecerFalha();
     tentarNovamente();
   };
   useEffect(() => {
@@ -73,9 +73,7 @@ function Simulacao({ dados, regulamento, abertura, atualizarJogos }: Props & { r
   const escolhida = rodadaVigente(conteudo.rodada, rodadas, abertura);
   const preenchidas = rodadasPreenchidas(jogos, placares);
   const substituidos = contarSubstituidos(jogos, placares);
-  const posicao = rodadas.findIndex((r) => r.rodada === escolhida);
-  const { completos = 0, total = 0 } = rodadas[posicao] ?? {};
-  const seguinte = rodadas[posicao + 1]?.rodada;
+  const { completos = 0, total = 0 } = rodadas.find((r) => r.rodada === escolhida) ?? {};
   const daRodada = jogos.filter((j) => j.rodada === escolhida);
   const encerrados = daRodada.filter((j) => j.situacao === 'encerrada');
 
@@ -125,17 +123,12 @@ function Simulacao({ dados, regulamento, abertura, atualizarJogos }: Props & { r
       <div className="row g-4 mt-0 mb-4">
         <section className="col-xl-5">
           <h2 id={ID_RODADA} className="ancora" tabIndex={-1}>Rodada {escolhida}</h2>
-          <PassadorDeRodadas rodadas={rodadas} escolhida={escolhida} aoEscolher={rascunho.mudarRodada} />
           <p role="status">
             Rodada {escolhida} de {totalRodadas}: {completos} de {total} {total === 1 ? 'placar completo' : 'placares completos'}
           </p>
           <PlacaresSimulados jogos={simulaveis(daRodada)} placares={placares} aoMudar={rascunho.mudarPlacares} />
+          <PassadorDeRodadas rodadas={rodadas} escolhida={escolhida} aoAvancar={irParaRodada} aoEscolher={rascunho.mudarRodada} />
           <div className="d-flex flex-wrap gap-2 mt-3">
-            {seguinte !== undefined && (
-              <button type="button" className="btn btn-primary" onClick={() => irParaRodada(seguinte)}>
-                Ir para a rodada {seguinte}
-              </button>
-            )}
             <button type="button" className="btn btn-outline-dark" disabled={!preenchidas.has(escolhida)} onClick={() => rascunho.mudarPlacares(limparRodada(placares, jogos, escolhida))}>
               Limpar esta rodada
             </button>
@@ -155,9 +148,7 @@ function Simulacao({ dados, regulamento, abertura, atualizarJogos }: Props & { r
         </section>
         <div className="col-xl-7">
           <section className="simulada">
-            <h2>
-              Classificação simulada <span className="badge text-bg-dark fs-6 align-middle">Simulação</span>
-            </h2>
+            <h2>Classificação simulada</h2>
             <p className="mb-2">
               <strong>Até a rodada {ate}.</strong> {descreverSimulada(simulada, simulados.length, oficiais.length - oficiaisAtuais.length)}
             </p>

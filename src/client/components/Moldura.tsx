@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router';
 import { areaDe, AREAS } from '../areas.ts';
 import type { DefinirTitulo } from '../titulo.ts';
 import { AcessoConta } from './AcessoConta.tsx';
+import { ConfirmacaoDaSimulacao } from './ConfirmacaoDaSimulacao.tsx';
 
 /** Cabeçalho, menu e rodapé comuns a todas as páginas. */
 export function Moldura() {
@@ -51,6 +52,7 @@ export function Moldura() {
           </nav>
         </div>
       </header>
+      <ConfirmacaoDaSimulacao />
       <main id="conteudo" ref={conteudo} tabIndex={-1} className="container py-4">
         <Outlet context={definirTitulo satisfies DefinirTitulo} />
       </main>

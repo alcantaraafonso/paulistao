@@ -232,10 +232,11 @@ Botão global, conforme as seções 6.3 e 6.4 do PRD:
 
 ### Simulador (`/simulador`)
 
-- Simulação dos resultados de todas as rodadas da primeira fase com jogos sem resultado, inclusive adiados, com um passador entre elas
+- Simulação dos resultados de todas as rodadas da primeira fase com jogos sem resultado, inclusive adiados, com um passador entre elas, depois dos jogos
 - Classificação até a rodada escolhida, atualizada na tela a cada placar informado e identificada como simulada
 - Placares não salvos guardados só na aba do navegador, e borda vermelha nos incompletos
 - Salvar na conta, listar (`/simulacoes`), reabrir, alterar e excluir simulações. O resultado oficial prevalece ao reabrir
+- Confirmação de que salvou em um aviso temporário (`components/Toast.tsx`). As falhas ficam fixas na página
 
 ### Conta (`/entrar`, `/conta` e `/privacidade`)
 
@@ -285,6 +286,7 @@ Valem para qualquer tarefa. Os detalhes estão nos documentos citados no fim des
 - Tratar os estados de carregamento, erro e lista vazia em toda tela que consome a API.
 - Manter a interface responsiva, com o grid e os componentes do Bootstrap antes de CSS próprio.
 - Textos da interface em português do Brasil.
+- Botões principais em azul (`btn-primary`). Nos botões, o vermelho é só para excluir.
 
 ## OpenSpec
 

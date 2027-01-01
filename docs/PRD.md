@@ -190,7 +190,7 @@ O MVP deverá contemplar a simulação de todas as rodadas da primeira fase com 
 4. Apresentar a classificação projetada ao término da rodada escolhida.
 5. Diferenciar visualmente a classificação oficial da classificação simulada.
 6. Destacar os placares incompletos.
-7. Salvar a simulação na conta do visitante, com um nome, e depois reabrir, alterar, salvar como nova ou excluir.
+7. Salvar a simulação na conta do visitante, com um nome, e depois reabrir, alterar ou excluir.
 
 **Regras de negócio:**
 
