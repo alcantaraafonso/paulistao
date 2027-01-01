@@ -7,26 +7,30 @@ Define como o visitante simula os placares das rodadas da primeira fase ainda se
 ## Requirements
 
 ### Requirement: Próxima rodada
-O simulador DEVE (MUST) usar uma única rodada: a primeira da primeira fase com jogos agendados ou em andamento. Jogos adiados não contam, e jogos remarcados não fazem uma rodada antiga voltar a ser a próxima, salvo se só restarem jogos remarcados: vale então a menor rodada entre eles. O visitante não escolhe a rodada.
+O simulador DEVE (MUST) abrir na primeira rodada da primeira fase com jogos agendados ou em andamento. Jogos adiados não contam para essa escolha, e jogos remarcados não fazem uma rodada antiga voltar a ser a próxima, salvo se só restarem jogos remarcados: vale então a menor rodada entre eles. Se só restarem jogos adiados, abre na menor rodada entre eles.
 
 #### Scenario: Dados iniciais
 - **WHEN** o visitante abre `/simulador` com os dados atuais
-- **THEN** a página mostra os 8 jogos da rodada 1, na ordem de data, horário e mandante
+- **THEN** a página mostra os 8 jogos da rodada 1, na ordem de data, horário e mandante, e permite chegar até a rodada 8
 
 #### Scenario: Jogo remarcado de rodada antiga
 - **WHEN** um jogo da rodada 1 foi remarcado e está agendado, e a rodada 3 é a primeira com os demais jogos a realizar
-- **THEN** a rodada simulada é a 3, e o jogo da rodada 1 não aparece entre os jogos a simular
+- **THEN** a página abre na rodada 3, e o jogo remarcado pode ser simulado voltando à rodada 1
 
 #### Scenario: Só restam jogos remarcados
 - **WHEN** os únicos jogos a realizar são remarcados, das rodadas 2 e 5
-- **THEN** a rodada simulada é a 2, e só os jogos dela têm campos
+- **THEN** a página abre na rodada 2, e o passador tem só as rodadas 2 e 5
+
+#### Scenario: Só restam jogos adiados
+- **WHEN** os únicos jogos sem resultado são adiados, das rodadas 3 e 6
+- **THEN** a página abre na rodada 3, e os dois podem ser simulados
 
 #### Scenario: Sem rodada a simular
-- **WHEN** os jogos da primeira fase estão todos encerrados ou adiados
+- **WHEN** os jogos da primeira fase estão todos encerrados
 - **THEN** a página informa que não há rodada da primeira fase a simular e oferece um link para a Classificação, sem campos nem tabela
 
 ### Requirement: Placares informados
-Cada jogo agendado ou em andamento da rodada DEVE (MUST) mostrar data, horário e situação e ter um campo de gols para cada clube, vazio ao abrir e alterável à vontade, que aceita só números inteiros de 0 a 99. Um jogo entra na conta quando os dois campos estão preenchidos. A página informa quantos placares estão completos e tem um botão que limpa todos.
+Cada jogo sem resultado oficial da rodada escolhida DEVE (MUST) mostrar data, horário e situação e ter um campo de gols para cada clube, vazio ao abrir e alterável à vontade, que aceita só números inteiros de 0 a 99. Um jogo pode entrar na conta quando os dois campos estão preenchidos. A página informa quantos placares da rodada estão completos e permite limpar só a rodada escolhida ou todas.
 
 #### Scenario: Placar incompleto
 - **WHEN** o visitante informa só os gols do mandante
@@ -37,42 +41,67 @@ Cada jogo agendado ou em andamento da rodada DEVE (MUST) mostrar data, horário 
 - **THEN** o campo mantém o valor anterior
 
 #### Scenario: Limpar
-- **WHEN** há placares informados e o visitante aciona "Limpar placares"
-- **THEN** todos os campos ficam vazios, e a classificação simulada volta a ser igual à atual
+- **WHEN** há placares nas rodadas 1 e 2, e o visitante limpa a rodada 2
+- **THEN** só os campos da rodada 2 ficam vazios, e a classificação é recalculada
+
+#### Scenario: Limpar todas
+- **WHEN** há placares em mais de uma rodada, e o visitante aciona "Limpar todas as rodadas"
+- **THEN** a página pede confirmação e, só se ela for dada, esvazia todos os campos
 
 #### Scenario: Jogo em andamento
 - **WHEN** um jogo da rodada está em andamento com placar parcial registrado
 - **THEN** ele aparece como "Em andamento" e pode ser simulado, e o placar parcial não preenche os campos nem entra na conta
 
+#### Scenario: Jogo adiado
+- **WHEN** a rodada escolhida tem um jogo adiado
+- **THEN** ele aparece como "Adiado", tem campos de placar e entra na conta se os dois forem preenchidos
+
 ### Requirement: Resultados oficiais preservados
-Jogos da rodada já encerrados ou adiados DEVEM (MUST) aparecer separados, sem campos de placar. Os encerrados entram na conta com o resultado oficial; os adiados ficam fora. A simulação NÃO DEVE (MUST NOT) alterar nenhum dado do portal.
+Jogos já encerrados da rodada escolhida DEVEM (MUST) aparecer separados, com o resultado oficial e sem campos de placar. A simulação NÃO DEVE (MUST NOT) alterar nenhum dado do portal.
 
 #### Scenario: Rodada em parte encerrada
-- **WHEN** a próxima rodada tem 2 jogos encerrados, 1 adiado e 5 agendados
-- **THEN** só os 5 agendados têm campos, e os outros 3 aparecem em "Fora da simulação", com o resultado ou a situação
+- **WHEN** a rodada escolhida tem 2 jogos encerrados, 1 adiado e 5 agendados
+- **THEN** os 5 agendados e o adiado têm campos, e os 2 encerrados aparecem em "Resultados oficiais"
 
 #### Scenario: Dados oficiais intactos
-- **WHEN** o visitante simula a rodada e depois abre Jogos e Classificação
+- **WHEN** o visitante simula várias rodadas e depois abre Jogos e Classificação
 - **THEN** as duas páginas mostram os mesmos dados de antes, sem os placares simulados
 
 ### Requirement: Resultados considerados
-A simulação DEVE (MUST) partir dos resultados oficiais da primeira fase até a rodada simulada ou até a rodada em que a página de Classificação abre, a que for maior. A página informa essa rodada.
+A classificação simulada DEVE (MUST) considerar os resultados oficiais e os placares completos da primeira fase até a rodada escolhida ou até a última disputada, a que for maior. Um jogo antecipado isolado não torna a sua rodada disputada, e uma rodada inteira adiada não interrompe a contagem. A página informa a rodada considerada. Placares de rodadas posteriores a ela continuam guardados, mas não entram na conta.
 
 #### Scenario: Rodada seguinte
-- **WHEN** as rodadas 1 a 3 estão encerradas, e a rodada simulada é a 4
-- **THEN** contam os resultados das rodadas 1 a 3 e os que já houver na 4
+- **WHEN** as rodadas 1 a 3 estão encerradas, e a rodada escolhida é a 4
+- **THEN** contam os resultados das rodadas 1 a 3, os que já houver na 4 e os placares completos da 4
+
+#### Scenario: Várias rodadas
+- **WHEN** há placares completos nas rodadas 4, 5 e 6, e a rodada escolhida é a 6
+- **THEN** a tabela soma os resultados oficiais e os placares das três rodadas
+- **AND** ao voltar para a 5, os placares da 6 deixam de contar e continuam preenchidos
+
+#### Scenario: Placar de rodada anterior alterado
+- **WHEN** o visitante altera um placar da rodada 4 e volta para a 6
+- **THEN** a tabela da rodada 6 já reflete a alteração
 
 #### Scenario: Só restam jogos remarcados
 - **WHEN** todas as rodadas têm resultados, e os únicos jogos a realizar são remarcados, das rodadas 2 e 5
-- **THEN** a simulação da rodada 2 parte dos 62 resultados das rodadas 1 a 8, como a tabela que a página de Classificação mostra ao abrir
+- **THEN** a simulação parte dos 62 resultados das rodadas 1 a 8, e soma os placares dos dois jogos em qualquer das duas rodadas
+
+#### Scenario: Rodada inteira adiada
+- **WHEN** as rodadas 1 e 3 a 5 estão encerradas, a 2 está inteira adiada, e o visitante volta da rodada 6 para a 2
+- **THEN** a tabela continua com os 32 resultados das rodadas disputadas e soma os placares da 2
+
+#### Scenario: Jogo antecipado como único resultado
+- **WHEN** o único jogo encerrado é da rodada 8, e a rodada escolhida é a 1
+- **THEN** a tabela usa só os placares da rodada 1, e o resultado da 8 entra quando ela é escolhida
 
 ### Requirement: Classificação simulada
-A cada mudança que complete, altere ou desfaça um placar, a página DEVE (MUST) recalcular a classificação com os resultados oficiais considerados e os placares completos, com a pontuação, os desempates e as zonas do regulamento armazenado. A tabela mostra também a posição de cada clube antes da simulação.
+A cada mudança de placar ou de rodada, a página DEVE (MUST) recalcular a classificação com os resultados e placares considerados, com a pontuação, os desempates e as zonas do regulamento armazenado. A tabela mostra também a posição de cada clube na classificação atual, sem placares simulados.
 
 #### Scenario: Um placar
 - **WHEN** com os dados atuais, o visitante informa Corinthians 2 x 1 Novorizontino
 - **THEN** o Corinthians fica em 1º com 3 pontos, o Novorizontino em 16º, na zona de rebaixamento, e os outros 14 clubes na faixa do 2º ao 15º
-- **AND** a posição anterior de todos é a faixa do 1º ao 16º
+- **AND** a posição atual de todos é a faixa do 1º ao 16º
 
 #### Scenario: Placar alterado
 - **WHEN** o visitante troca esse placar por 1 x 1
@@ -80,7 +109,11 @@ A cada mudança que complete, altere ou desfaça um placar, a página DEVE (MUST
 
 #### Scenario: Nenhum placar completo
 - **WHEN** a página é aberta
-- **THEN** a tabela simulada é igual à atual, e a página informa isso
+- **THEN** a tabela simulada é igual à atual, e a página informa que nenhum placar entrou na conta
+
+#### Scenario: Sem placar em rodada com jogo antecipado
+- **WHEN** as rodadas 1 a 3 estão encerradas, 1 jogo da rodada 8 também, e o visitante escolhe a 8 sem informar placares
+- **THEN** a página informa que nenhum placar entrou na conta e que a simulada inclui 1 resultado oficial que não está na atual, sem dizer que as tabelas são iguais
 
 #### Scenario: Antes do primeiro resultado
 - **WHEN** não há resultado oficial nem placar completo
@@ -88,15 +121,19 @@ A cada mudança que complete, altere ou desfaça um placar, a página DEVE (MUST
 - **AND** ao completar o primeiro placar, só a tabela simulada passa a mostrar os empates pendentes e os motivos
 
 #### Scenario: Fim da primeira fase
-- **WHEN** o visitante simula todos os jogos da rodada 8
-- **THEN** a página mostra zonas e não chama nenhum clube de classificado ou rebaixado
+- **WHEN** o visitante simula todos os jogos até a rodada 8
+- **THEN** cada clube tem 8 jogos na tabela, e a página mostra zonas, sem chamar nenhum clube de classificado ou rebaixado
 
 ### Requirement: Diferença entre simulada e atual
-A página DEVE (MUST) mostrar a classificação simulada e a atual, calculada só com os resultados oficiais considerados. A simulada é identificada por texto e por aparência própria, que não dependa só da cor. Nenhuma das duas é atribuída à FPF.
+A página DEVE (MUST) mostrar a classificação simulada e a atual. A atual usa só os resultados oficiais até a rodada de abertura do simulador ou a última disputada, a que for maior, e não muda com a rodada escolhida. A simulada é identificada por texto e por aparência própria, que não dependa só da cor. Nenhuma das duas é atribuída à FPF.
 
 #### Scenario: Comparação
 - **WHEN** há placares informados
-- **THEN** a tabela simulada tem o título "Classificação simulada" e a marca de simulação, e a tabela atual continua na página, sem os placares simulados
+- **THEN** a tabela simulada tem o título "Classificação simulada", a rodada considerada e a marca de simulação, e a tabela atual continua na página, sem os placares simulados
+
+#### Scenario: Troca de rodada
+- **WHEN** o visitante avança da rodada 4 para a 6
+- **THEN** a tabela atual e a coluna com a posição atual continuam iguais
 
 ### Requirement: Empates na simulação
 Os empates pendentes da simulação DEVEM (MUST) seguir a regra da classificação: mesma faixa de posições, ordem alfabética e motivo. A página informa que o simulador não recebe cartões e que, por isso, empates que dependam deles ou de sorteio continuam pendentes.
@@ -106,18 +143,24 @@ Os empates pendentes da simulação DEVEM (MUST) seguir a regra da classificaç�
 - **THEN** os 8 vencedores ficam na faixa do 1º ao 8º e os 8 perdedores na do 9º ao 16º, com o aviso de que faltam dados de cartões
 
 ### Requirement: Jogos que não entram na conta
-Quando houver, a página DEVE (MUST) informar quantos jogos de outras rodadas, até a considerada, estão sem resultado e quantos jogos encerrados de rodadas posteriores a ela ficaram fora da conta. Também avisa quando jogos da primeira fase com data passada estão sem resultado.
+Quando houver, a página DEVE (MUST) informar quantos jogos de outras rodadas, até a considerada, estão sem resultado e sem placar completo, e quantos jogos encerrados de rodadas posteriores a ela ficaram fora da conta. Também avisa quando jogos da primeira fase com data passada estão sem resultado.
 
 #### Scenario: Rodada anterior incompleta
-- **WHEN** a rodada simulada é a 3 e há 1 jogo adiado da rodada 1
-- **THEN** a página informa que 1 jogo de outra rodada está sem resultado e não entra na conta
+- **WHEN** a rodada escolhida é a 3 e há 1 jogo adiado da rodada 1, sem placar
+- **THEN** a página informa que 1 jogo de outra rodada está sem placar e não entra na conta
+- **AND** o aviso some quando o visitante completa o placar desse jogo
+
+#### Scenario: Rodada pulada
+- **WHEN** com os dados atuais, o visitante vai direto à rodada 3
+- **THEN** a página informa que 16 jogos de outras rodadas estão sem placar
 
 #### Scenario: Jogo antecipado
-- **WHEN** as rodadas 1 a 3 têm resultados, a rodada simulada é a 4 e há 1 jogo da rodada 8 já encerrado
+- **WHEN** as rodadas 1 a 3 têm resultados, a rodada escolhida é a 4 e há 1 jogo da rodada 8 já encerrado
 - **THEN** ele não entra em nenhuma das duas tabelas, e a página informa isso
+- **AND** passa a entrar na simulada quando a rodada escolhida é a 8
 
 #### Scenario: Base desatualizada
-- **WHEN** a data dos jogos da rodada simulada já passou, e eles continuam agendados
+- **WHEN** a data dos jogos da rodada de abertura já passou, e eles continuam agendados
 - **THEN** a página avisa que os dados podem estar desatualizados e quantos jogos da primeira fase estão sem resultado
 
 ### Requirement: Diferença em relação à tabela publicada
@@ -171,3 +214,30 @@ Em uma tela de 360 px, a página NÃO DEVE (MUST NOT) ter rolagem horizontal; as
 #### Scenario: Atualização anunciada
 - **WHEN** um placar é completado
 - **THEN** a quantidade de placares completos é anunciada sem tirar o foco do campo
+
+### Requirement: Passador de rodadas
+A página DEVE (MUST) permitir avançar, voltar e escolher diretamente qualquer rodada da primeira fase com ao menos um jogo sem resultado oficial, e informar a rodada escolhida, o total de rodadas e quantos placares de cada uma estão completos. Rodadas com todos os jogos encerrados ficam fora do passador. Trocar de rodada preserva todos os placares informados, e rodadas incompletas não impedem de avançar.
+
+#### Scenario: Avançar e voltar
+- **WHEN** o visitante completa 3 placares da rodada 1, avança para a 2 e volta
+- **THEN** os 3 placares da rodada 1 continuam preenchidos
+
+#### Scenario: Limites
+- **WHEN** a rodada escolhida é a primeira ou a última do passador
+- **THEN** a ação de voltar ou a de avançar, respectivamente, fica indisponível
+
+#### Scenario: Rodadas encerradas no meio
+- **WHEN** a rodada 1 tem 1 jogo adiado, as rodadas 2 e 3 estão encerradas, e a rodada escolhida é a 4
+- **THEN** voltar leva à rodada 1, e o passador informa "Rodada 1 de 8"
+
+#### Scenario: Uma única rodada
+- **WHEN** só a rodada 8 tem jogos sem resultado
+- **THEN** a página mostra a rodada 8, sem opções de avançar ou voltar
+
+#### Scenario: Teclado e leitor de tela
+- **WHEN** o visitante avança pelo teclado
+- **THEN** a nova rodada é anunciada, e o foco não se perde, mesmo na última rodada
+
+#### Scenario: Avançar ao fim da lista
+- **WHEN** o visitante aciona "Ir para a rodada 2", depois dos jogos da rodada 1
+- **THEN** a página mostra a rodada 2 a partir do título dela, que recebe o foco
