@@ -243,6 +243,7 @@ Botão global, conforme as seções 6.3 e 6.4 do PRD:
 - Entrada com o Google ou com um código enviado por e-mail, sem senha; só aparecem as formas configuradas
 - Consultar o portal e simular continuam sem login, que só é pedido para salvar simulações
 - Saída e exclusão da conta, e página com os dados guardados
+- Menu "Olá, <começo do e-mail>" no cabeçalho, com "Minha conta", "Minhas simulações" e "Sair". Nenhum nome é pedido nem guardado
 
 ### Fora do escopo da primeira versão
 

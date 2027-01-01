@@ -9,6 +9,12 @@ interface ContaDoVisitante {
   atualizar: () => Promise<void>;
   /** Consulta de novo após uma falha, mostrando o carregamento. */
   tentarNovamente: () => void;
+  /** Pede que "Minha conta" encerre a sessão. Quem pede leva a pessoa até lá. */
+  pedirSaida: () => void;
+  /** Muda a cada pedido de saída. */
+  pedidosDeSaida: number;
+  /** Diz se há um pedido a atender. Cada pedido só é atendido uma vez. */
+  atenderSaida: () => boolean;
 }
 
 const Contexto = createContext<ContaDoVisitante | null>(null);
@@ -17,6 +23,8 @@ const Contexto = createContext<ContaDoVisitante | null>(null);
 export function ProvedorDaConta({ children }: { children: ReactNode }) {
   const [consulta, setConsulta] = useState<Consulta<Conta>>({ fase: 'carregando' });
   const pedidoAtual = useRef<AbortController>(null);
+  const saidaPedida = useRef(false);
+  const [pedidosDeSaida, setPedidosDeSaida] = useState(0);
 
   const atualizar = useCallback(async () => {
     // Só a resposta do pedido mais recente vale.
@@ -32,11 +40,24 @@ export function ProvedorDaConta({ children }: { children: ReactNode }) {
     return () => pedidoAtual.current?.abort();
   }, [atualizar]);
 
+  const pedirSaida = useCallback(() => {
+    saidaPedida.current = true;
+    setPedidosDeSaida((n) => n + 1);
+  }, []);
+  const atenderSaida = useCallback(() => {
+    const pedida = saidaPedida.current;
+    saidaPedida.current = false;
+    return pedida;
+  }, []);
+
   const valor = useMemo(() => ({
     consulta,
     atualizar,
     tentarNovamente: () => { setConsulta({ fase: 'carregando' }); void atualizar(); },
-  }), [consulta, atualizar]);
+    pedirSaida,
+    pedidosDeSaida,
+    atenderSaida,
+  }), [consulta, atualizar, pedirSaida, pedidosDeSaida, atenderSaida]);
   return <Contexto value={valor}>{children}</Contexto>;
 }
 

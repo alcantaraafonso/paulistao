@@ -68,7 +68,7 @@ A navegação principal será composta por sete áreas:
 6. **Clubes:** informações individuais e desempenho das equipes.
 7. **Ranking FPF:** posição e pontuação dos clubes paulistas no ranking.
 
-Fora do menu, o cabeçalho dará acesso à conta do visitante, quando o login estiver configurado, e o rodapé, à página de privacidade.
+Fora do menu, o cabeçalho dará acesso à entrada, quando o login estiver configurado. Para quem entrou, mostrará um menu com a conta, as simulações salvas e a saída. O rodapé dará acesso à página de privacidade.
 
 ## 5. Descrição de cada página
 
@@ -330,6 +330,7 @@ A conta permitirá guardar simulações e consultá-las em outros aparelhos. Con
 2. Criar a conta automaticamente no primeiro acesso.
 3. Sair da conta e excluí-la.
 4. Listar, abrir e excluir as simulações salvas.
+5. Mostrar no cabeçalho uma saudação com o começo do e-mail, que abre o menu da conta.
 
 **Regras de negócio:**
 

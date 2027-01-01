@@ -10,7 +10,10 @@ import { useTitulo } from '../titulo.ts';
 
 export function MinhaConta() {
   useTitulo('Minha conta');
-  const { consulta, atualizar, tentarNovamente } = useConta();
+  const { consulta, atualizar, tentarNovamente, atenderSaida } = useConta();
+  const semUsuario = consulta.fase === 'erro' || (consulta.fase === 'pronta' && !consulta.dados.usuario);
+  // Um pedido de saída que já não tem o que encerrar não pode valer para a próxima sessão.
+  useEffect(() => { if (semUsuario) atenderSaida(); }, [semUsuario, atenderSaida]);
   const [mensagem, setMensagem] = useState<string | null>(null);
   const aviso = useRef<HTMLParagraphElement>(null);
   // Os botões somem depois da ação: o foco passa para o resultado dela.
@@ -36,23 +39,27 @@ function Dados({ usuario, aoConcluir }: { usuario: NonNullable<Conta['usuario']>
   const [erro, setErro] = useState<string | null>(null);
   const [executando, setExecutando] = useState<'sair' | 'excluir' | null>(null);
   const { gravando } = useRascunho();
+  const { pedidosDeSaida, atenderSaida } = useConta();
 
-  async function executar(nome: 'sair' | 'excluir', acao: () => Promise<void>) {
+  async function executar(nome: 'sair' | 'excluir', acao: (naoSalvou: boolean) => Promise<void>) {
     if (executando) return;
     setExecutando(nome);
     setErro(null);
     // Uma simulação que está sendo salva ainda é desta conta.
+    const salvava = rascunho.ler().gravando;
     await rascunho.aguardarGravacao();
-    await acao();
+    await acao(salvava && rascunho.ler().falha !== null);
     setExecutando(null);
   }
-  const aoSair = () => executar('sair', async () => {
+  const aoSair = () => executar('sair', async (naoSalvou) => {
     if (await sair()) {
       rascunho.desligar();
-      return aoConcluir('Você saiu da conta neste navegador.');
+      return aoConcluir(`Você saiu da conta neste navegador.${naoSalvou ? ' A simulação não foi salva, e os placares continuam no simulador.' : ''}`);
     }
     setErro('Não foi possível sair. Você continua na conta. Tente de novo.');
   });
+  // A saída escolhida no menu do cabeçalho.
+  useEffect(() => { if (atenderSaida()) void aoSair(); }, [pedidosDeSaida]);
   const aoExcluir = () => {
     if (!window.confirm('Excluir a conta? Os dados dela e as simulações salvas serão apagados, e não há como desfazer.')) return;
     void executar('excluir', async () => {

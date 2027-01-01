@@ -12,7 +12,7 @@ export function Privacidade() {
 
       <h2>O que é guardado e para quê</h2>
       <ul>
-        <li><strong>E-mail:</strong> identifica a sua conta e recebe o código de entrada. Não é usado para divulgação.</li>
+        <li><strong>E-mail:</strong> identifica a sua conta e recebe o código de entrada. O começo dele aparece no cabeçalho, só para quem entrou na conta. Não é usado para divulgação.</li>
         <li><strong>Identificador da conta Google:</strong> só se você entrar com o Google, para reconhecer a conta mesmo que o e-mail mude. O portal não recebe a sua senha e não guarda nome, foto nem acesso à conta Google.</li>
         <li><strong>Datas e identificadores internos:</strong> quando a conta foi criada, quando cada sessão começou e quando ela vence. Da sessão, fica só um código embaralhado, que não permite entrar na conta.</li>
         <li><strong>Aviso de e-mail em uso:</strong> só se o e-mail atual da sua conta Google já pertencer a outra conta do portal, e enquanto durar a sessão.</li>
