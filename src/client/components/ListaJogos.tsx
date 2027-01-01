@@ -1,13 +1,7 @@
-import type { Clube, Jogo } from '../../shared/types/comum.ts';
+import type { Jogo } from '../../shared/types/comum.ts';
 import { formatarInicio } from '../formatacao.ts';
-import { Escudo } from './Escudo.tsx';
-
-const SITUACOES: Record<Jogo['situacao'], string> = {
-  agendada: 'Agendado',
-  em_andamento: 'Em andamento',
-  encerrada: 'Encerrado',
-  adiada: 'Adiado',
-};
+import { SITUACOES } from '../textos.ts';
+import { Time } from './Time.tsx';
 
 export function ListaJogos({ jogos, mostrarFase = false }: { jogos: Jogo[]; mostrarFase?: boolean }) {
   return (
@@ -30,14 +24,5 @@ export function ListaJogos({ jogos, mostrarFase = false }: { jogos: Jogo[]; most
         </li>
       ))}
     </ul>
-  );
-}
-
-function Time({ clube }: { clube: Clube }) {
-  return (
-    <span className="time">
-      <Escudo clube={clube} />
-      <span>{clube.nome}</span>
-    </span>
   );
 }

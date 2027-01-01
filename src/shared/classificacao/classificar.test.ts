@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import type { Regulamento } from '../types/classificacao.ts';
-import { classificar, zonaDe, type Resultado } from './classificar.ts';
+import type { Regulamento, Resultado } from '../types/classificacao.ts';
+import { classificar, zonaDe } from './classificar.ts';
 
 const REGULAMENTO: Regulamento = {
   versao: 'teste',

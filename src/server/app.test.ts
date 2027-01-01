@@ -8,6 +8,7 @@ import { clubesSchema, paginaClubeSchema } from '../shared/types/clubes.ts';
 import { inicioSchema } from '../shared/types/inicio.ts';
 import { jogosSchema } from '../shared/types/jogos.ts';
 import { rankingSchema } from '../shared/types/ranking.ts';
+import { simuladorSchema } from '../shared/types/simulador.ts';
 import { statusSchema } from '../shared/types/status.ts';
 import { criarApp } from './app.ts';
 import { migrarBanco, type Banco } from './db/conexao.ts';
@@ -167,6 +168,31 @@ test('falha ao listar os jogos responde 500 sem detalhes', async () => {
   const r = await app.inject('/api/jogos');
   expect(r.statusCode).toBe(500);
   expect(r.json()).toEqual({ error: 'Erro interno. Tente novamente mais tarde.' });
+});
+
+test('simulador com banco vazio informa o motivo', async () => {
+  const r = await app.inject('/api/simulador');
+  expect(r.statusCode).toBe(200);
+  expect(simuladorSchema.strict().parse(r.json())).toEqual({
+    motivo: 'sem-regulamento', rodada: null, ateRodada: null, regulamento: null, clubes: [], jogos: [], fora: [], resultados: [],
+    outrosSemResultado: 0, encerradosDepois: 0, jogosSemResultado: 0, publicada: null, fontes: { jogos: null, regulamento: null },
+  });
+});
+
+test('simulador com os dados oficiais traz a rodada 1', async () => {
+  carregarDados(banco, validarConjuntos(lerSeed()));
+  const r = await app.inject('/api/simulador');
+  const s = simuladorSchema.strict().parse(r.json());
+  expect(s).toMatchObject({ motivo: null, rodada: 1, ateRodada: 1, fora: [], resultados: [], jogosSemResultado: 0, publicada: null });
+  expect(s.jogos).toHaveLength(8);
+  expect(s.jogos[0]).toMatchObject({ mandante: { nome: 'Corinthians' }, visitante: { nome: 'Novorizontino' } });
+  expect(s.clubes).toHaveLength(16);
+  expect(s.fontes.regulamento?.origem).toMatch(/^Regulamento Específico/);
+  expect(r.body).not.toContain('fontes/');
+});
+
+test('o simulador não aceita gravação', async () => {
+  for (const method of ['POST', 'PUT', 'DELETE'] as const) expect((await app.inject({ method, url: '/api/simulador' })).statusCode).toBe(404);
 });
 
 test('ranking com banco vazio', async () => {

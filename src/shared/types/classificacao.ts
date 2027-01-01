@@ -13,6 +13,16 @@ export const regulamentoSchema = z.object({
   zonas: z.array(z.object({ nome: z.string(), tipo: z.enum(['classificacao', 'rebaixamento', 'outra']), de: positivo, ate: positivo })),
 });
 
+/** Resultado de um jogo, oficial ou simulado, como o cálculo o recebe. */
+export const resultadoSchema = z.object({
+  mandanteId: z.string(),
+  visitanteId: z.string(),
+  golsMandante: contagem,
+  golsVisitante: contagem,
+  /** Nulo quando a fonte não informa os cartões, ou se o placar é simulado. */
+  cartoes: z.object({ amarelosMandante: contagem, vermelhosMandante: contagem, amarelosVisitante: contagem, vermelhosVisitante: contagem }).nullable(),
+});
+
 export const linhaSchema = z.object({
   clubeId: z.string(),
   posicao: positivo,
@@ -58,6 +68,7 @@ export const classificacaoSchema = z.object({
 export type Regulamento = z.infer<typeof regulamentoSchema>;
 export type Pontos = Regulamento['pontos'];
 export type Zona = Regulamento['zonas'][number];
+export type Resultado = z.infer<typeof resultadoSchema>;
 export type LinhaClassificacao = z.infer<typeof linhaSchema>;
 export type Classificacao = z.infer<typeof classificacaoSchema>;
 export type RodadaClassificacao = Classificacao['rodadas'][number];

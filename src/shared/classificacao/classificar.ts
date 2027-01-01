@@ -1,14 +1,5 @@
-import type { LinhaClassificacao, Regulamento, Zona } from '../types/classificacao.ts';
+import type { LinhaClassificacao, Regulamento, Resultado, Zona } from '../types/classificacao.ts';
 import { DESEMPATES, type CriterioDesempate } from './criterios.ts';
-
-export interface Resultado {
-  mandanteId: string;
-  visitanteId: string;
-  golsMandante: number;
-  golsVisitante: number;
-  /** Nulo quando a fonte não informa os cartões. */
-  cartoes: { amarelosMandante: number; vermelhosMandante: number; amarelosVisitante: number; vermelhosVisitante: number } | null;
-}
 
 type Campanha = Omit<LinhaClassificacao, 'posicao' | 'posicaoFim' | 'criterioPendente'> & { nome: string; vermelhos: number | null; amarelos: number | null };
 type Grupo = { campanhas: Campanha[]; pendente: CriterioDesempate | null };

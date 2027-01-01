@@ -78,6 +78,7 @@ O cálculo da classificação deve existir **em um só lugar**, `src/shared/clas
 ### Simulador
 
 - A próxima rodada é a primeira com jogos a realizar. Jogos adiados não contam, e jogos remarcados não fazem uma rodada antiga voltar a ser a próxima.
+- Os resultados oficiais contam até a rodada simulada ou até a rodada em que a página de Classificação abre, a que for maior. Assim, um jogo antecipado isolado fica fora, e nada do que já foi disputado se perde quando só restam jogos remarcados.
 - Resultados oficiais já registrados são preservados e não podem ser editados. Isso vale também ao reabrir uma simulação salva: o resultado oficial prevalece sobre o placar simulado.
 - Jogos adiados ficam fora da simulação.
 - Jogos sem os dois placares preenchidos não entram na conta.
@@ -86,7 +87,7 @@ O cálculo da classificação deve existir **em um só lugar**, `src/shared/clas
 - Não aplica punições nem W.O. por conta própria.
 - Não desconta pontos perdidos por punição, mesmo oficial; apenas mostra o aviso de divergência acima.
 
-Como o simulador recebe só placares, a classificação simulada não resolve os critérios 4 a 6.
+Como o simulador recebe só placares, os critérios 4 e 5 (cartões) não são resolvidos entre clubes com algum jogo simulado. Entre os demais, valem os cartões oficiais, se estiverem completos. O sorteio nunca é resolvido.
 
 ### Ranking FPF
 

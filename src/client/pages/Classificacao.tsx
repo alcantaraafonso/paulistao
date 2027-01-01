@@ -6,14 +6,9 @@ import { EvolucaoClassificacao } from '../components/EvolucaoClassificacao.tsx';
 import { Origem } from '../components/Origem.tsx';
 import { TabelaClassificacao } from '../components/TabelaClassificacao.tsx';
 import { buscarClassificacao } from '../services/classificacao.ts';
+import { MOTIVOS, semResultados } from '../textos.ts';
 
 type Consulta = { fase: 'carregando' } | { fase: 'erro' } | { fase: 'pronta'; dados: DadosClassificacao };
-
-const MOTIVOS: Record<NonNullable<DadosClassificacao['motivo']>, string> = {
-  'sem-regulamento': 'O regulamento de 2027 ainda não foi carregado. Sem ele, não há pontuação nem critérios de desempate para calcular a classificação.',
-  'sem-clubes': 'A lista de clubes participantes ainda não foi carregada.',
-  'sem-jogos': 'Os jogos da primeira fase ainda não foram carregados.',
-};
 
 const CAMPOS: Record<Divergencia['campo'], string> = {
   posicao: 'posição', pontos: 'pontos', jogos: 'jogos', vitorias: 'vitórias', empates: 'empates', derrotas: 'derrotas',
@@ -85,7 +80,7 @@ function Conteudo({ dados: { motivo, regulamento, rodadaInicial, clubes, rodadas
 }
 
 function descrever({ rodada, tipo, jogosPendentes: faltam }: RodadaClassificacao, clubes: number): string {
-  if (rodada === null) return `Ainda não há resultados: os ${clubes} clubes estão zerados e empatados, em ordem alfabética.`;
+  if (rodada === null) return semResultados(clubes);
   const tabela = tipo === 'publicada' ? `Classificação publicada pela FPF para a rodada ${rodada}.` : `Classificação calculada com os resultados registrados até a rodada ${rodada}.`;
   if (!faltam) return tabela;
   return `${tabela} ${faltam === 1 ? 'Falta 1 jogo' : `Faltam ${faltam} jogos`} até essa rodada.`;

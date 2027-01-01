@@ -1,0 +1,19 @@
+import type { Classificacao } from '../shared/types/classificacao.ts';
+import type { Jogo } from '../shared/types/comum.ts';
+
+/** Por que não há classificação. */
+export const MOTIVOS: Record<NonNullable<Classificacao['motivo']>, string> = {
+  'sem-regulamento': 'O regulamento de 2027 ainda não foi carregado. Sem ele, não há pontuação nem critérios de desempate para calcular a classificação.',
+  'sem-clubes': 'A lista de clubes participantes ainda não foi carregada.',
+  'sem-jogos': 'Os jogos da primeira fase ainda não foram carregados.',
+};
+
+export const SITUACOES: Record<Jogo['situacao'], string> = {
+  agendada: 'Agendado',
+  em_andamento: 'Em andamento',
+  encerrada: 'Encerrado',
+  adiada: 'Adiado',
+};
+
+/** Ocupa o lugar do aviso de empate pendente enquanto ninguém jogou. */
+export const semResultados = (clubes: number) => `Ainda não há resultados: os ${clubes} clubes estão zerados e empatados, em ordem alfabética.`;

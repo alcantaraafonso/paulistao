@@ -1,6 +1,6 @@
-import { classificar, type Resultado } from '../../shared/classificacao/classificar.ts';
+import { classificar } from '../../shared/classificacao/classificar.ts';
 import {
-  CAMPOS_COMPARADOS, type Classificacao, type Divergencia, type LinhaClassificacao, type Regulamento, type RodadaClassificacao,
+  CAMPOS_COMPARADOS, type Classificacao, type Divergencia, type LinhaClassificacao, type Regulamento, type Resultado, type RodadaClassificacao,
 } from '../../shared/types/classificacao.ts';
 import type { Clube, Fonte } from '../../shared/types/comum.ts';
 import type { ClassificacaoRepository, JogoDaFase, LinhaPublicada } from '../repositories/classificacao-repository.ts';
@@ -64,7 +64,8 @@ function montarRodadas(clubes: Clube[], regulamento: Regulamento, jogos: JogoDaF
   });
 }
 
-function resultadoOficial(j: JogoDaFase): Resultado[] {
+/** O resultado de um jogo encerrado; vazio para os demais. */
+export function resultadoOficial(j: JogoDaFase): Resultado[] {
   if (!encerrado(j) || j.golsMandante === null || j.golsVisitante === null) return [];
   return [{ mandanteId: j.mandanteId, visitanteId: j.visitanteId, golsMandante: j.golsMandante, golsVisitante: j.golsVisitante, cartoes: j.cartoes }];
 }

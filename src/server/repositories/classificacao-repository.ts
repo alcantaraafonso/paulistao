@@ -1,7 +1,6 @@
 import { eq } from 'drizzle-orm';
-import type { LinhaClassificacao, Regulamento } from '../../shared/types/classificacao.ts';
+import type { LinhaClassificacao, Regulamento, Resultado } from '../../shared/types/classificacao.ts';
 import type { Clube, Jogo } from '../../shared/types/comum.ts';
-import type { Resultado } from '../../shared/classificacao/classificar.ts';
 import type { Banco } from '../db/conexao.ts';
 import { classificacaoPublicada, clube, jogo, regulamento } from '../db/schema.ts';
 

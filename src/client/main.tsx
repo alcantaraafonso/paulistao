@@ -13,8 +13,9 @@ import { Inicio } from './pages/Inicio.tsx';
 import { Jogos } from './pages/Jogos.tsx';
 import { NaoEncontrada } from './pages/NaoEncontrada.tsx';
 import { Ranking } from './pages/Ranking.tsx';
+import { Simulador } from './pages/Simulador.tsx';
 
-const PRONTAS = ['/', '/jogos', '/classificacao', '/clubes', '/ranking'];
+const PRONTAS = ['/', '/jogos', '/classificacao', '/simulador', '/clubes', '/ranking'];
 const EM_CONSTRUCAO = AREAS.filter((area) => !PRONTAS.includes(area.caminho));
 
 createRoot(document.getElementById('root')!).render(
@@ -25,6 +26,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/" element={<Inicio />} />
           <Route path="/jogos" element={<Jogos />} />
           <Route path="/classificacao" element={<Classificacao />} />
+          <Route path="/simulador" element={<Simulador />} />
           <Route path="/clubes" element={<Clubes />} />
           <Route path="/clubes/:id" element={<Clube />} />
           <Route path="/ranking" element={<Ranking />} />

@@ -13,12 +13,14 @@ import { clubesRoutes } from './routes/clubes-routes.ts';
 import { inicioRoutes } from './routes/inicio-routes.ts';
 import { jogosRoutes } from './routes/jogos-routes.ts';
 import { rankingRoutes } from './routes/ranking-routes.ts';
+import { simuladorRoutes } from './routes/simulador-routes.ts';
 import { statusRoutes } from './routes/status-routes.ts';
 import { criarClassificacaoService } from './services/classificacao-service.ts';
 import { criarClubesService } from './services/clubes-service.ts';
 import { criarInicioService } from './services/inicio-service.ts';
 import { criarJogosService } from './services/jogos-service.ts';
 import { criarRankingService } from './services/ranking-service.ts';
+import { criarSimuladorService } from './services/simulador-service.ts';
 import { criarStatusService } from './services/status-service.ts';
 
 interface Opcoes {
@@ -35,10 +37,12 @@ export function criarApp({ banco, clientDir, logger = false, agora = () => new D
   const app = Fastify({ logger });
   const statusService = criarStatusService(criarStatusRepository(banco));
   const procedencia = criarProcedenciaRepository(banco);
-  const classificacaoService = criarClassificacaoService(criarClassificacaoRepository(banco), procedencia);
+  const classificacao = criarClassificacaoRepository(banco);
+  const classificacaoService = criarClassificacaoService(classificacao, procedencia);
   const clubesService = criarClubesService(criarClubesRepository(banco), procedencia, agora);
   const jogos = criarJogosRepository(banco);
   const jogosService = criarJogosService(jogos, procedencia, agora);
+  const simuladorService = criarSimuladorService({ classificacao: classificacaoService, registros: classificacao, jogos, agora });
   const ranking = criarRankingRepository(banco);
   const rankingService = criarRankingService(ranking, procedencia);
   const inicioService = criarInicioService({
@@ -60,6 +64,7 @@ export function criarApp({ banco, clientDir, logger = false, agora = () => new D
   app.register(inicioRoutes(inicioService), { prefix: '/api' });
   app.register(jogosRoutes(jogosService), { prefix: '/api' });
   app.register(classificacaoRoutes(classificacaoService), { prefix: '/api' });
+  app.register(simuladorRoutes(simuladorService), { prefix: '/api' });
   app.register(clubesRoutes(clubesService), { prefix: '/api' });
   app.register(rankingRoutes(rankingService), { prefix: '/api' });
   if (clientDir) app.register(fastifyStatic, { root: clientDir });

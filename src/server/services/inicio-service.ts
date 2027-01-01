@@ -2,7 +2,7 @@ import type { Inicio, Resumo } from '../../shared/types/inicio.ts';
 import type { JogoRegistrado, JogosRepository } from '../repositories/jogos-repository.ts';
 import type { ProcedenciaRepository } from '../repositories/procedencia-repository.ts';
 import type { RankingRepository } from '../repositories/ranking-repository.ts';
-import { diaEmSaoPaulo, doMaisRecente, encerrado, pendente, porNome, proximosJogos, semResultado } from './jogos.ts';
+import { diaEmSaoPaulo, doMaisRecente, encerrado, porNome, primeiraRodadaPendente, proximosJogos, semResultado } from './jogos.ts';
 import { semCaminhos } from './origem.ts';
 
 const MAXIMO_DE_JOGOS = 8;
@@ -79,11 +79,8 @@ function rodadaAtual(jogos: JogoRegistrado[], fases: string[]): Pick<Resumo, 'fa
   for (const fase of new Set([...fases, ...jogos.map((j) => j.fase)])) {
     const daFase = jogos.filter((j) => j.fase === fase);
     if (!daFase.length) continue;
-    const abertos = daFase.filter(pendente);
-    // Um jogo remarcado não faz uma rodada antiga voltar a ser a atual.
-    const regulares = abertos.filter((j) => !j.remarcada);
-    const considerados = regulares.length ? regulares : abertos;
-    if (considerados.length) return { fase, rodada: Math.min(...considerados.map((j) => j.rodada)) };
+    const rodada = primeiraRodadaPendente(daFase);
+    if (rodada !== null) return { fase, rodada };
     ultima = { fase, rodada: Math.max(...daFase.map((j) => j.rodada)) };
   }
   return ultima;

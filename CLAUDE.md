@@ -104,6 +104,8 @@ Todo o código-fonte do portal fica em `src/`. Na raiz ficam apenas arquivos de 
     │   ├── evolucao.ts    # posições por rodada e clubes em destaque
     │   ├── filtros-jogos.ts # filtros e agrupamento da página de jogos
     │   ├── elenco.ts      # jogadores por setor e comissão por função
+    │   ├── simulacao.ts   # placares digitados no simulador
+    │   ├── textos.ts      # textos usados por mais de uma página
     │   ├── titulo.ts      # título da aba definido pela página
     │   ├── consulta.ts    # consulta à API, com carregamento e erro
     │   ├── estilo.css     # identidade visual, além do Bootstrap

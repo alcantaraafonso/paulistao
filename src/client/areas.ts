@@ -10,7 +10,7 @@ export const AREAS: readonly Area[] = [
   { caminho: '/', nome: 'Início', exata: true },
   { caminho: '/jogos', nome: 'Jogos', exata: true },
   { caminho: '/classificacao', nome: 'Classificação', exata: true },
-  { caminho: '/simulador', nome: 'Simulador' },
+  { caminho: '/simulador', nome: 'Simulador', exata: true },
   { caminho: '/analises', nome: 'Análises' },
   { caminho: '/clubes', nome: 'Clubes' },
   { caminho: '/ranking', nome: 'Ranking FPF', exata: true },
