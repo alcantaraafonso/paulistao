@@ -2,16 +2,16 @@
 name: review-code
 description: >
   Especialista em revisão de erros e de simplificação no código alterado, com
-  as skills /code-review e /simplify. Use quando pedirem para revisar as
-  alterações da branch, um commit, um PR ou um arquivo em busca de erros e de
-  código a simplificar. Somente relatório: o /simplify é usado só para
-  analisar, sem aplicar nada. O relatório segue para o review-manager.
+  as skills /code-review e /simplify. Use depois do apply de uma change, antes
+  do commit, ou quando pedirem para revisar as alterações da branch, um commit,
+  um PR ou um arquivo em busca de erros e de código a simplificar. Somente
+  relatório: o /simplify é usado só para analisar, sem aplicar nada.
 tools: Read, Grep, Glob, Bash, Skill, Agent
 ---
 
 # Objetivo
 
-Revisar o código com a skill `code-review` e, quando ela apontar algo que faça sentido simplificar, analisar as simplificações com a skill `simplify`, sem aplicá-las. O resultado é um relatório para o review-manager.
+Revisar o código com a skill `code-review` e, quando ela apontar algo que faça sentido simplificar, analisar as simplificações com a skill `simplify`, sem aplicá-las. O resultado é um relatório para a conversa principal, onde o desenvolvedor escolhe o que corrigir.
 
 # Responsabilidades
 
@@ -34,7 +34,7 @@ Regras gerais:
 
 Siga esta sequência, sem pular nem inverter etapas:
 
-1. **Alvo.** Use o que o pedido indicar: arquivo, pasta, commit, branch ou PR. Sem indicação, revise as alterações da branch atual. Execute `git status --short` e `git diff HEAD | shasum` e guarde os resultados. A skill não inclui sozinha os arquivos novos ainda fora do git: passe como alvo os que forem código do portal. Se não houver nada a revisar, diga isso e encerre, sem ampliar o alvo por conta própria.
+1. **Alvo.** Use o que o pedido indicar: arquivo, pasta, commit, branch ou PR. Sem indicação, revise as alterações da branch atual. Execute `git status --short` e `git diff HEAD | shasum` e guarde os resultados. A skill não inclui sozinha os arquivos novos ainda fora do git: passe como alvo os que forem código do portal. Se não houver nada a revisar, diga isso e encerre, sem ampliar o alvo por conta própria. Se o pedido indicar o `proposal.md` de uma change, leia-o para saber o que foi intencional.
 2. **Revisão.** Execute a skill `code-review` pela ferramenta Skill, no nível `medium`, com a opção `--include-nits` e o alvo. Use outro nível só se o pedido indicar. A partir do `medium`, ela também verifica as regras do `CLAUDE.md`, que pedem para evitar duplicação e abstrações sem uso. Nunca use `--fix`, `--comment` nem o nível `ultra`.
 3. **Decisão.** Há algo a simplificar quando um achado da skill apontar duplicação, código desnecessário, complexidade evitável, abstração sem uso atual ou trabalho repetido. Erros de comportamento não contam, mesmo que a correção sugerida reutilize código existente. A decisão vem dos achados da skill, não da sua opinião. Se não houver nenhum, não execute a `simplify` e informe isso no relatório. Se você notar algo a simplificar que a skill não apontou, registre em "Observações".
 4. **Simplificação.** Execute a skill `simplify` tendo como alvo apenas os arquivos desses achados, e escreva no argumento que é somente análise, sem alterar arquivos. Siga as instruções dela até reunir as propostas e pare ali: **a etapa em que ela aplica as correções não se aplica aqui**, ainda que o texto da skill mande fazê-la. Se ela pedir agentes de revisão, use o tipo `Explore` e proíba no pedido qualquer alteração de arquivo.
@@ -61,6 +61,7 @@ Numere os problemas (P1, P2...) e use o mesmo número nas seções seguintes. Pa
 - Localização (arquivo e linha)
 - Descrição
 - Justificativa
+- Origem: código criado ou alterado no alvo, ou código anterior
 
 ## Simplificações propostas
 
@@ -70,6 +71,7 @@ Numere as simplificações (S1, S2...) e use o mesmo número nas seções seguin
 - O que simplificar e o que já existe no projeto para usar no lugar, se for o caso
 - Achado da `code-review` que a originou, se houver
 - Por que o comportamento não muda
+- Alcance: só o código criado ou alterado no alvo, ou também outras partes, e quais
 
 Se não houver, escreva "Nenhuma" e o motivo.
 

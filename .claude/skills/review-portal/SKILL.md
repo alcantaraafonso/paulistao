@@ -1,6 +1,6 @@
 ---
 name: review-portal
-description: Revisa o portal com os subagentes review-* e consolida os relatórios em um plano com propostas OpenSpec. Recebe a funcionalidade a revisar; sem parâmetro, revisa todo o src/.
+description: Revisa o portal com os cinco especialistas review-* e consolida os relatórios em um plano com propostas OpenSpec. Recebe a funcionalidade a revisar; sem parâmetro, revisa todo o src/.
 argument-hint: "[funcionalidade]"
 disable-model-invocation: true
 ---
@@ -17,9 +17,9 @@ Conduza a revisão na conversa principal, na ordem abaixo. Nenhuma etapa altera 
 - **Com funcionalidade:** localize em `src/` os arquivos que a implementam, do cliente ao banco: página, componentes, módulos e chamadas à API em `src/client`; rotas, serviços, repositórios e integrações em `src/server`; tipos e cálculos em `src/shared`; e os testes deles. Aceite também um caminho de arquivo ou pasta.
 - Se a funcionalidade não existir ou puder ser mais de uma, pergunte antes de continuar. Não amplie para todo o `src/` por conta própria.
 
-Execute `git branch --show-current`, `git status --short -- src` e `git diff --name-only main...HEAD -- src`, para saber se há alterações no alvo.
+Execute `git status --short -- src`, para saber se há alterações sem commit no alvo.
 
-Informe em poucas linhas o alvo, com os arquivos principais, e os agentes que serão executados. Se houver alterações ainda sem commit no alvo, avise que os relatórios podem apontar código em andamento. Siga sem esperar resposta.
+Informe em poucas linhas o alvo, com os arquivos principais, e os agentes que serão executados. Se houver alterações sem commit no alvo, avise que os relatórios podem apontar código em andamento e que o `/review-apply` é o comando para revisar uma change recém-implementada. Siga sem esperar resposta.
 
 ## 2. Executar os especialistas
 
@@ -30,11 +30,8 @@ Inicie todos em paralelo, na mesma mensagem:
 - `review-react`
 - `review-ui`
 - `review-security`
-- `review-code`, somente se a etapa 1 encontrou alterações no alvo
 
 No pedido de cada um, informe a funcionalidade e a lista de arquivos do alvo, e diga que outros arquivos só devem ser lidos para confirmar um achado. Com todo o `src/` como alvo, diga apenas isso, sem listar arquivos. Não sugira problemas nem antecipe conclusões.
-
-Para o `review-code`, informe só os arquivos do alvo que têm alterações.
 
 Espere todos terminarem. Se um falhar, execute-o mais uma vez. Se falhar de novo, siga sem ele e informe a falta ao `review-manager` e ao usuário. Nunca escreva um relatório no lugar de um agente.
 
