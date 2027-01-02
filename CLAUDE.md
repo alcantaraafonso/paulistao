@@ -15,6 +15,7 @@ Portal informativo do Campeonato Paulista 2027 (Paulistão): consulta de jogos, 
 | Banco | SQLite com `better-sqlite3` e Drizzle ORM (migrations com `drizzle-kit`) |
 | Frontend | React, Vite e React Router |
 | UI | Bootstrap 5 |
+| Avisos temporários | `react-toastify` |
 | Gráficos | Chart.js |
 | Validação | Zod |
 | Testes | Vitest |
@@ -110,6 +111,7 @@ Todo o código-fonte do portal fica em `src/`. Na raiz ficam apenas arquivos de 
     │   ├── simulacao.ts   # placares digitados no simulador
     │   ├── rascunho.ts    # o que está no simulador, guardado na aba
     │   ├── rolagem.ts     # leva a um título da página, com o foco
+    │   ├── avisos.ts      # avisos que somem sozinhos, de sucesso e de erro
     │   ├── textos.ts      # textos usados por mais de uma página
     │   ├── titulo.ts      # título da aba definido pela página
     │   ├── consulta.ts    # consulta à API, com carregamento e erro
@@ -236,7 +238,7 @@ Botão global, conforme as seções 6.3 e 6.4 do PRD:
 - Classificação até a rodada escolhida, atualizada na tela a cada placar informado e identificada como simulada
 - Placares não salvos guardados só na aba do navegador, e borda vermelha nos incompletos
 - Salvar na conta, listar (`/simulacoes`), reabrir, alterar e excluir simulações. O resultado oficial prevalece ao reabrir
-- Confirmação de que salvou em um aviso temporário (`components/Toast.tsx`). As falhas ficam fixas na página
+- Avisos temporários (`avisos.ts`) ao salvar, em verde, e ao tentar salvar sem placar completo, em vermelho. As demais falhas ficam fixas na página
 
 ### Conta (`/entrar`, `/conta` e `/privacidade`)
 
@@ -287,7 +289,7 @@ Valem para qualquer tarefa. Os detalhes estão nos documentos citados no fim des
 - Tratar os estados de carregamento, erro e lista vazia em toda tela que consome a API.
 - Manter a interface responsiva, com o grid e os componentes do Bootstrap antes de CSS próprio.
 - Textos da interface em português do Brasil.
-- Botões principais em azul (`btn-primary`). Nos botões, o vermelho é só para excluir.
+- Botões principais em azul (`btn-primary`). Nos botões, o vermelho é só para excluir e para limpar placares.
 
 ## OpenSpec
 

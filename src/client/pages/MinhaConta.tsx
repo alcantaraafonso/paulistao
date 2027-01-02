@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import type { Conta } from '../../shared/types/conta.ts';
+import { avisar } from '../avisos.ts';
 import { EstadoConsulta } from '../components/EstadoConsulta.tsx';
 import { PedirEntrada } from '../components/PedirEntrada.tsx';
 import { useConta } from '../conta.tsx';
@@ -35,6 +36,12 @@ export function MinhaConta() {
   );
 }
 
+/** Os placares continuam no simulador, sem a conta. A confirmação de que foram salvos, se ainda estiver na tela, deixa de valer. */
+function desligarSimulacao() {
+  rascunho.desligar();
+  avisar.limpar();
+}
+
 function Dados({ usuario, aoConcluir }: { usuario: NonNullable<Conta['usuario']>; aoConcluir: (mensagem: string) => Promise<void> }) {
   const [erro, setErro] = useState<string | null>(null);
   const [executando, setExecutando] = useState<'sair' | 'excluir' | null>(null);
@@ -53,7 +60,7 @@ function Dados({ usuario, aoConcluir }: { usuario: NonNullable<Conta['usuario']>
   }
   const aoSair = () => executar('sair', async (naoSalvou) => {
     if (await sair()) {
-      rascunho.desligar();
+      desligarSimulacao();
       return aoConcluir(`Você saiu da conta neste navegador.${naoSalvou ? ' A simulação não foi salva, e os placares continuam no simulador.' : ''}`);
     }
     setErro('Não foi possível sair. Você continua na conta. Tente de novo.');
@@ -65,7 +72,7 @@ function Dados({ usuario, aoConcluir }: { usuario: NonNullable<Conta['usuario']>
     void executar('excluir', async () => {
       const r = await excluirConta();
       if (r === 'excluida') {
-        rascunho.desligar();
+        desligarSimulacao();
         return aoConcluir('A conta e as simulações salvas foram excluídas.');
       }
       if (r === 'sem-sessao') return aoConcluir('A sessão já não valia, e nada foi excluído. Entre de novo para excluir a conta.');

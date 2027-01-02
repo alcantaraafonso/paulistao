@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type Ref, type SubmitEvent } from 'react';
 import { Link } from 'react-router';
 import { dadosSimulacaoSchema, TAMANHO_DO_NOME, type DadosSimulacao } from '../../shared/types/simulacoes.ts';
+import { avisar } from '../avisos.ts';
 import { useConta } from '../conta.tsx';
 import { podeTrocar, rascunho, useRascunho, type FalhaAoSalvar } from '../rascunho.ts';
 import { CampoComErro } from './CampoComErro.tsx';
@@ -37,8 +38,8 @@ export function SalvarSimulacao({ dados, incompletos, aoComecarNova, aoAtualizar
 
   const salvar = async (nome: string) => {
     salvou.current = true;
-    await rascunho.salvar({ ...dados, nome }, incompletos);
-    if (rascunho.ler().falha === 'sem-sessao') await atualizar();
+    if (await rascunho.salvar({ ...dados, nome }, incompletos)) avisar.sucesso('Simulação salva com sucesso');
+    else if (rascunho.ler().falha === 'sem-sessao') await atualizar();
   };
   return (
     <section ref={bloco} className="salvar" aria-label="Salvar a simulação">
@@ -62,7 +63,6 @@ interface PropsDoFormulario extends Pick<Props, 'incompletos' | 'aoComecarNova'>
 function Formulario({ incompletos, temPlacar, aoSalvar, aoComecarNova }: PropsDoFormulario) {
   const { conteudo: { nome: digitado, simulacao, alterado }, gravando } = useRascunho();
   const [erroNoNome, setErroNoNome] = useState<string | null>(null);
-  const [faltouPlacar, setFaltouPlacar] = useState(false);
   const [esperando, setEsperando] = useState(false);
   const campo = useRef<HTMLInputElement>(null);
   const montado = useRef(false);
@@ -75,9 +75,11 @@ function Formulario({ incompletos, temPlacar, aoSalvar, aoComecarNova }: PropsDo
   const aoEnviar = (e: SubmitEvent) => {
     e.preventDefault();
     if (gravando) return;
+    // Um acerto anterior, ainda na tela, não pode ser confundido com o resultado deste pedido.
+    avisar.limpar();
     const lido = dadosSimulacaoSchema.shape.nome.safeParse(nome);
     setErroNoNome(lido.success ? null : `O nome precisa ter de 1 a ${TAMANHO_DO_NOME} caracteres.`);
-    setFaltouPlacar(!temPlacar);
+    if (!temPlacar) avisar.erro('Nada foi salvo: informe ao menos um placar completo.');
     if (!lido.success) return campo.current?.focus();
     if (temPlacar) void aoSalvar(lido.data);
   };
@@ -88,7 +90,6 @@ function Formulario({ incompletos, temPlacar, aoSalvar, aoComecarNova }: PropsDo
     setEsperando(false);
     if (!segue) return;
     setErroNoNome(null);
-    setFaltouPlacar(false);
     aoComecarNova();
   };
   return (
@@ -98,7 +99,6 @@ function Formulario({ incompletos, temPlacar, aoSalvar, aoComecarNova }: PropsDo
         onChange={(e) => { setErroNoNome(null); rascunho.mudarNome(e.target.value); }}
         acao={<button type="submit" className="btn btn-primary">{gravando ? 'Salvando…' : simulacao ? 'Salvar alterações' : 'Salvar'}</button>}
       />
-      {faltouPlacar && !temPlacar && <p className="alert alert-danger" role="alert">Nada foi salvo: informe ao menos um placar completo.</p>}
       {simulacao && (
         <div className="d-flex flex-wrap align-items-center justify-content-between column-gap-3 row-gap-2 mb-3">
           <p className="mb-0">{alterado ? descreverAlteracoes(incompletos) : 'Sem alterações nos placares ou no nome.'}</p>

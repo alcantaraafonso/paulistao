@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import type { ResumoSimulacao } from '../../shared/types/simulacoes.ts';
+import { avisar as avisarPorUmTempo } from '../avisos.ts';
 import { EstadoConsulta } from '../components/EstadoConsulta.tsx';
 import { PedirEntrada } from '../components/PedirEntrada.tsx';
 import { useConsulta } from '../consulta.ts';
@@ -63,11 +64,17 @@ function Lista({ avisar, aoPerderSessao }: PropsDaLista) {
   const semSessao = consulta.fase === 'pronta' && consulta.dados === null;
   useEffect(() => { if (semSessao) void aoPerderSessao(); }, [semSessao, aoPerderSessao]);
 
+  /** Tira da lista uma simulação que já não existe. Se era a do simulador, a confirmação de que foi salva deixa de valer. */
+  function retirar(id: string) {
+    if (rascunho.ler().conteudo.simulacao?.id === id) avisarPorUmTempo.limpar();
+    rascunho.desligar(id);
+    setRetiradas((ids) => [...ids, id]);
+  }
+
   async function tratarRecusa(tipo: Recusa['tipo'], { id, nome }: ResumoSimulacao, acao: Acao) {
     if (tipo === 'sem-sessao') return aoPerderSessao();
     if (tipo !== 'nao-encontrada') return avisar({ tipo: 'falha', texto: `"${nome}" não foi ${acao === 'abrir' ? 'aberta' : 'excluída'}, por uma falha. Tente de novo.` });
-    rascunho.desligar(id);
-    setRetiradas((ids) => [...ids, id]);
+    retirar(id);
     avisar({ tipo: 'resultado', texto: `"${nome}" já não existe e saiu da lista.` });
   }
 
@@ -102,8 +109,7 @@ function Lista({ avisar, aoPerderSessao }: PropsDaLista) {
     excluindo.current = false;
     setEmCurso(null);
     if (r.tipo !== 'excluida') return tratarRecusa(r.tipo, simulacao, 'excluir');
-    rascunho.desligar(id);
-    setRetiradas((ids) => [...ids, id]);
+    retirar(id);
     avisar({ tipo: 'resultado', texto: `"${nome}" foi excluída.` });
   }
 

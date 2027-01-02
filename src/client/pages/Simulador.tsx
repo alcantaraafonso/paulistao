@@ -110,10 +110,14 @@ function Simulacao({ dados, regulamento, abertura, atualizarJogos }: Props & { r
           O navegador não permite guardar os placares nesta aba. Eles se perdem ao recarregar a página ou ao sair do portal para entrar com o Google.
         </p>
       )}
-      <SalvarSimulacao
-        dados={{ rodada: escolhida, placares: paraSalvar(placares) }} incompletos={contarIncompletos(jogos, placares)}
-        aoComecarNova={comecarNova} aoAtualizarJogos={atualizarJogos}
-      />
+      <div className="row">
+        <div className="col-xl-5">
+          <SalvarSimulacao
+            dados={{ rodada: escolhida, placares: paraSalvar(placares) }} incompletos={contarIncompletos(jogos, placares)}
+            aoComecarNova={comecarNova} aoAtualizarJogos={atualizarJogos}
+          />
+        </div>
+      </div>
       <Avisos dados={dados} />
       {substituidos > 0 && (
         <p className="alert alert-info">
@@ -127,17 +131,17 @@ function Simulacao({ dados, regulamento, abertura, atualizarJogos }: Props & { r
             Rodada {escolhida} de {totalRodadas}: {completos} de {total} {total === 1 ? 'placar completo' : 'placares completos'}
           </p>
           <PlacaresSimulados jogos={simulaveis(daRodada)} placares={placares} aoMudar={rascunho.mudarPlacares} />
-          <PassadorDeRodadas rodadas={rodadas} escolhida={escolhida} aoAvancar={irParaRodada} aoEscolher={rascunho.mudarRodada} />
-          <div className="d-flex flex-wrap gap-2 mt-3">
-            <button type="button" className="btn btn-outline-dark" disabled={!preenchidas.has(escolhida)} onClick={() => rascunho.mudarPlacares(limparRodada(placares, jogos, escolhida))}>
-              Limpar esta rodada
+          <div className="linha-com-acao mt-3">
+            <PassadorDeRodadas rodadas={rodadas} escolhida={escolhida} aoAvancar={irParaRodada} aoEscolher={rascunho.mudarRodada} />
+            <button type="button" className="btn btn-outline-danger" disabled={!preenchidas.has(escolhida)} onClick={() => rascunho.mudarPlacares(limparRodada(placares, jogos, escolhida))}>
+              Limpar resultados
             </button>
-            {[...preenchidas].some((r) => r !== escolhida) && (
-              <button type="button" className="btn btn-outline-dark" onClick={limparTodas}>
-                Limpar todas as rodadas
-              </button>
-            )}
           </div>
+          {[...preenchidas].some((r) => r !== escolhida) && (
+            <button type="button" className="btn btn-outline-danger w-100 mt-2" onClick={limparTodas}>
+              Limpar todas as rodadas
+            </button>
+          )}
           {encerrados.length > 0 && (
             <div className="mt-4">
               <h3 className="h5">Resultados oficiais</h3>

@@ -23,6 +23,17 @@ a:focus-visible, .btn:focus-visible, .form-control:focus-visible, .form-select:f
   --bs-btn-active-bg: var(--azul-escuro);
   --bs-btn-active-border-color: var(--azul-escuro);
 }
+/* O vermelho do Bootstrap tem pouco contraste com o fundo da página. */
+.btn-outline-danger {
+  --bs-btn-color: var(--vermelho);
+  --bs-btn-border-color: var(--vermelho);
+  --bs-btn-hover-bg: var(--vermelho);
+  --bs-btn-hover-border-color: var(--vermelho);
+  --bs-btn-active-bg: var(--vermelho);
+  --bs-btn-active-border-color: var(--vermelho);
+  --bs-btn-disabled-color: var(--vermelho);
+  --bs-btn-disabled-border-color: var(--vermelho);
+}
 /* O Bootstrap repete o fundo e a borda ao receber o foco. */
 .form-control, .form-control:focus, .form-select, .form-select:focus { background-color: #fff; }
 .form-control:not(.is-invalid), .form-select, .form-select:focus { border-color: var(--bs-secondary-color); }
@@ -87,21 +98,24 @@ a:focus-visible, .btn:focus-visible, .form-control:focus-visible, .form-select:f
 /* O ícone de erro do Bootstrap não cabe no campo. */
 .gols.is-invalid { padding: .25rem; background-image: none; border-color: var(--vermelho); border-width: 2px; }
 .placares .confronto { gap: .5rem; }
-.passador { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .5rem; max-width: 30rem; }
+.passador { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .25rem; }
+/* Ao lado do botão de limpar sobra pouco espaço para "Rodada 8 (8 de 8)". */
+.passador .form-select { padding-inline: .5rem 1.75rem; background-position: right .5rem center; }
 .passador > * { min-width: 2.75rem; min-height: 2.75rem; }
 .passador .btn[aria-disabled='true'] { opacity: .5; cursor: not-allowed; }
 @media (max-width: 575.98px) {
   .placares .list-group-item { padding-inline: .5rem; }
   .placares .time { font-size: .875rem; }
 }
-.salvar { max-width: 44rem; }
-.campo-com-acao { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
-@media (max-width: 575.98px) { .campo-com-acao { grid-template-columns: minmax(0, 1fr); justify-items: start; } }
+.linha-com-acao { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
+.linha-com-acao > :only-child { grid-column: 1 / -1; }
+@media (max-width: 575.98px) { .linha-com-acao { grid-template-columns: minmax(0, 1fr); } }
 
-/* Aviso que some sozinho. */
-.aviso-temporario { position: fixed; z-index: 1080; right: 1rem; bottom: 1rem; }
-.aviso-temporario.toast { --bs-toast-bg: #fff; --bs-toast-border-color: var(--azul); --bs-toast-max-width: 26rem; display: flex; align-items: flex-start; gap: .75rem; width: auto; max-width: min(26rem, 100vw - 2rem); padding: .75rem 1rem; border-left-width: 5px; }
-@media (max-width: 575.98px) { .aviso-temporario.toast { left: 1rem; } }
+/* Avisos que somem sozinhos. As cores da biblioteca são claras demais para o texto branco. Ela depende das animações para fechá-los. */
+:root { --toastify-font-family: inherit; --toastify-color-success: #0a7d2c; --toastify-color-error: var(--vermelho); }
+.Toastify .btn-close { flex: none; margin-left: auto; opacity: 1; }
+.Toastify .btn-close:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: none; }
+
 .simulada { border: 2px dashed #257de0; border-radius: .5rem; padding: 1rem; }
 @media (max-width: 575.98px) { .simulada { padding: .75rem .5rem; } }
 

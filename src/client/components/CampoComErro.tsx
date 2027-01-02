@@ -14,7 +14,7 @@ export function CampoComErro({ rotulo, ajuda, erro, acao, className = 'form-cont
   return (
     <div className="mb-3">
       <label htmlFor={id} className="form-label">{rotulo}</label>
-      <div className={acao ? 'campo-com-acao' : undefined}>
+      <div className={acao ? 'linha-com-acao' : undefined}>
         <input {...campo} id={id} className={`${className}${erro ? ' is-invalid' : ''}`} aria-invalid={erro !== null} aria-describedby={`${id}-erro${ajuda ? ` ${id}-ajuda` : ''}`} />
         {acao}
       </div>

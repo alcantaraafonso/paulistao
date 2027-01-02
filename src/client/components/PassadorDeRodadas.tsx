@@ -25,7 +25,7 @@ export function PassadorDeRodadas({ rodadas, escolhida, aoAvancar, aoEscolher }:
     </button>
   );
   return (
-    <div className="passador mt-3" role="group" aria-label="Escolher a rodada">
+    <div className="passador" role="group" aria-label="Escolher a rodada">
       {botao('Rodada anterior', '‹', rodadas[posicao - 1]?.rodada)}
       <select className="form-select" aria-label="Rodada" value={escolhida} onChange={(e) => aoEscolher(Number(e.target.value))}>
         {rodadas.map(({ rodada, completos, total }) => (

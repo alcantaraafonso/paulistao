@@ -1,4 +1,5 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
+import 'react-toastify/ReactToastify.css';
 import './estilo.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
