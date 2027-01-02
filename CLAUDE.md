@@ -304,6 +304,12 @@ As mudanças devem:
 - Seguir as diretrizes definidas neste documento
 - Utilizar as informações da pasta ./fontes como fonte oficial dos dados do torneio
 
+Fluxo de cada change: propor → `sdd-reviewer` → apply → `/review-apply` → commit → arquivar.
+
+- Ao terminar uma etapa, indicar a próxima.
+- Se uma etapa for pulada, avisar e perguntar antes de seguir.
+- O `/review-apply` só pode ser iniciado pelo usuário: depois do apply, lembrá-lo de executar.
+
 ---
 
 ## Documentos de Referência
