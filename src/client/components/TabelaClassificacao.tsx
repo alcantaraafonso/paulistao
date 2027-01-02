@@ -1,8 +1,8 @@
-import type { CriterioDesempate } from '../../shared/classificacao/criterios.ts';
 import { zonaDe } from '../../shared/classificacao/classificar.ts';
 import type { LinhaClassificacao, Zona } from '../../shared/types/classificacao.ts';
 import type { Clube } from '../../shared/types/comum.ts';
 import { formatarFaixa } from '../formatacao.ts';
+import { motivoDoEmpate } from '../textos.ts';
 import { Cabecalho } from './Cabecalho.tsx';
 import { Escudo } from './Escudo.tsx';
 
@@ -91,12 +91,6 @@ function Legenda({ zonas }: { zonas: Zona[] }) {
       <p className="text-body-secondary mb-2">As zonas indicam a posição na rodada, e não vaga ou rebaixamento confirmado.</p>
     </div>
   );
-}
-
-function motivoDoEmpate(criterio: CriterioDesempate | null): string {
-  if (criterio === 'menosVermelhos' || criterio === 'menosAmarelos') return 'faltam dados de cartões';
-  if (criterio === 'sorteio') return 'o desempate depende de sorteio da FPF';
-  return 'a tabela publicada mantém o empate';
 }
 
 function EmpatesPendentes({ linhas }: { linhas: LinhaClassificacao[] }) {

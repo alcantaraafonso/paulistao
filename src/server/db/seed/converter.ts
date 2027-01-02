@@ -18,7 +18,7 @@ export const FONTES = {
         z.object({
           fase: z.string(),
           jogosPorConfronto: inteiro.nullable(),
-          confrontos: z.array(z.object({ nome: z.string().nullable(), participantes: z.array(z.string()) })),
+          confrontos: z.array(z.object({ nome: z.string().nullable(), participantes: z.array(z.string()), posicoes: z.array(inteiro) })),
           regras: z.array(z.string()),
         }),
       ),

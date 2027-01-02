@@ -3,7 +3,7 @@ import { classificar, zonaDe } from '../shared/classificacao/classificar.ts';
 import type { Regulamento } from '../shared/types/classificacao.ts';
 import type { Jogo } from '../shared/types/comum.ts';
 import {
-  aceitaGols, considerada, contarFora, contarIncompletos, contarSubstituidos, dosJogos, incompleto, limparRodada, paraCampos, paraSalvar, placarDe, resultadosAte, resultadosSimulados,
+  aceitaGols, considerada, contarFora, contarIncompletos, contarSubstituidos, dosJogos, incompleto, limparRodada, limparSubstituidos, paraCampos, paraSalvar, placarDe, resultadosAte, resultadosSimulados,
   rodadaVigente, rodadasPreenchidas, rodadasSimulaveis, type Placares,
 } from './simulacao.ts';
 
@@ -129,6 +129,7 @@ describe('simulações salvas', () => {
     expect(contarSubstituidos(tabela, placares)).toBe(1);
     expect(rodadasPreenchidas(tabela, { j0: placares.j0! })).toEqual(new Set([1]));
     expect(contarSubstituidos(tabela, limparRodada(placares, tabela, 1))).toBe(0);
+    expect(Object.keys(limparSubstituidos(placares, tabela))).toEqual(['j1', 'j2']);
   });
   test('incompletos contam só nos jogos com campo na tela', () => {
     expect(contarIncompletos(tabela, { ...placares, j0: { mandante: '1', visitante: '' } })).toBe(1);

@@ -39,8 +39,6 @@ Quando um critério não puder ser aplicado:
 
 ### Mata-mata
 
-Fora do simulador na primeira versão.
-
 - **Quartas de final:** 1º x 8º, 2º x 7º, 3º x 6º e 4º x 5º, em jogo único. O regulamento chama esses confrontos de Grupos A, B, C e D, nessa ordem.
 - **Semifinal:** melhor campanha x 4ª melhor (Grupo E) e 2ª x 3ª (Grupo F), em jogo único.
 - **Mando:** nas quartas, do mais bem colocado na primeira fase; na semifinal, do clube de melhor campanha.
@@ -64,7 +62,14 @@ Fora do simulador na primeira versão.
 
 ### Regulamento como dado
 
-Pontuação, ordem dos desempates, zonas e confrontos e regras do mata-mata são **dados do regulamento importado**, não constantes no código. Eles vêm de `fontes/dados/fpf/regulamento.json` e ficam na tabela `regulamento`. As regras do mata-mata são só texto para exibição. Quando a FPF confirmar o formato da final, atualizar `jogosPorConfronto` e `regras` nesse arquivo e repetir a geração e a carga. Sem o regulamento, não calcular a classificação e informar o motivo.
+Pontuação, ordem dos desempates, zonas e confrontos e regras do mata-mata são **dados do regulamento importado**, não constantes no código. Eles vêm de `fontes/dados/fpf/regulamento.json` e ficam na tabela `regulamento`. Cada confronto do mata-mata traz:
+
+- `participantes`: os textos exibidos enquanto os clubes não estão definidos;
+- `posicoes`: o lugar dos dois clubes entre os que chegam à fase, da melhor para a pior campanha. O primeiro é o mandante do jogo único ou da volta. O simulador monta os confrontos por elas, e nunca pelos textos.
+
+`regras` é só texto para exibição, e `jogosPorConfronto` é 1, 2 ou nulo, enquanto a FPF não definir o formato. Quando ela confirmar o da final, atualizar os dois campos nesse arquivo e repetir a geração e a carga.
+
+Sem o regulamento, não calcular a classificação e informar o motivo.
 
 ### Classificação oficial e calculada
 
@@ -77,7 +82,7 @@ O cálculo da classificação deve existir **em um só lugar**, `src/shared/clas
 
 ### Simulador
 
-- Simula todas as rodadas da primeira fase com jogos sem resultado, inclusive os adiados. Esse alcance é uma decisão do portal: a seção 20.2 do arquivo de `fontes/` orienta simular só a próxima rodada e, **apenas nesse ponto**, não é seguida, por ser uma orientação para o desenvolvimento, e não uma regra da FPF. O restante da seção continua valendo.
+- Simula todas as rodadas da primeira fase com jogos sem resultado, inclusive os adiados, e depois o mata-mata. Esse alcance é uma decisão do portal: a seção 20.2 do arquivo de `fontes/` orienta simular só a próxima rodada e, **apenas nesse ponto**, não é seguida, por ser uma orientação para o desenvolvimento, e não uma regra da FPF. O restante da seção continua valendo.
 - Abre na próxima rodada, a primeira com jogos a realizar. Jogos adiados não contam para essa escolha, e jogos remarcados não fazem uma rodada antiga voltar a ser a próxima. Se só restarem jogos remarcados ou, sem eles, só adiados, abre na menor rodada entre eles.
 - Os resultados oficiais e os placares informados contam até a rodada escolhida ou até a última disputada, a que for maior. Um jogo antecipado isolado não torna a sua rodada disputada, e uma rodada inteira adiada não apaga as seguintes.
 - A classificação atual, usada na comparação, não muda com a rodada escolhida: vai até a rodada de abertura ou a última disputada, a que for maior.
@@ -89,6 +94,16 @@ O cálculo da classificação deve existir **em um só lugar**, `src/shared/clas
 - Não desconta pontos perdidos por punição, mesmo oficial; apenas mostra o aviso de divergência acima.
 
 Como o simulador recebe só placares, os critérios 4 e 5 (cartões) não são resolvidos entre clubes com algum jogo simulado. Entre os demais, valem os cartões oficiais, se estiverem completos. O sorteio nunca é resolvido.
+
+#### Mata-mata simulado
+
+- Abre quando todos os jogos da primeira fase têm resultado oficial ou placar completo, e usa todos eles, seja qual for a rodada escolhida.
+- Deixa de existir quando o primeiro jogo oficial do mata-mata entra na tabela: ela ainda não guarda quem venceu nos pênaltis.
+- **Interpretação do portal, e não regra da FPF:** na campanha, um jogo decidido nos pênaltis conta como empate, com 1 ponto para cada clube, e as vitórias, o saldo e os gols do mata-mata entram no desempate. O regulamento manda somar os pontos de todas as fases, mas não trata desse caso. A tela avisa o visitante. Se a FPF esclarecer o ponto, vale o que ela disser.
+- Um empate que só cartões ou sorteio resolveriam nunca é decidido pelo portal. Se ele impedir a definição de um participante ou do mando, o visitante escolhe a ordem, e a tela a identifica como escolha dele. A tabela simulada continua com a faixa de posições.
+- Enquanto o formato da final não estiver no regulamento importado, o visitante escolhe entre jogo único e ida e volta.
+- Um placar só vale para os clubes e o mando para os quais foi informado.
+- Uma simulação salva guarda os placares, os vencedores nos pênaltis, a ordem dos empates e o formato da final. Ao reabri-la, os confrontos são refeitos com os resultados oficiais mais recentes, e o que não vale mais fica guardado, fora da conta.
 
 ### Ranking FPF
 

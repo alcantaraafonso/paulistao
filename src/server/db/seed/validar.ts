@@ -31,6 +31,15 @@ export function validarConjuntos(brutos: Record<keyof Conjuntos, unknown>): Conj
   const esperadas = fases.filter((f) => f !== faseClassificacao).join(', ');
   const informadas = mataMata.map((m) => m.fase).join(', ');
   if (informadas !== esperadas) recusar('regulamento', `o mata-mata traz as fases "${informadas}", e não "${esperadas}"`);
+  let chegam = clubes.size;
+  for (const [i, { fase, confrontos }] of mataMata.entries()) {
+    const total = confrontos.length * 2;
+    const posicoes = confrontos.flatMap((c) => c.posicoes);
+    if (confrontos.some(({ posicoes: [a, b] }) => a >= b)) recusar('regulamento', `${fase}: a menor posição de cada confronto vem primeiro`);
+    if (posicoes.toSorted((a, b) => a - b).some((p, n) => p !== n + 1)) recusar('regulamento', `${fase}: as posições precisam ir de 1 a ${total}, sem repetição`);
+    if (i ? total !== chegam : total > chegam) recusar('regulamento', `${fase}: cita ${total} clubes, e chegam ${chegam} à fase`);
+    chegam = confrontos.length;
+  }
   unicos('regulamento', validos.regulamento.dados.criteriosDesempate);
   unicos('clubes', validos.clubes.dados.map((c) => c.id));
   unicos('estadios', validos.estadios.dados.map((e) => e.id));

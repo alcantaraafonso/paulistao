@@ -106,6 +106,9 @@ a:focus-visible, .btn:focus-visible, .form-control:focus-visible, .form-select:f
 @media (max-width: 575.98px) {
   .placares .list-group-item { padding-inline: .5rem; }
   .placares .time { font-size: .875rem; }
+  /* No mata-mata, o quadro e a borda da seção tiram espaço dos nomes. */
+  .placares .card .confronto { gap: .25rem; margin-inline: -.75rem; }
+  .placares .card .time { font-size: .8125rem; }
 }
 .linha-com-acao { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
 .linha-com-acao > :only-child { grid-column: 1 / -1; }
@@ -118,6 +121,9 @@ a:focus-visible, .btn:focus-visible, .form-control:focus-visible, .form-select:f
 
 .simulada { border: 2px dashed #257de0; border-radius: .5rem; padding: 1rem; }
 @media (max-width: 575.98px) { .simulada { padding: .75rem .5rem; } }
+.opcao { padding-block: .5rem; min-height: 2.75rem; margin: 0; }
+.opcao .form-check-input:not(:checked) { border-color: var(--bs-secondary-color); }
+.opcao .form-check-input:checked { background-color: var(--azul); border-color: var(--azul); }
 
 /* Entrada: o botão do Google usa as cores e a borda definidas pela marca. */
 .entrada { max-width: 28rem; }

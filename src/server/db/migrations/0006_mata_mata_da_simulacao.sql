@@ -1,0 +1,1 @@
+ALTER TABLE `simulacao` ADD `mata_mata` text;

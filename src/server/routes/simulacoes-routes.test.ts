@@ -10,6 +10,8 @@ import { validarConjuntos } from '../db/seed/validar.ts';
 const PORTAL = 'http://localhost:3000';
 const JOGO = 'r1-corinthians-novorizontino';
 const CORPO = { nome: 'Segredo da Ana', rodada: 1, placares: [{ jogoId: JOGO, golsMandante: 2, golsVisitante: 1 }] };
+const DO_MATA_MATA = { fase: 'Quartas de Final', confronto: 1, jogo: 1, mandanteId: 'palmeiras', visitanteId: 'santos', golsMandante: 1, golsVisitante: 1, vencedorId: 'santos' };
+const MATA_MATA = { placares: [DO_MATA_MATA], escolhas: [{ fase: 'Semifinal', entre: ['mirassol', 'santos'], ordem: ['santos'] }], jogosNaFinal: 1 };
 type Metodo = 'GET' | 'POST' | 'PUT' | 'DELETE';
 
 let banco: Banco;
@@ -48,7 +50,7 @@ test('salvar, listar, abrir, alterar e excluir', async () => {
   expect(resumo).toMatchObject({ nome: CORPO.nome, rodada: 1, placares: 1 });
   const url = `/api/simulacoes/${resumo.id}`;
   expect(listaSimulacoesSchema.parse((await pedir(ana, 'GET', '/api/simulacoes')).json())).toEqual([resumo]);
-  expect(simulacaoSchema.strict().parse((await pedir(ana, 'GET', url)).json())).toEqual({ ...resumo, placares: CORPO.placares });
+  expect(simulacaoSchema.strict().parse((await pedir(ana, 'GET', url)).json())).toEqual({ ...resumo, placares: CORPO.placares, mataMata: null });
 
   const alterada = await pedir(ana, 'PUT', url, { ...CORPO, nome: 'Outra', rodada: 3 });
   expect([alterada.statusCode, alterada.json()]).toEqual([200, { ...resumo, nome: 'Outra', rodada: 3 }]);
@@ -56,6 +58,20 @@ test('salvar, listar, abrir, alterar e excluir', async () => {
   for (const r of [await pedir(ana, 'GET', url), await pedir(ana, 'PUT', url, CORPO), await pedir(ana, 'DELETE', url)]) {
     expect([r.statusCode, r.json()]).toEqual([404, { error: 'Simulação não encontrada' }]);
   }
+});
+
+test('o mata-mata: salvar só ele, abrir, alterar sem o informar e apagar', async () => {
+  const ana = await entrar('ana@b.com');
+  const criada = await pedir(ana, 'POST', '/api/simulacoes', { ...CORPO, placares: [], mataMata: MATA_MATA });
+  const resumo = resumoSimulacaoSchema.strict().parse(criada.json());
+  expect([criada.statusCode, resumo.placares]).toEqual([201, 1]);
+  const url = `/api/simulacoes/${resumo.id}`;
+  const abrir = async () => simulacaoSchema.strict().parse((await pedir(ana, 'GET', url)).json());
+  expect(await abrir()).toMatchObject({ placares: [], mataMata: MATA_MATA });
+  expect((await pedir(ana, 'PUT', url, CORPO)).json()).toMatchObject({ placares: 2 });
+  expect(await abrir()).toMatchObject({ placares: CORPO.placares, mataMata: MATA_MATA });
+  expect((await pedir(ana, 'PUT', url, { ...CORPO, mataMata: null })).json()).toMatchObject({ placares: 1 });
+  expect((await abrir()).mataMata).toBeNull();
 });
 
 test('a simulação de outra conta responde como uma que não existe', async () => {
@@ -74,6 +90,9 @@ test.each<[string, object | undefined]>([
   ['gols acima de 99', { ...CORPO, placares: [{ jogoId: JOGO, golsMandante: 100, golsVisitante: 0 }] }], ['gols negativos', { ...CORPO, placares: [{ jogoId: JOGO, golsMandante: 0, golsVisitante: -1 }] }],
   ['placar incompleto', { ...CORPO, placares: [{ jogoId: JOGO, golsMandante: 1, golsVisitante: null }] }], ['jogo inexistente', { ...CORPO, placares: [{ jogoId: 'x', golsMandante: 1, golsVisitante: 0 }] }],
   ['rodada inexistente', { ...CORPO, rodada: 9 }],
+  ['nenhum placar, com o mata-mata só com escolhas', { ...CORPO, placares: [], mataMata: { ...MATA_MATA, placares: [] } }], ['três jogos na final', { ...CORPO, mataMata: { ...MATA_MATA, jogosNaFinal: 3 } }],
+  ['placar incompleto no mata-mata', { ...CORPO, mataMata: { ...MATA_MATA, placares: [{ ...DO_MATA_MATA, golsVisitante: null }] } }],
+  ['confronto inexistente', { ...CORPO, mataMata: { ...MATA_MATA, placares: [{ ...DO_MATA_MATA, confronto: 9 }] } }],
 ])('recusa %s', async (_, corpo) => {
   const r = await pedir(await entrar('ana@b.com'), 'POST', '/api/simulacoes', corpo);
   expect([r.statusCode, quantas()]).toEqual([400, 0]);

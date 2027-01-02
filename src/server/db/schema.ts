@@ -3,6 +3,7 @@ import { check, index, integer, primaryKey, sqliteTable, text } from 'drizzle-or
 import type { CriterioDesempate } from '../../shared/classificacao/criterios.ts';
 import type { Pontos, Zona } from '../../shared/types/classificacao.ts';
 import type { FaseMataMata } from '../../shared/types/jogos.ts';
+import type { MataMataSalvo } from '../../shared/types/simulacoes.ts';
 
 /** Procedência de cada conjunto de dados carregado. */
 export const conjuntoDados = sqliteTable('conjunto_dados', {
@@ -176,6 +177,8 @@ export const simulacao = sqliteTable(
     nome: text().notNull(),
     /** Rodada escolhida ao salvar, em que a simulação reabre. */
     rodada: integer().notNull(),
+    /** Placares, ordem dos empates e formato da final. Nulo quando não há nada preenchido. */
+    mataMata: text('mata_mata', { mode: 'json' }).$type<MataMataSalvo>(),
     criadaEm: text('criada_em').notNull(),
     atualizadaEm: text('atualizada_em').notNull(),
   },

@@ -24,7 +24,7 @@ A plataforma deverá permitir que os torcedores:
 - Consultem informações e estatísticas dos clubes e jogadores.
 - Explorem históricos e confrontos entre equipes.
 - Consultem o ranking dos clubes paulistas.
-- Simulem resultados das rodadas restantes da primeira fase e visualizem seus impactos na classificação.
+- Simulem resultados das rodadas restantes da primeira fase e do mata-mata e visualizem seus impactos na classificação e nos confrontos.
 - Consultem análises e projeções fundamentadas em dados públicos disponíveis.
 
 As informações deverão ser apresentadas de maneira organizada, clara e acessível, atendendo tanto quem deseja uma consulta rápida quanto quem procura análises mais aprofundadas.
@@ -63,7 +63,7 @@ A navegação principal será composta por sete áreas:
 1. **Início:** visão geral do campeonato e principais destaques.
 2. **Jogos:** partidas, resultados e informações dos confrontos.
 3. **Classificação:** tabela oficial e evolução rodada a rodada.
-4. **Simulador:** ferramenta para simulação dos resultados das rodadas restantes da primeira fase.
+4. **Simulador:** ferramenta para simulação dos resultados das rodadas restantes da primeira fase e do mata-mata.
 5. **Análises:** estatísticas, históricos e previsões.
 6. **Clubes:** informações individuais e desempenho das equipes.
 7. **Ranking FPF:** posição e pontuação dos clubes paulistas no ranking.
@@ -178,9 +178,9 @@ A classificação histórica deverá refletir os resultados oficiais registrados
 
 ### 5.4. Simulador
 
-O simulador permitirá que o usuário projete os resultados das rodadas restantes da primeira fase e visualize como esses resultados afetariam a classificação do campeonato.
+O simulador permitirá que o usuário projete os resultados das rodadas restantes da primeira fase e visualize como esses resultados afetariam a classificação do campeonato. Com a primeira fase completa, permitirá continuar até o campeão.
 
-O MVP deverá contemplar a simulação de todas as rodadas da primeira fase com jogos sem resultado, com navegação entre elas.
+O MVP deverá contemplar a simulação de todas as rodadas da primeira fase com jogos sem resultado, com navegação entre elas, e a do mata-mata montado a partir delas.
 
 **Funcionalidades:**
 
@@ -190,7 +190,8 @@ O MVP deverá contemplar a simulação de todas as rodadas da primeira fase com 
 4. Apresentar a classificação projetada ao término da rodada escolhida.
 5. Diferenciar visualmente a classificação oficial da classificação simulada.
 6. Destacar os placares incompletos.
-7. Salvar a simulação na conta do visitante, com um nome, e depois reabrir, alterar ou excluir.
+7. Montar as quartas de final, a semifinal e a final a partir da classificação simulada, com placares, pênaltis e campeão.
+8. Salvar a simulação na conta do visitante, com um nome, e depois reabrir, alterar ou excluir.
 
 **Regras de negócio:**
 
@@ -204,7 +205,9 @@ O MVP deverá contemplar a simulação de todas as rodadas da primeira fase com 
 - Trocar de rodada não poderá apagar os placares informados.
 - Os placares não salvos deverão continuar na mesma aba do navegador até ela ser fechada, inclusive durante a entrada na conta.
 - Ao reabrir uma simulação salva, o resultado oficial deverá prevalecer sobre o placar simulado, com aviso.
-- O simulador não contemplará o mata-mata no MVP.
+- O mata-mata simulado deverá abrir quando todos os jogos da primeira fase tiverem resultado oficial ou placar informado, e deixará de aparecer quando o mata-mata oficial começar.
+- Os confrontos deverão seguir o regulamento. O que ele não define, ou o que só cartões ou sorteio resolveriam, será escolhido pelo visitante e identificado como escolha dele.
+- Um placar do mata-mata só deverá valer para os clubes e o mando para os quais foi informado.
 
 ### 5.5. Análises
 
@@ -447,11 +450,10 @@ As seguintes funcionalidades não farão parte do MVP:
 - Notificações push.
 - Aplicativos nativos para Android e iOS.
 - Atualização automática em tempo real.
-- Simulação do mata-mata.
 - Dependência obrigatória de APIs pagas.
 - Monetização e publicidade.
 
-O simulador de resultados das rodadas da primeira fase estará incluído no MVP, conforme descrito na seção 5.4.
+O simulador de resultados das rodadas da primeira fase e do mata-mata estará incluído no MVP, conforme descrito na seção 5.4.
 
 ## 8. Evoluções Futuras
 
@@ -473,7 +475,7 @@ Expandir a base histórica para contemplar temporadas anteriores e permitir aná
 
 Evoluir o simulador para permitir:
 
-- Simulação do mata-mata.
+- Continuação do mata-mata depois do início dos jogos oficiais dele.
 - Projeção de diferentes cenários.
 - Análise de probabilidades de classificação.
 - Avaliação de cenários de resultados para cada clube.

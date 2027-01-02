@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm';
-import { afterEach, beforeEach, expect, test } from 'vitest';
-import type { DadosSimulacao } from '../../shared/types/simulacoes.ts';
+import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import type { DadosSimulacao, MataMataSalvo, PlacarMataMataSalvo } from '../../shared/types/simulacoes.ts';
 import { migrarBanco, type Banco } from '../db/conexao.ts';
 import { lerSeed } from '../db/seed/arquivos.ts';
 import { carregarDados } from '../db/seed/carga.ts';
@@ -117,4 +117,77 @@ test('uma gravação que falha no meio não deixa nada pela metade', () => {
   expect(() => s.criar('ana', comFalha)).toThrow();
   expect(() => s.substituir('ana', id, comFalha)).toThrow();
   expect(gravado()).toEqual(antes);
+});
+
+describe('mata-mata', () => {
+  const doMataMata = (p: Partial<PlacarMataMataSalvo> = {}): PlacarMataMataSalvo => ({
+    fase: 'Quartas de Final', confronto: 1, jogo: 1, mandanteId: 'palmeiras', visitanteId: 'santos', golsMandante: 1, golsVisitante: 1, vencedorId: 'santos', ...p,
+  });
+  const mataMata = (m: Partial<MataMataSalvo> = {}): MataMataSalvo => ({
+    placares: [doMataMata(), doMataMata({ fase: 'Fase Final', jogo: 2, vencedorId: null })],
+    escolhas: [{ fase: 'Quartas de Final', entre: ['corinthians', 'mirassol', 'santos'], ordem: ['santos', 'corinthians'] }, { fase: 'Semifinal', entre: ['corinthians', 'santos'], ordem: ['santos'] }],
+    jogosNaFinal: 2, ...m,
+  });
+
+  test('salvar, abrir, listar e alterar', () => {
+    const r = s.criar('ana', dados({ mataMata: mataMata() }));
+    // O resumo soma os placares das rodadas e do mata-mata, sem trazer o conteúdo.
+    expect(r).toEqual({ tipo: 'salva', simulacao: { id: expect.any(String), nome: 'Minha', rodada: 2, placares: 4, criadaEm: expect.any(String), atualizadaEm: expect.any(String) } });
+    const [resumo] = s.listar('ana');
+    expect(r).toMatchObject({ simulacao: resumo });
+    const id = resumo!.id;
+    expect(s.buscar('ana', id)).toMatchObject({ mataMata: mataMata(), placares: { length: 2 } });
+    const outro = mataMata({ placares: [doMataMata({ golsMandante: 3 })], escolhas: [], jogosNaFinal: null });
+    expect(s.substituir('ana', id, dados({ mataMata: outro }))).toMatchObject({ simulacao: { placares: 3 } });
+    expect(s.buscar('ana', id)?.mataMata).toEqual(outro);
+  });
+
+  test('ao alterar, ausente mantém o que está gravado, e nulo apaga', () => {
+    const id = criar('ana', { mataMata: mataMata() });
+    expect(s.substituir('ana', id, dados({ nome: 'Aba antiga', placares: [placar(3)] }))).toMatchObject({ simulacao: { nome: 'Aba antiga', placares: 3 } });
+    expect(s.buscar('ana', id)).toMatchObject({ mataMata: mataMata(), placares: [placar(3)] });
+    expect(s.substituir('ana', id, dados({ mataMata: null }))).toMatchObject({ simulacao: { placares: 2 } });
+    expect(s.buscar('ana', id)?.mataMata).toBeNull();
+    expect(banco.$client.prepare('SELECT mata_mata FROM simulacao').pluck().get()).toBeNull();
+  });
+
+  test('só placares do mata-mata', () => {
+    const id = criar('ana', { placares: [], mataMata: mataMata() });
+    expect(s.buscar('ana', id)).toMatchObject({ placares: [], mataMata: mataMata() });
+    expect(s.listar('ana')).toMatchObject([{ placares: 2 }]);
+    expect(s.substituir('ana', id, dados({ placares: [], mataMata: mataMata() })).tipo).toBe('salva');
+  });
+
+  test('uma simulação gravada antes de o mata-mata existir', () => {
+    banco.$client.exec("INSERT INTO simulacao (id, usuario_id, nome, rodada, criada_em, atualizada_em) VALUES ('antiga', 'ana', 'Antiga', 1, 'x', 'x')");
+    banco.insert(simulacaoJogo).values({ ...placar(0), simulacaoId: 'antiga' }).run();
+    expect(s.buscar('ana', 'antiga')).toMatchObject({ mataMata: null, placares: [placar(0)] });
+    expect(s.listar('ana')).toMatchObject([{ id: 'antiga', placares: 1 }]);
+  });
+
+  test.each<[string, Partial<MataMataSalvo>]>([
+    ['o jogo 2 com jogo único no regulamento', { placares: [doMataMata({ jogo: 2 })] }],
+    ['um confronto entre clubes que a tabela não daria', { placares: [doMataMata({ fase: 'Semifinal', confronto: 2, mandanteId: 'guarani', visitanteId: 'novorizontino', vencedorId: null })] }],
+    ['a mesma ordem de clubes em duas fases', { escolhas: ['Semifinal', 'Fase Final'].map((fase) => ({ fase, entre: ['palmeiras', 'santos'], ordem: ['santos', 'palmeiras'] })) }],
+  ])('aceita %s', (_, m) => {
+    expect(s.criar('ana', dados({ mataMata: mataMata(m) })).tipo).toBe('salva');
+  });
+
+  const escolha = (entre: string[], ordem: string[], fase = 'Semifinal') => ({ fase, entre, ordem });
+  test.each<[string, Partial<MataMataSalvo>]>([
+    ['fase inexistente', { placares: [doMataMata({ fase: 'Oitavas' })] }], ['primeira fase', { placares: [doMataMata({ fase: 'Primeira Fase' })] }],
+    ['confronto inexistente', { placares: [doMataMata({ confronto: 5 })] }], ['dois placares no mesmo jogo', { placares: [doMataMata(), doMataMata({ visitanteId: 'mirassol', vencedorId: null })] }],
+    ['mandante inexistente', { placares: [doMataMata({ mandanteId: 'x' })] }], ['visitante inexistente', { placares: [doMataMata({ visitanteId: 'x', vencedorId: null })] }],
+    ['o mesmo clube dos dois lados', { placares: [doMataMata({ mandanteId: 'santos' })] }], ['vencedor de fora do jogo', { placares: [doMataMata({ vencedorId: 'mirassol' })] }],
+    ['escolha em fase inexistente', { escolhas: [escolha(['palmeiras', 'santos'], ['santos'], 'Oitavas')] }], ['escolha com clube inexistente', { escolhas: [escolha(['santos', 'x'], ['santos'])] }],
+    ['clube repetido no grupo', { escolhas: [escolha(['santos', 'santos'], ['santos'])] }], ['clube repetido na ordem', { escolhas: [escolha(['palmeiras', 'santos'], ['santos', 'santos'])] }],
+    ['ordem com clube de fora do grupo', { escolhas: [escolha(['palmeiras', 'santos'], ['mirassol'])] }],
+    ['clube em dois empates da mesma fase', { escolhas: [escolha(['palmeiras', 'santos'], ['santos']), escolha(['mirassol', 'santos'], ['santos'])] }],
+  ])('recusa %s', (_, m) => {
+    const id = criar('ana');
+    const antes = gravado();
+    expect(s.criar('ana', dados({ mataMata: mataMata(m) }))).toEqual({ tipo: 'invalida' });
+    expect(s.substituir('ana', id, dados({ mataMata: mataMata(m) }))).toEqual({ tipo: 'invalida' });
+    expect(gravado()).toEqual(antes);
+  });
 });

@@ -44,10 +44,10 @@ test('próximos seguem a regra da página inicial, e os passados sem resultado s
 });
 
 describe('mata-mata', () => {
-  const fase = (nome: string, confrontos: number, jogosPorConfronto: number | null): FaseMataMata => ({
+  const fase = (nome: string, confrontos: number, jogosPorConfronto: FaseMataMata['jogosPorConfronto']): FaseMataMata => ({
     fase: nome, jogosPorConfronto, regras: [], confrontos: Array.from({ length: confrontos }, () => ({ nome: null, participantes: ['a', 'b'] })),
   });
-  const pendentes = (quartas: number, semifinais: number, finais: number, formatoDaFinal: number | null = null) => {
+  const pendentes = (quartas: number, semifinais: number, finais: number, formatoDaFinal: FaseMataMata['jogosPorConfronto'] = null) => {
     const criar = (nome: string, n: number) => Array.from({ length: n }, (_, i) => jogo(`${nome}${i}`, { fase: nome }));
     const jogos = [jogo('primeira'), ...criar('Quartas', quartas), ...criar('Semifinal', semifinais), ...criar('Final', finais)];
     const fases = [fase('Quartas', 4, 1), fase('Semifinal', 2, 1), fase('Final', 1, formatoDaFinal)];

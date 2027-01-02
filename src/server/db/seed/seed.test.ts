@@ -95,6 +95,27 @@ describe('validação', () => {
     }
   });
 
+  test('as posições dos confrontos vão de 1 ao total da fase, e cada fase recebe quem avança da anterior', () => {
+    const fases = dados.regulamento.dados.mataMata;
+    expect(fases.map((f) => f.confrontos.map((c) => c.posicoes))).toEqual([[[1, 8], [2, 7], [3, 6], [4, 5]], [[1, 4], [2, 3]], [[1, 2]]]);
+    /** Os dados atuais com outras posições em uma fase. */
+    const com = (fase: number, posicoes: [number, number][], clubes = dados.clubes) => () => {
+      const mataMata = fases.map((f, i) => (i === fase ? { ...f, confrontos: posicoes.map((p) => ({ ...f.confrontos[0]!, posicoes: p })) } : f));
+      validarConjuntos({ ...dados, clubes, regulamento: { ...dados.regulamento, dados: { ...dados.regulamento.dados, mataMata } } });
+    };
+    expect(com(1, [[1, 2], [3, 4]])).not.toThrow();
+    expect(com(0, [[1, 8], [2, 7], [3, 6], [3, 5]])).toThrow(/regulamento\.json: Quartas de Final: as posições precisam ir de 1 a 8/);
+    expect(com(1, [[1, 5], [2, 3]])).toThrow(/Semifinal: as posições precisam ir de 1 a 4/);
+    expect(com(0, [[8, 1], [2, 7], [3, 6], [4, 5]])).toThrow(/Quartas de Final: a menor posição/);
+    expect(com(1, [[1, 2]])).toThrow(/Semifinal: cita 2 clubes, e chegam 4/);
+    expect(com(0, Array.from({ length: 9 }, (_, i) => [i + 1, 18 - i]))).toThrow(/Quartas de Final: cita 18 clubes, e chegam 16/);
+    const sem = { ...fases[0]!, confrontos: fases[0]!.confrontos.map(({ posicoes: _, ...c }) => c) };
+    for (const quartas of [sem, { ...fases[0]!, jogosPorConfronto: 3 }]) {
+      const mataMata = [quartas, ...fases.slice(1)];
+      expect(() => validarConjuntos({ ...dados, regulamento: { ...dados.regulamento, dados: { ...dados.regulamento.dados, mataMata } } })).toThrow(/regulamento\.json/);
+    }
+  });
+
   test('a classificação publicada traz todos os clubes, em rodada e posições existentes', () => {
     const publicar = (rodada: number, mudar = (l: object[]) => l) => {
       const linhas = dados.clubes.dados.map((c, i) => ({

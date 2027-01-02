@@ -17,7 +17,7 @@ export const placarDe = (placares: Placares, jogoId: string): Placar => placares
 /** Um campo aceita de 0 a 99, ou ficar vazio. */
 export const aceitaGols = (texto: string) => /^\d{0,2}$/.test(texto);
 
-const completo = ({ mandante, visitante }: Placar) => mandante !== '' && visitante !== '';
+export const completo = ({ mandante, visitante }: Placar) => mandante !== '' && visitante !== '';
 export const comecado = ({ mandante, visitante }: Placar) => mandante !== '' || visitante !== '';
 export const incompleto = (placar: Placar) => comecado(placar) && !completo(placar);
 
@@ -92,6 +92,11 @@ export const contarIncompletos = (jogos: readonly Jogo[], placares: Placares) =>
 /** Placares completos que deram lugar ao resultado oficial. */
 export const contarSubstituidos = (jogos: readonly Jogo[], placares: Placares) =>
   jogos.filter((j) => j.situacao === 'encerrada' && completo(placarDe(placares, j.id))).length;
+
+export function limparSubstituidos(placares: Placares, jogos: readonly Jogo[]): Placares {
+  const encerrados = new Set(jogos.filter((j) => j.situacao === 'encerrada').map((j) => j.id));
+  return Object.fromEntries(Object.entries(placares).filter(([id]) => !encerrados.has(id)));
+}
 
 /** Placares completos, inclusive os de jogos já encerrados: salvar de novo não apaga o palpite. */
 export const paraSalvar = (placares: Placares): PlacarSalvo[] =>

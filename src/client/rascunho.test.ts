@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import type { DadosSimulacao, Simulacao } from '../shared/types/simulacoes.ts';
-import { criarRascunho, podeTrocar, rascunho } from './rascunho.ts';
+import { MATA_MATA_VAZIO, mataMataParaCampos, mudarPlacar, type MataMata } from './mata-mata.ts';
+import { criarRascunho, mantemMataMataSalvo, podeTrocar, rascunho } from './rascunho.ts';
 import type { Salvamento } from './services/simulacoes.ts';
 import type { Placares } from './simulacao.ts';
 
@@ -8,7 +9,15 @@ const QUANDO = '2027-01-05T12:00:00.000Z';
 const UM: Placares = { j1: { mandante: '2', visitante: '1' } };
 const DOIS: Placares = { ...UM, j2: { mandante: '0', visitante: '0' } };
 const DADOS: DadosSimulacao = { nome: 'Minha', rodada: 3, placares: [{ jogoId: 'j1', golsMandante: 2, golsVisitante: 1 }] };
-const SALVA: Simulacao = { ...DADOS, id: 's1', criadaEm: QUANDO, atualizadaEm: QUANDO };
+const SALVA: Simulacao = { ...DADOS, id: 's1', mataMata: null, criadaEm: QUANDO, atualizadaEm: QUANDO };
+const COM_MATA_MATA: Simulacao = {
+  ...SALVA, mataMata: {
+    placares: [{ fase: 'Quartas de Final', confronto: 1, jogo: 1, mandanteId: 'a', visitanteId: 'b', golsMandante: 1, golsVisitante: 1, vencedorId: 'b' }],
+    escolhas: [{ fase: 'Semifinal', entre: ['a', 'b'], ordem: ['b'] }], jogosNaFinal: 2,
+  },
+};
+const MATA_MATA = mataMataParaCampos(COM_MATA_MATA.mataMata);
+const SO_FORMATO: MataMata = { ...MATA_MATA_VAZIO, jogosNaFinal: 1 };
 
 let guardado: Record<string, string>;
 let pedidos: { id: string | null; dados: DadosSimulacao; responder: (r: Salvamento) => void }[];
@@ -26,14 +35,14 @@ describe('guardado na aba', () => {
     r.mudarRodada(5);
     r.mudarNome('Outro nome');
     expect(criar().ler()).toEqual({
-      conteudo: { placares: { ...UM, j2: { mandante: '3', visitante: '' } }, rodada: 5, nome: 'Outro nome', simulacao: { id: 's1', nome: 'Minha' }, alterado: true },
+      conteudo: { placares: { ...UM, j2: { mandante: '3', visitante: '' } }, mataMata: MATA_MATA_VAZIO, mataMataAlterado: false, rodada: 5, nome: 'Outro nome', simulacao: { id: 's1', nome: 'Minha' }, alterado: true },
       gravando: false, falha: null, guardado: true,
     });
   });
 
   test.each(['', '{', 'null', '{"placares":{}}', '{"placares":{"j1":{"mandante":"-1","visitante":"x"}},"rodada":null,"nome":null,"simulacao":null,"alterado":false}'])('conteúdo ilegível é ignorado: %s', (texto) => {
     guardado.simulador = texto;
-    expect(criar().ler().conteudo).toEqual({ placares: {}, rodada: null, nome: null, simulacao: null, alterado: false });
+    expect(criar().ler().conteudo).toEqual({ placares: {}, mataMata: MATA_MATA_VAZIO, mataMataAlterado: false, rodada: null, nome: null, simulacao: null, alterado: false });
   });
 
   test.each([['ausente', null], ['recusado', { getItem: () => { throw new Error('bloqueado'); }, setItem: () => { throw new Error('bloqueado'); } }]])('com o armazenamento %s, funciona só em memória', (_, a) => {
@@ -88,9 +97,9 @@ describe('marca de alterado', () => {
     r.desligar('outra');
     expect(r.ler().conteudo.simulacao?.id).toBe('s1');
     r.desligar('s1');
-    expect(r.ler().conteudo).toEqual({ placares: UM, rodada: 3, nome: null, simulacao: null, alterado: true });
+    expect(r.ler().conteudo).toEqual({ placares: UM, mataMata: MATA_MATA_VAZIO, mataMataAlterado: false, rodada: 3, nome: null, simulacao: null, alterado: true });
     r.novo();
-    expect(r.ler().conteudo).toEqual({ placares: {}, rodada: null, nome: null, simulacao: null, alterado: false });
+    expect(r.ler().conteudo).toEqual({ placares: {}, mataMata: MATA_MATA_VAZIO, mataMataAlterado: false, rodada: null, nome: null, simulacao: null, alterado: false });
     r.desligar();
     expect(alterado(r)).toBe(false);
   });
@@ -177,10 +186,114 @@ describe('gravação', () => {
     const fim = r.salvar(DADOS, 0);
     pedidos[0]!.responder({ tipo: 'nao-encontrada' });
     await fim;
-    expect(r.ler().conteudo).toEqual({ placares: UM, rodada: 3, nome: 'Minha', simulacao: null, alterado: true });
+    expect(r.ler().conteudo).toEqual({ placares: UM, mataMata: MATA_MATA_VAZIO, mataMataAlterado: false, rodada: 3, nome: 'Minha', simulacao: null, alterado: true });
     expect(r.ler().falha).toBe('nao-encontrada');
     void r.salvar(DADOS, 0);
     expect(pedidos[1]!.id).toBeNull();
+  });
+});
+
+describe('mata-mata', () => {
+  test('fica guardado na aba, inclusive com um placar incompleto', () => {
+    const r = criar();
+    const m = mudarPlacar(MATA_MATA, { ...MATA_MATA.placares[0]!, confronto: 2, mandante: '3', visitante: '', vencedorId: null });
+    r.mudarMataMata(m);
+    expect(criar().ler().conteudo).toMatchObject({ mataMata: m, alterado: true });
+  });
+
+  test('uma aba da versão anterior mantém os placares e começa com o mata-mata vazio', () => {
+    guardado.simulador = JSON.stringify({ placares: UM, rodada: 4, nome: 'Da aba', simulacao: { id: 's1', nome: 'Minha' }, alterado: true });
+    expect(criar().ler().conteudo).toEqual({ placares: UM, mataMata: MATA_MATA_VAZIO, mataMataAlterado: false, rodada: 4, nome: 'Da aba', simulacao: { id: 's1', nome: 'Minha' }, alterado: true });
+  });
+
+  test('abrir com e sem mata-mata, mudar, e começar outra', () => {
+    const r = criar();
+    r.abrir(COM_MATA_MATA);
+    expect(r.ler().conteudo).toMatchObject({ mataMata: MATA_MATA, alterado: false });
+    r.mudarMataMata(SO_FORMATO);
+    expect(r.ler().conteudo.alterado).toBe(true);
+    r.abrir(SALVA);
+    expect(r.ler().conteudo).toMatchObject({ mataMata: MATA_MATA_VAZIO, alterado: false });
+    r.mudarMataMata(MATA_MATA);
+    r.novo();
+    expect(r.ler().conteudo).toMatchObject({ mataMata: MATA_MATA_VAZIO, alterado: false });
+  });
+
+  test('sem simulação aberta, só uma escolha já conta como alteração, e limpar as duas partes a desfaz', () => {
+    const r = criar();
+    r.mudarPlacares(UM);
+    r.mudarMataMata(SO_FORMATO);
+    r.mudarPlacares({});
+    expect(r.ler().conteudo.alterado).toBe(true);
+    r.mudarPlacares(UM);
+    r.mudarMataMata(MATA_MATA_VAZIO);
+    expect(r.ler().conteudo).toMatchObject({ placares: UM, alterado: true });
+    r.mudarMataMata(MATA_MATA);
+    r.limpar();
+    expect(r.ler().conteudo).toMatchObject({ placares: {}, mataMata: MATA_MATA_VAZIO, alterado: false });
+  });
+
+  test('o que muda durante a gravação continua não salvo', async () => {
+    const r = criar();
+    r.mudarMataMata(MATA_MATA);
+    const fim = r.salvar(DADOS, 0);
+    r.mudarMataMata(SO_FORMATO);
+    pedidos[0]!.responder(salva());
+    await fim;
+    expect(r.ler().conteudo).toMatchObject({ mataMata: SO_FORMATO, alterado: true });
+    const segunda = r.salvar(DADOS, 0);
+    pedidos[1]!.responder(salva());
+    await segunda;
+    expect(r.ler().conteudo.alterado).toBe(false);
+  });
+
+  test('sair da conta, ou perder a simulação em outro lugar, o mantém como não salvo', async () => {
+    const r = criar();
+    r.abrir({ ...COM_MATA_MATA, placares: [] });
+    r.desligar();
+    expect(r.ler().conteudo).toMatchObject({ mataMata: MATA_MATA, simulacao: null, alterado: true });
+    r.abrir({ ...COM_MATA_MATA, placares: [] });
+    const fim = r.salvar(DADOS, 0);
+    pedidos[0]!.responder({ tipo: 'nao-encontrada' });
+    await fim;
+    expect(r.ler().conteudo).toMatchObject({ mataMata: MATA_MATA, simulacao: null, alterado: true });
+  });
+});
+
+describe('mata-mata oculto', () => {
+  const mantem = (r: ReturnType<typeof criar>, oculto = true) => mantemMataMataSalvo(r.ler().conteudo, oculto);
+
+  test('sem mudança no mata-mata, o que está na conta fica como está', () => {
+    const r = criar();
+    r.abrir(COM_MATA_MATA);
+    r.mudarPlacares(DOIS);
+    expect([mantem(r), mantem(r, false)]).toEqual([true, false]);
+    expect(mantem(criar())).toBe(true);
+  });
+
+  test('o que mudou na aba é enviado, inclusive a limpeza, até ser salvo', async () => {
+    const r = criar();
+    r.abrir(COM_MATA_MATA);
+    r.mudarMataMata(SO_FORMATO);
+    expect([mantem(r), mantem(criar())]).toEqual([false, false]);
+    const fim = r.salvar(DADOS, 0);
+    pedidos[0]!.responder(salva());
+    await fim;
+    expect(mantem(r)).toBe(true);
+    r.limpar();
+    r.mudarPlacares(UM);
+    expect(mantem(r)).toBe(false);
+  });
+
+  test('uma simulação nova, ou só com placares do mata-mata, envia tudo', () => {
+    const r = criar();
+    r.mudarPlacares(UM);
+    expect(mantem(r)).toBe(false);
+    r.abrir({ ...COM_MATA_MATA, placares: [] });
+    expect(mantem(r)).toBe(false);
+    r.abrir(COM_MATA_MATA);
+    r.desligar();
+    expect(mantem(r)).toBe(false);
   });
 });
 
@@ -213,7 +326,7 @@ describe('trocar de simulação', () => {
     preparar(500);
     void rascunho.salvar(DADOS, 0);
     expect(await podeTrocar('Seguir?', () => false)).toBe(false);
-    expect(perguntas).toEqual(['Não foi possível salvar: os placares do simulador não foram salvos. Seguir?']);
+    expect(perguntas).toEqual(['Não foi possível salvar: o que está no simulador não foi salvo. Seguir?']);
   });
   test('quem desistiu durante a espera não é perguntado', async () => {
     preparar(500);

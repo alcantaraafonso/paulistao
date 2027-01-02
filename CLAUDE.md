@@ -1,6 +1,6 @@
 # Portal Paulistão 2027
 
-Portal informativo do Campeonato Paulista 2027 (Paulistão): consulta de jogos, classificação, clubes, análises e Ranking FPF, com simulação dos resultados das rodadas da primeira fase.
+Portal informativo do Campeonato Paulista 2027 (Paulistão): consulta de jogos, classificação, clubes, análises e Ranking FPF, com simulação dos resultados das rodadas da primeira fase e do mata-mata.
 
 ---
 
@@ -109,6 +109,7 @@ Todo o código-fonte do portal fica em `src/`. Na raiz ficam apenas arquivos de 
     │   ├── filtros-jogos.ts # filtros e agrupamento da página de jogos
     │   ├── elenco.ts      # jogadores por setor e comissão por função
     │   ├── simulacao.ts   # placares digitados no simulador
+    │   ├── mata-mata.ts   # confrontos, empates e campeão simulados
     │   ├── rascunho.ts    # o que está no simulador, guardado na aba
     │   ├── rolagem.ts     # leva a um título da página, com o foco
     │   ├── avisos.ts      # avisos que somem sozinhos, de sucesso e de erro
@@ -236,7 +237,8 @@ Botão global, conforme as seções 6.3 e 6.4 do PRD:
 
 - Simulação dos resultados de todas as rodadas da primeira fase com jogos sem resultado, inclusive adiados, com um passador entre elas, depois dos jogos
 - Classificação até a rodada escolhida, atualizada na tela a cada placar informado e identificada como simulada
-- Placares não salvos guardados só na aba do navegador, e borda vermelha nos incompletos
+- Mata-mata montado com a primeira fase completa: placares, pênaltis, ordem dos empates e formato da final escolhidos pelo visitante, até o campeão. Sai da página quando o mata-mata oficial entra na tabela
+- Placares e escolhas não salvos guardados só na aba do navegador, e borda vermelha nos incompletos
 - Salvar na conta, listar (`/simulacoes`), reabrir, alterar e excluir simulações. O resultado oficial prevalece ao reabrir
 - Avisos temporários (`avisos.ts`) ao salvar, em verde, e ao tentar salvar sem placar completo, em vermelho. As demais falhas ficam fixas na página
 
@@ -249,7 +251,7 @@ Botão global, conforme as seções 6.3 e 6.4 do PRD:
 
 ### Fora do escopo da primeira versão
 
-- Simulação do mata-mata
+- Simulação do mata-mata depois do início dos jogos oficiais dele
 - Área administrativa
 - Senhas, perfis, permissões e gestão de usuários
 - Integração com APIs externas para os dados do campeonato

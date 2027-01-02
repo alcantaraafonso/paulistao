@@ -49,6 +49,10 @@
             "participantes": [
               "1º colocado",
               "8º colocado"
+            ],
+            "posicoes": [
+              1,
+              8
             ]
           },
           {
@@ -56,6 +60,10 @@
             "participantes": [
               "2º colocado",
               "7º colocado"
+            ],
+            "posicoes": [
+              2,
+              7
             ]
           },
           {
@@ -63,6 +71,10 @@
             "participantes": [
               "3º colocado",
               "6º colocado"
+            ],
+            "posicoes": [
+              3,
+              6
             ]
           },
           {
@@ -70,6 +82,10 @@
             "participantes": [
               "4º colocado",
               "5º colocado"
+            ],
+            "posicoes": [
+              4,
+              5
             ]
           }
         ],
@@ -88,6 +104,10 @@
             "participantes": [
               "Melhor campanha",
               "4ª melhor campanha"
+            ],
+            "posicoes": [
+              1,
+              4
             ]
           },
           {
@@ -95,6 +115,10 @@
             "participantes": [
               "2ª melhor campanha",
               "3ª melhor campanha"
+            ],
+            "posicoes": [
+              2,
+              3
             ]
           }
         ],
@@ -114,6 +138,10 @@
             "participantes": [
               "Vencedor da semifinal entre a melhor e a 4ª melhor campanha",
               "Vencedor da semifinal entre a 2ª e a 3ª melhor campanha"
+            ],
+            "posicoes": [
+              1,
+              2
             ]
           }
         ],

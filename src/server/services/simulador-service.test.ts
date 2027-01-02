@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import type { FaseMataMata } from '../../shared/types/jogos.ts';
 import type { LinhaPublicada } from '../repositories/classificacao-repository.ts';
 import type { JogoRegistrado } from '../repositories/jogos-repository.ts';
 import { criarClassificacaoService } from './classificacao-service.ts';
@@ -18,7 +19,7 @@ const jogo = (rodada: number, dados: Partial<JogoRegistrado> = {}): JogoRegistra
 const encerrado = (rodada: number, dados: Partial<JogoRegistrado> = {}) => jogo(rodada, { situacao: 'encerrada', golsMandante: 1, golsVisitante: 0, ...dados });
 const cd = { mandante: c, visitante: d };
 
-function montar(jogos: JogoRegistrado[], { publicadas = [] as LinhaPublicada[], semClubes = false, semRegulamento = false } = {}) {
+function montar(jogos: JogoRegistrado[], { publicadas = [] as LinhaPublicada[], semClubes = false, semRegulamento = false, mataMata = [] as FaseMataMata[] } = {}) {
   const registros = {
     listarClubes: () => (semClubes ? [] : clubes),
     buscarRegulamento: () => (semRegulamento ? undefined : regulamento),
@@ -29,7 +30,7 @@ function montar(jogos: JogoRegistrado[], { publicadas = [] as LinhaPublicada[], 
     listarPublicadas: () => publicadas,
   };
   const classificacao = criarClassificacaoService(registros, { buscar: () => ({ origem: 'Tabela (fontes/x.json)', coletadoEm: null, dataReferencia: null }) });
-  return { classificacao, simulador: criarSimuladorService({ classificacao, registros, jogos: { listar: () => jogos }, agora: () => new Date('2027-01-20T15:00:00Z') }) };
+  return { classificacao, simulador: criarSimuladorService({ classificacao, registros, jogos: { listar: () => jogos, listarMataMata: () => mataMata }, agora: () => new Date('2027-01-20T15:00:00Z') }) };
 }
 const consultar = (...args: Parameters<typeof montar>) => montar(...args).simulador.consultar();
 
@@ -98,6 +99,40 @@ describe('última rodada disputada', () => {
   });
 });
 
+describe('mata-mata', () => {
+  const semifinal: FaseMataMata = { fase: 'Semifinal', jogosPorConfronto: 1, regras: ['Jogo único.'], confrontos: [
+    { nome: 'Grupo E', participantes: ['1º', '4º'], posicoes: [1, 4] }, { nome: 'Grupo F', participantes: ['2º', '3º'], posicoes: [2, 3] },
+  ] };
+  const mataMata: FaseMataMata[] = [semifinal, { ...semifinal, fase: 'Fase Final', jogosPorConfronto: null, confrontos: [{ nome: null, participantes: ['x', 'y'], posicoes: [1, 2] }] }];
+  const semPosicoes = [semifinal, { ...mataMata[1]!, confrontos: [{ nome: null, participantes: ['x', 'y'] as [string, string] }] }];
+  const oficial = jogo(1, { id: 'semi', fase: 'Semifinal' });
+  const aberta = rodadas(encerrada(1), agendada(2));
+  const fechada = rodadas(encerrada(1), encerrada(2));
+
+  test('com a primeira fase em aberto, traz os confrontos do regulamento', () => {
+    expect(consultar(aberta, { mataMata })).toMatchObject({ motivo: null, rodadaAbertura: 2, mataMata });
+  });
+
+  test.each<[string, FaseMataMata[], JogoRegistrado[]]>([
+    ['regulamento sem confrontos', [], []], ['um confronto sem posições', semPosicoes, []], ['um jogo oficial do mata-mata', mataMata, [oficial]],
+  ])('%s: nulo, e só a primeira fase em aberto tem o que simular', (_, fases, outros) => {
+    expect(consultar([...aberta, ...outros], { mataMata: fases })).toMatchObject({ motivo: null, rodadaAbertura: 2, mataMata: null });
+    expect(consultar([...fechada, ...outros], { mataMata: fases })).toMatchObject({ motivo: 'sem-rodada', rodadaAbertura: null, mataMata: null, jogos: [], resultados: [] });
+  });
+
+  test('só resta o mata-mata: sem rodada de abertura, com todos os jogos e resultados', () => {
+    const r = consultar(fechada, { mataMata });
+    expect(r).toMatchObject({ motivo: null, rodadaAbertura: null, rodadaDisputada: 2, totalRodadas: 2, mataMata });
+    expect([r.jogos.length, r.resultados.length]).toEqual([4, 4]);
+  });
+
+  test('os outros motivos continuam iguais', () => {
+    expect(consultar(fechada, { mataMata, semRegulamento: true })).toMatchObject({ motivo: 'sem-regulamento', mataMata: null });
+    expect(consultar([], { mataMata, semClubes: true })).toMatchObject({ motivo: 'sem-clubes', mataMata: null });
+    expect(consultar([], { mataMata })).toMatchObject({ motivo: 'sem-jogos', mataMata: null });
+  });
+});
+
 describe('tabela publicada', () => {
   const zerada = { pontos: 0, jogos: 0, vitorias: 0, empates: 0, derrotas: 0, golsPro: 0, golsContra: 0, saldoGols: 0 };
   /** Igual ao cálculo de A 1 x 0 B, salvo pelos pontos de A. */
@@ -129,7 +164,7 @@ describe('tabela publicada', () => {
 });
 
 test('sem dados suficientes, informa o motivo e não traz jogos', () => {
-  const vazio = { rodadaAbertura: null, rodadaDisputada: null, totalRodadas: 0, jogos: [], resultados: [], jogosSemResultado: 0, publicada: null };
+  const vazio = { rodadaAbertura: null, rodadaDisputada: null, totalRodadas: 0, jogos: [], resultados: [], mataMata: null, jogosSemResultado: 0, publicada: null };
   expect(consultar([jogo(1)], { semRegulamento: true })).toMatchObject({ ...vazio, motivo: 'sem-regulamento' });
   expect(consultar([], { semClubes: true })).toMatchObject({ ...vazio, motivo: 'sem-clubes' });
   expect(consultar([])).toMatchObject({ ...vazio, motivo: 'sem-jogos' });

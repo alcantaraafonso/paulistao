@@ -1,11 +1,24 @@
 import { z } from 'zod';
 import { fonteSchema, jogoSchema } from './comum.ts';
 
+const posicao = z.number().int().positive();
+export const jogosPorConfrontoSchema = z.union([z.literal(1), z.literal(2)]);
+
 export const faseMataMataSchema = z.object({
   fase: z.string(),
   /** Nulo enquanto a FPF não definir o formato. */
-  jogosPorConfronto: z.number().int().positive().nullable(),
-  confrontos: z.array(z.object({ nome: z.string().nullable(), participantes: z.tuple([z.string(), z.string()]) })),
+  jogosPorConfronto: jogosPorConfrontoSchema.nullable(),
+  confrontos: z.array(
+    z.object({
+      nome: z.string().nullable(),
+      participantes: z.tuple([z.string(), z.string()]),
+      /**
+       * Lugar de cada clube entre os que chegam à fase, da melhor para a pior campanha. O primeiro é o mandante do jogo
+       * único ou da volta. Não segue a ordem dos textos, e falta em um banco carregado antes de o campo existir.
+       */
+      posicoes: z.tuple([posicao, posicao]).optional(),
+    }),
+  ),
   /** Regras da fase, em texto, só para exibição. */
   regras: z.array(z.string()),
 });

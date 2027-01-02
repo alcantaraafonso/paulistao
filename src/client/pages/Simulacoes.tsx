@@ -85,7 +85,7 @@ function Lista({ avisar, aoPerderSessao }: PropsDaLista) {
     abertura.current = controle;
     avisar(null);
     setEmCurso({ id: simulacao.id, acao: 'abrir' });
-    const segue = await podeTrocar(`Abrir "${simulacao.nome}" e substituir os placares dos campos?`, () => controle.signal.aborted);
+    const segue = await podeTrocar(`Abrir "${simulacao.nome}" e substituir os placares e as escolhas do simulador?`, () => controle.signal.aborted);
     const r = segue ? await abrirSimulacao(simulacao.id, controle.signal) : null;
     if (controle.signal.aborted) return;
     setEmCurso(null);

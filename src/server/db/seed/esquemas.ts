@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { CRITERIOS } from '../../../shared/classificacao/criterios.ts';
+import { jogosPorConfrontoSchema } from '../../../shared/types/jogos.ts';
 
 const texto = z.string().trim().min(1);
 const dia = z.iso.date();
@@ -11,8 +12,8 @@ const envelope = <T extends z.ZodType>(dados: T) =>
 
 const faseMataMata = z.strictObject({
   fase: texto,
-  jogosPorConfronto: positivo.nullable(),
-  confrontos: z.array(z.strictObject({ nome: texto.nullable(), participantes: z.tuple([texto, texto]) })).min(1),
+  jogosPorConfronto: jogosPorConfrontoSchema.nullable(),
+  confrontos: z.array(z.strictObject({ nome: texto.nullable(), participantes: z.tuple([texto, texto]), posicoes: z.tuple([positivo, positivo]) })).min(1),
   regras: z.array(texto).min(1),
 });
 

@@ -16,7 +16,7 @@ export function Privacidade() {
         <li><strong>Identificador da conta Google:</strong> só se você entrar com o Google, para reconhecer a conta mesmo que o e-mail mude. O portal não recebe a sua senha e não guarda nome, foto nem acesso à conta Google.</li>
         <li><strong>Datas e identificadores internos:</strong> quando a conta foi criada, quando cada sessão começou e quando ela vence. Da sessão, fica só um código embaralhado, que não permite entrar na conta.</li>
         <li><strong>Aviso de e-mail em uso:</strong> só se o e-mail atual da sua conta Google já pertencer a outra conta do portal, e enquanto durar a sessão.</li>
-        <li><strong>Simulações salvas:</strong> o nome, a rodada escolhida, os placares e as datas de criação e da última alteração de cada uma, para você continuar depois.</li>
+        <li><strong>Simulações salvas:</strong> o nome, a rodada escolhida, os placares, as escolhas do mata-mata (a ordem dos empates, quem venceu nos pênaltis e o formato da final) e as datas de criação e da última alteração de cada uma, para você continuar depois.</li>
       </ul>
 
       <h2>Por quanto tempo</h2>
@@ -30,10 +30,10 @@ export function Privacidade() {
       <h2>Com quem é compartilhado</h2>
       <p>O serviço de e-mail recebe o seu endereço para entregar o código. Se você entrar com o Google, ele fica sabendo que você usou o portal. Os dados não são vendidos nem enviados a mais ninguém.</p>
 
-      <h2>Placares não salvos</h2>
+      <h2>Placares e escolhas não salvos</h2>
       <p>
         O que você preenche no simulador fica só na aba do seu navegador, até ela ser fechada, e continua nela depois de você sair da conta. O navegador pode copiar ou
-        restaurar esses placares se você duplicar ou reabrir a aba.
+        restaurar o que foi preenchido se você duplicar ou reabrir a aba.
       </p>
 
       <h2>Cookies</h2>

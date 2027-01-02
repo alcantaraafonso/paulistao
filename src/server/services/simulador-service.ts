@@ -1,4 +1,5 @@
 import type { RodadaClassificacao } from '../../shared/types/classificacao.ts';
+import type { FaseMataMata } from '../../shared/types/jogos.ts';
 import type { Simulador } from '../../shared/types/simulador.ts';
 import type { ClassificacaoRepository } from '../repositories/classificacao-repository.ts';
 import type { JogoRegistrado, JogosRepository } from '../repositories/jogos-repository.ts';
@@ -12,22 +13,24 @@ export interface SimuladorService {
 interface Dependencias {
   classificacao: ClassificacaoService;
   registros: Pick<ClassificacaoRepository, 'buscarRegulamento' | 'listarJogos'>;
-  jogos: Pick<JogosRepository, 'listar'>;
+  jogos: Pick<JogosRepository, 'listar' | 'listarMataMata'>;
   agora: () => Date;
 }
 
-/** Reúne o que o navegador precisa para simular a primeira fase. Não grava nada. */
+/** Reúne o que o navegador precisa para simular a primeira fase e o mata-mata. Não grava nada. */
 export function criarSimuladorService({ classificacao, registros, jogos, agora }: Dependencias): SimuladorService {
   return {
     consultar() {
       const { motivo, regulamento, clubes, rodadas, fontes } = classificacao.consultar();
       const comum = { regulamento, clubes, fontes: { jogos: fontes.jogos, regulamento: fontes.regulamento } };
       const fase = registros.buscarRegulamento()?.faseClassificacao;
-      const daFase = jogos.listar().filter((j) => j.fase === fase).sort((a, b) => a.rodada - b.rodada || porInicio(a, b));
+      const todos = jogos.listar();
+      const daFase = todos.filter((j) => j.fase === fase).sort((a, b) => a.rodada - b.rodada || porInicio(a, b));
       const rodadaAbertura = escolherAbertura(daFase);
-      if (fase === undefined || motivo || rodadaAbertura === null) {
+      const mataMata = mataMataASimular(jogos.listarMataMata(), todos);
+      if (fase === undefined || motivo || (rodadaAbertura === null && !mataMata)) {
         return {
-          ...comum, motivo: motivo ?? 'sem-rodada', rodadaAbertura: null, rodadaDisputada: null, totalRodadas: 0, jogos: [], resultados: [],
+          ...comum, motivo: motivo ?? 'sem-rodada', rodadaAbertura: null, rodadaDisputada: null, totalRodadas: 0, jogos: [], resultados: [], mataMata: null,
           jogosSemResultado: 0, publicada: null,
         };
       }
@@ -39,11 +42,22 @@ export function criarSimuladorService({ classificacao, registros, jogos, agora }
         totalRodadas: Math.max(...daFase.map((j) => j.rodada)),
         jogos: daFase.map(({ remarcada: _, ...jogo }) => jogo),
         resultados: registros.listarJogos(fase).flatMap((j) => resultadoOficial(j).map((r) => ({ ...r, rodada: j.rodada }))),
+        mataMata,
         jogosSemResultado: semResultado(daFase, diaEmSaoPaulo(agora())).length,
         publicada: avisoDaPublicada(rodadas),
       };
     },
   };
+}
+
+/**
+ * Com um jogo oficial do mata-mata, seria preciso saber quem venceu nos pênaltis, dado que a tabela de jogos não tem:
+ * a partir daí, não há o que simular nessas fases.
+ */
+function mataMataASimular(fases: FaseMataMata[], jogos: JogoRegistrado[]): FaseMataMata[] | null {
+  const nomes = new Set(fases.map((f) => f.fase));
+  const semPosicoes = fases.some((f) => f.confrontos.some((c) => !c.posicoes));
+  return !fases.length || semPosicoes || jogos.some((j) => nomes.has(j.fase)) ? null : fases;
 }
 
 /** A próxima rodada ou, se só restarem jogos adiados, a menor rodada entre eles; nula com tudo encerrado. */

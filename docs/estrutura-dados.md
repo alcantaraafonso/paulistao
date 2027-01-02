@@ -9,14 +9,14 @@ Como o portal armazena, carrega e formata os dados. As tabelas estão definidas 
 O SQLite armazena os dados oficiais do Paulistão e também:
 
 - Contas dos visitantes e suas sessões
-- Simulações salvas por cada conta, com os placares simulados
+- Simulações salvas por cada conta, com os placares simulados e as escolhas do mata-mata
 
 Regras:
 
 - As simulações permanecem disponíveis após reiniciar a aplicação.
 - Resultados simulados nunca alteram os dados oficiais: ficam em tabelas próprias.
 - O cliente envia somente o nome, a rodada escolhida e os placares completos. O servidor grava tudo em uma única transação.
-- A classificação simulada não é gravada: ela é recalculada a partir dos placares e dos resultados oficiais mais recentes.
+- A classificação simulada, os confrontos do mata-mata e o campeão não são gravados: são refeitos a partir dos placares, das escolhas e dos resultados oficiais mais recentes.
 - Cada conta vê somente as próprias simulações.
 - Ao excluir uma conta, o banco exclui também as suas sessões e simulações.
 - Ativar `foreign_keys` e `journal_mode = WAL` ao abrir a conexão.
@@ -36,9 +36,14 @@ Regras:
 
 ## Simulações
 
-- `simulacao`: identificador interno (UUID), conta, nome de 1 a 60 caracteres, rodada escolhida e datas de criação e da última alteração. Cada conta pode ter até 50.
+- `simulacao`: identificador interno (UUID), conta, nome de 1 a 60 caracteres, rodada escolhida, mata-mata e datas de criação e da última alteração. Cada conta pode ter até 50, e cada uma tem ao menos um placar, das rodadas ou do mata-mata.
 - `simulacao_jogo`: placar de um jogo da primeira fase na simulação, com gols de 0 a 99. O placar de um jogo que já terminou continua guardado, mas o resultado oficial prevalece na conta.
-- Os placares não salvos ficam só na aba do navegador, em `sessionStorage`, e não chegam ao servidor.
+- `simulacao.mata_mata`: JSON, nulo quando não há nada preenchido. Traz:
+  - `placares`: no máximo um por jogo, identificado por fase, ordem do confronto na fase e jogo (1, ou 2 na volta), com os clubes, os gols e quem venceu nos pênaltis. Só vale para os clubes e o mando gravados. Um placar de um confronto que mudou continua guardado, fora da conta;
+  - `escolhas`: por fase, os clubes de um empate e a ordem escolhida pelo visitante;
+  - `jogosNaFinal`: formato escolhido, 1 ou 2 jogos, enquanto o regulamento não o define.
+- O servidor confere se as fases, os confrontos e os clubes existem, e não se os confrontos ainda são esses: quem os monta é o navegador.
+- Os placares e as escolhas não salvos ficam só na aba do navegador, em `sessionStorage`, e não chegam ao servidor.
 
 ---
 

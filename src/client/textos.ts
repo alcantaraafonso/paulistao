@@ -1,3 +1,4 @@
+import type { CriterioDesempate } from '../shared/classificacao/criterios.ts';
 import type { Classificacao } from '../shared/types/classificacao.ts';
 import type { Jogo } from '../shared/types/comum.ts';
 
@@ -19,3 +20,10 @@ export const LOGIN_INDISPONIVEL = 'O login não está disponível. Você pode co
 
 /** Ocupa o lugar do aviso de empate pendente enquanto ninguém jogou. */
 export const semResultados = (clubes: number) => `Ainda não há resultados: os ${clubes} clubes estão zerados e empatados, em ordem alfabética.`;
+
+/** Por que o cálculo não separou os clubes empatados. */
+export function motivoDoEmpate(criterio: CriterioDesempate | null): string {
+  if (criterio === 'menosVermelhos' || criterio === 'menosAmarelos') return 'faltam dados de cartões';
+  if (criterio === 'sorteio') return 'o desempate depende de sorteio da FPF';
+  return 'a tabela publicada mantém o empate';
+}

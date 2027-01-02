@@ -61,7 +61,7 @@ Os escudos de Juventus e São Paulo vêm dos próprios sites; os demais, do site
 
 | Arquivo | Conteúdo de `dados` |
 |---|---|
-| `fpf/regulamento.json` | `{fases, faseClassificacao, pontos: {vitoria, empate, derrota}, criteriosDesempate, zonas: [{nome, tipo, de, ate}], mataMata}`. `mataMata` é usado só pelo portal: `[{fase, jogosPorConfronto, confrontos: [{nome, participantes}], regras}]`, com `jogosPorConfronto` nulo se o formato não estiver definido |
+| `fpf/regulamento.json` | `{fases, faseClassificacao, pontos: {vitoria, empate, derrota}, criteriosDesempate, zonas: [{nome, tipo, de, ate}], mataMata}`. `mataMata` é usado só pelo portal: `[{fase, jogosPorConfronto, confrontos: [{nome, participantes, posicoes}], regras}]`, com `jogosPorConfronto` 1, 2 ou nulo, se o formato não estiver definido. `participantes` são os textos exibidos, e `posicoes`, os lugares dos dois clubes entre os que chegam à fase, da melhor para a pior campanha, com o mandante do jogo único ou da volta primeiro, como `[1, 8]` |
 | `fpf/clubes.json` | `[{id, nome, sigla?}]` |
 | `fpf/jogos.json` | `[{id, fase, rodada, data, mandante, visitante, situacao, placar, penaltis?, cartoes?, estadio?, arbitro?, remarcada?}]` |
 | `fpf/classificacao.json` | `{rodada, linhas: [{clube, posicao, pontos, j, v, e, d, gp, gc, sg}]}` |

@@ -43,6 +43,13 @@
       "when": 1798837317109,
       "tag": "0005_simulacoes_da_conta",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798906942642,
+      "tag": "0006_mata_mata_da_simulacao",
+      "breakpoints": true
     }
   ]
 }

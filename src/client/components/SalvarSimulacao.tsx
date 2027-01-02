@@ -8,7 +8,7 @@ import { CampoComErro } from './CampoComErro.tsx';
 import { EstadoConsulta } from './EstadoConsulta.tsx';
 
 interface Props {
-  /** O que está no simulador: a rodada escolhida e só os placares completos. */
+  /** O que está no simulador: a rodada escolhida, só os placares completos e as escolhas do mata-mata. */
   dados: Omit<DadosSimulacao, 'nome'>;
   incompletos: number;
   aoComecarNova: () => void;
@@ -47,7 +47,7 @@ export function SalvarSimulacao({ dados, incompletos, aoComecarNova, aoAtualizar
       {consulta.fase === 'erro' && (
         <EstadoConsulta consulta={consulta} carregando="" erro="Não foi possível consultar a sua conta, e por isso não dá para salvar agora." tentarNovamente={tentarNovamente} />
       )}
-      {conta?.usuario && <Formulario incompletos={incompletos} temPlacar={dados.placares.length > 0} aoSalvar={salvar} aoComecarNova={aoComecarNova} />}
+      {conta?.usuario && <Formulario incompletos={incompletos} temPlacar={dados.placares.length + (dados.mataMata?.placares.length ?? 0) > 0} aoSalvar={salvar} aoComecarNova={aoComecarNova} />}
       {conta && !conta.usuario && temEntrada && (
         <p><Link to="/entrar?voltar=%2Fsimulador" className="btn btn-outline-dark">Entrar para salvar</Link></p>
       )}
@@ -86,7 +86,7 @@ function Formulario({ incompletos, temPlacar, aoSalvar, aoComecarNova }: PropsDo
   const comecarNova = async () => {
     if (esperando) return;
     setEsperando(true);
-    const segue = await podeTrocar('Começar uma simulação nova e apagar os placares dos campos?', () => !montado.current);
+    const segue = await podeTrocar('Começar uma simulação nova e apagar os placares e as escolhas do simulador?', () => !montado.current);
     setEsperando(false);
     if (!segue) return;
     setErroNoNome(null);
@@ -101,7 +101,7 @@ function Formulario({ incompletos, temPlacar, aoSalvar, aoComecarNova }: PropsDo
       />
       {simulacao && (
         <div className="d-flex flex-wrap align-items-center justify-content-between column-gap-3 row-gap-2 mb-3">
-          <p className="mb-0">{alterado ? descreverAlteracoes(incompletos) : 'Sem alterações nos placares ou no nome.'}</p>
+          <p className="mb-0">{alterado ? descreverAlteracoes(incompletos) : 'Sem alterações nos placares, nas escolhas ou no nome.'}</p>
           <button type="button" className="btn btn-outline-dark" onClick={() => void comecarNova()}>{esperando && gravando ? 'Aguardando a gravação…' : 'Nova simulação'}</button>
         </div>
       )}
