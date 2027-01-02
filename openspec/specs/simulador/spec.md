@@ -31,12 +31,17 @@ Sem uma simulação em andamento na aba, o simulador DEVE (MUST) abrir na primei
 - **AND** se a rodada 3 não tiver mais jogos sem resultado, abre na próxima rodada, como em uma simulação nova
 
 #### Scenario: Simulação salva com a fase encerrada
-- **WHEN** o visitante abre uma simulação salva, e os jogos da primeira fase estão todos encerrados
-- **THEN** a página informa que não há rodada a simular, e a simulação continua na conta
+- **WHEN** o visitante abre uma simulação salva, os jogos da primeira fase estão todos encerrados, e a tabela não tem jogos do mata-mata
+- **THEN** o simulador abre sem campos de rodada, com o mata-mata da simulação montado pelos resultados oficiais
+- **AND** se já houver jogo do mata-mata na tabela, a página informa que não há o que simular, e a simulação continua na conta
 
 #### Scenario: Sem rodada a simular
-- **WHEN** os jogos da primeira fase estão todos encerrados
+- **WHEN** os jogos da primeira fase estão todos encerrados, e a tabela já tem jogos do mata-mata ou o regulamento não traz os confrontos
 - **THEN** a página informa que não há rodada da primeira fase a simular e oferece um link para a Classificação, sem campos nem tabela
+
+#### Scenario: Só resta o mata-mata
+- **WHEN** os jogos da primeira fase estão todos encerrados, e a tabela não tem jogos do mata-mata
+- **THEN** a página informa que a primeira fase terminou e mostra o mata-mata, a opção de salvar e a classificação atual, sem jogos, passador nem classificação simulada
 
 ### Requirement: Placares informados
 Cada jogo sem resultado oficial da rodada escolhida DEVE (MUST) mostrar data, horário e situação e ter um campo de gols para cada clube, vazio em uma simulação nova e alterável à vontade, que aceita só números inteiros de 0 a 99. Um jogo pode entrar na conta quando os dois campos estão preenchidos. A página informa quantos placares da rodada estão completos e permite limpar só a rodada escolhida ou todas.
@@ -66,9 +71,14 @@ Cada jogo sem resultado oficial da rodada escolhida DEVE (MUST) mostrar data, ho
 - **WHEN** uma simulação aberta tem placares de jogos já encerrados, e o visitante limpa todas as rodadas
 - **THEN** esses placares também são apagados, e o aviso sobre eles some
 
+#### Scenario: Apagar só os substituídos
+- **WHEN** a página avisa que há placares substituídos por resultados oficiais, inclusive depois do fim da primeira fase, e o visitante aciona o botão do aviso e confirma
+- **THEN** só esses placares são apagados, o aviso some, e o foco vai para o primeiro título da simulação
+
 #### Scenario: Limpar todas
 - **WHEN** há placares em mais de uma rodada, e o visitante aciona "Limpar todas as rodadas"
-- **THEN** a página pede confirmação e, só se ela for dada, esvazia todos os campos
+- **THEN** a página pede confirmação e, só se ela for dada, esvazia todos os campos das rodadas e, se houver, os placares, as escolhas e o formato da final do mata-mata simulado
+- **AND** a pergunta cita o mata-mata quando ele tem algo preenchido
 
 #### Scenario: Jogo em andamento
 - **WHEN** um jogo da rodada está em andamento com placar parcial registrado
@@ -144,7 +154,8 @@ A cada mudança de placar ou de rodada, a página DEVE (MUST) recalcular a class
 
 #### Scenario: Fim da primeira fase
 - **WHEN** o visitante simula todos os jogos até a rodada 8
-- **THEN** cada clube tem 8 jogos na tabela, e a página mostra zonas, sem chamar nenhum clube de classificado ou rebaixado
+- **THEN** cada clube tem 8 jogos na tabela, e a tabela mostra zonas, sem chamar nenhum clube de classificado ou rebaixado
+- **AND** os participantes, vencedores e campeão do mata-mata aparecem só na seção dele, identificados como parte da simulação
 
 ### Requirement: Diferença entre simulada e atual
 A página DEVE (MUST) mostrar a classificação simulada e a atual. A atual usa só os resultados oficiais até a rodada de abertura do simulador ou a última disputada, a que for maior, e não muda com a rodada escolhida. A simulada é identificada pelo título e por aparência própria, que não dependa só da cor. Nenhuma das duas é atribuída à FPF.

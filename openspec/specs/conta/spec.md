@@ -280,8 +280,8 @@ O portal DEVE (MUST) ter uma página de privacidade, com link no rodapé e na p�
 
 #### Scenario: Simulações salvas
 - **WHEN** o visitante abre a página de privacidade
-- **THEN** ela informa que cada simulação salva guarda o nome, a rodada, os placares e as datas, até ser excluída
-- **AND** informa que os placares não salvos ficam só na aba do navegador, que pode copiá-los ou restaurá-los ao duplicar ou reabrir a aba
+- **THEN** ela informa que cada simulação salva guarda o nome, a rodada, os placares, as escolhas do mata-mata e as datas, até ser excluída
+- **AND** informa que os placares e as escolhas não salvos ficam só na aba do navegador, que pode copiá-los ou restaurá-los ao duplicar ou reabrir a aba
 
 #### Scenario: Dados temporários
 - **WHEN** um visitante pede um código
