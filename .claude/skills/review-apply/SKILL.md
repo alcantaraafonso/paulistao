@@ -1,8 +1,7 @@
 ---
 name: review-apply
-description: Revisa o código de uma change OpenSpec depois do apply e antes do commit, com o subagente review-code, e corrige só o que o usuário escolher. Recebe o nome da change; sem parâmetro, usa a change em andamento ou as alterações pendentes.
+description: Revisa o código de uma change OpenSpec depois do apply e antes do commit, com o subagente review-code, e corrige só o que o usuário escolher. Recebe o nome da change; sem parâmetro, usa a change em andamento ou as alterações pendentes. Use quando o usuário pedir ou confirmar a revisão depois do apply; sem isso, pergunte antes de executar.
 argument-hint: "[change]"
-disable-model-invocation: true
 ---
 
 # Revisar depois do apply

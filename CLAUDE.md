@@ -308,7 +308,7 @@ Fluxo de cada change: propor → `sdd-reviewer` → apply → `/review-apply` �
 
 - Ao terminar uma etapa, indicar a próxima.
 - Se uma etapa for pulada, avisar e perguntar antes de seguir.
-- O `/review-apply` só pode ser iniciado pelo usuário: depois do apply, lembrá-lo de executar.
+- Depois do apply, perguntar se deve executar o `/review-apply` e executá-lo só com a confirmação do usuário.
 
 ---
 
