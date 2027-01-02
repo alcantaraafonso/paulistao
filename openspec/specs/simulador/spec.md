@@ -59,7 +59,7 @@ Cada jogo sem resultado oficial da rodada escolhida DEVE (MUST) mostrar data, ho
 - **THEN** o campo mantém o valor anterior
 
 #### Scenario: Limpar
-- **WHEN** há placares nas rodadas 1 e 2, e o visitante limpa a rodada 2
+- **WHEN** há placares nas rodadas 1 e 2, e o visitante aciona "Limpar resultados" na rodada 2
 - **THEN** só os campos da rodada 2 ficam vazios, e a classificação é recalculada
 
 #### Scenario: Limpar placar substituído pelo oficial
@@ -280,3 +280,22 @@ Depois dos jogos, a página DEVE (MUST) permitir avançar, voltar e escolher dir
 #### Scenario: Escolha direta
 - **WHEN** o visitante escolhe a rodada 5 na lista de rodadas
 - **THEN** a página mostra a rodada 5, a nova rodada é anunciada, e o foco continua à vista, na lista
+
+### Requirement: Largura da coluna da rodada
+O bloco de salvar a simulação, o passador e os botões de limpar DEVEM (MUST) ter a mesma largura da lista de jogos da rodada. O nome da simulação e o botão de salvar dividem uma linha, e o passador e "Limpar resultados", outra. Em telas com menos de 576 px, cada um ocupa a largura toda, um abaixo do outro.
+
+#### Scenario: Tela larga
+- **WHEN** quem entrou na conta abre o Simulador em uma tela de 1240 px
+- **THEN** o bloco de salvar e a linha do passador começam e terminam nos mesmos pontos da lista de jogos, e a rodada escolhida é lida por inteiro no passador
+
+#### Scenario: Celular
+- **WHEN** a página é aberta em uma tela de 360 px
+- **THEN** o campo do nome, o botão de salvar, o passador e "Limpar resultados" ocupam, cada um, a largura da lista de jogos, sem rolagem horizontal
+
+#### Scenario: Placares em outra rodada
+- **WHEN** há placares em outra rodada além da escolhida
+- **THEN** "Limpar todas as rodadas" aparece abaixo da linha do passador, na mesma largura
+
+#### Scenario: Uma única rodada a simular
+- **WHEN** só uma rodada tem jogos sem resultado, e o passador não aparece
+- **THEN** "Limpar resultados" ocupa a linha sozinho
